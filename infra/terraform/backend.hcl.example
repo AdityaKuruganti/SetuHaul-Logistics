@@ -1,5 +1,9 @@
-bucket         = "YOUR-TF-STATE-BUCKET"
-key            = "setuhaul/demo/terraform.tfstate"
-region         = "YOUR-REGION"
-dynamodb_table = "YOUR-TF-LOCK-TABLE"
-encrypt        = true
+# Real backend.hcl is git-ignored. Used with backend.tf (copy of backend.tf.example).
+bucket  = "YOUR-TF-STATE-BUCKET"            # private, versioned, encrypted (see runbook step 2)
+key     = "setuhaul/demo/terraform.tfstate"
+region  = "ap-southeast-2"
+encrypt = true
+# Locking: Terraform >= 1.10 can lock with a file in the bucket (no DynamoDB):
+use_lockfile = true
+# Older Terraform: remove the line above and use a DynamoDB table with string key LockID:
+# dynamodb_table = "YOUR-TF-LOCK-TABLE"

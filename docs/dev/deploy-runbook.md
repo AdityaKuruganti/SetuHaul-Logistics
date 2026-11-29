@@ -1,7 +1,8 @@
 # SetuHaul deploy runbook (AWS, Terraform, Bedrock)
 
-Everything below is run by you with your own AWS credentials. Nothing in the repo applies infrastructure for you.
-Terraform lives in `infra/terraform/`. Commands use bash; PowerShell users replace `\` line breaks with a backtick.
+Everything below is run by you with your own AWS credentials; nothing in the repo applies infrastructure for you.
+Run commands from the repo root. Each step shows PowerShell first, then bash.
+
 
 ## 0. Try it locally first
 ```
@@ -16,83 +17,76 @@ A second stack next to the dev one: set `COMPOSE_PROJECT_NAME`, `POSTGRES_CONTAI
 Browser tests: `pip install -e .[browser]` then `python -m playwright install chromium` (about 150 MB, one time); run `pytest tests/frontend -m browser`, or against compose with `B16_BASE_URL=http://localhost:8000`. Without Playwright they skip.
 
 ## 1. Prerequisites
-- AWS account, CLI profile (`export AWS_PROFILE=...`), permissions for VPC, ECS, ECR, RDS, ALB, IAM, Secrets Manager, CloudWatch.
-- **Bedrock model access** enabled (console, Bedrock, Model access) for your chosen models in the chosen region. Note the exact model or inference-profile ids.
-- Terraform >= 1.6, Docker, AWS CLI v2, and the Session Manager plugin (for ECS Exec).
+- AWS account and CLI v2 with credentials (`aws sts get-caller-identity` must work), permissions for VPC, ECS, ECR, RDS, ELB, IAM, Secrets Manager, CloudWatch, Cloud Map.
+- Terraform >= 1.6 (`versions.tf`), Docker, and the Session Manager plugin (for ECS Exec). Windows: PowerShell 5.1+.
+- **Bedrock model access** enabled in the console (Bedrock, Model access) in your region, `ap-southeast-2` (Sydney) by default.
+- HTTPS: production session cookies are `Secure`, so the browser only keeps them over HTTPS. Use an ACM certificate in the same region (a public one for your domain, or for a trial a self-signed cert imported with `aws acm import-certificate`; the browser will warn).
+- Model ids differ per account and region and are never guessed: run `scripts\bedrock-models.ps1` (or `scripts/bedrock-models.sh`). It queries `list-foundation-models` and `list-inference-profiles` for `ap-southeast-2` and prints lines for tfvars. Sydney ids often carry the `apac.` cross-region prefix. The list API does not show tool-use support: pick a model that supports tool use with the Converse API.
 
-## 2. Terraform init, plan, apply
-Optional remote state (not created by this repo): make an S3 bucket (versioned, encrypted) and a DynamoDB table with key `LockID` (string). Then:
+Cost (rough, per month, trial sizing): NAT about 45 USD, ALB about 20, RDS db.t4g.micro about 15, Fargate (api, web, driver, sweeper) about 45, logs/ECR a few; about 120 to 130 USD plus Bedrock tokens. `enable_bedrock_vpc_endpoint` adds about 16 USD (2 AZs).
+
+## 2. Configure
 ```
-cd infra/terraform
-cp backend.hcl.example backend.hcl        # fill bucket, key, region, table
-cp terraform.tfvars.example terraform.tfvars   # fill region, model ids
+cd infra\terraform            # bash: cd infra/terraform
+cp terraform.tfvars.example terraform.tfvars    # PowerShell: Copy-Item terraform.tfvars.example terraform.tfvars
+```
+Edit `terraform.tfvars`: `region`, `llm_model_id`, `bedrock_model_ids`, `certificate_arn` (and `domain_name`). The file has a trial profile (defaults) and a production variant in comments. Any other app setting goes in `extra_env`.
+
+State, option A (quick start): nothing to do. State is a local `terraform.tfstate` in this folder (git-ignored). It contains the generated secrets: keep it private and back it up; losing it orphans the stack.
+State, option B (recommended): create a private S3 bucket (block public access, versioning, default encryption), then
+```
+cp backend.tf.example backend.tf ; cp backend.hcl.example backend.hcl     # edit bucket/key/region in backend.hcl
 terraform init -backend-config=backend.hcl
-terraform plan -out tfplan
-terraform apply tfplan
 ```
-For a throwaway local state, run `terraform init -backend=false`... but the config declares an S3 backend, so for local state delete the `backend "s3" {}` block in `versions.tf` first.
-Variables you must set: `region`, `llm_model_id`, `bedrock_model_ids` (include any eval models). Edge variables: `api_docs_enabled` (default true: Swagger at `/api/docs`; set false to hide it), `default_route` (`api` until the legacy pages are retired, then `web`), `cors_allowed_origins` (empty: same origin), `ui_*` and `driver_*` (port, health path, prefix, sizing). Optional: `certificate_arn` (HTTPS; strongly advised, session cookies are Secure in production), `domain_name`, `bedrock_guardrail_id` / `_version`, `enable_adot`, `enable_relay`, sizing and desired counts.
-Outputs: `alb_url`, `ecr_repository_url` (api image), `web_ecr_repository_url`, `driver_ecr_repository_url`, `rds_endpoint`, `ecs_cluster`, `private_subnet_ids`, `app_security_group_id`, `migrate_task_definition`.
-The first apply creates ECS services before an image exists; they retry until step 3 completes.
+(`use_lockfile = true` needs Terraform >= 1.10; otherwise use a DynamoDB table with key `LockID`.) Option A: `terraform init`.
 
-## 3. Build and push the three images
+## 3. Create the ECR repos, build and push images
 ```
-API=$(terraform output -raw ecr_repository_url); WEB=$(terraform output -raw web_ecr_repository_url); DRV=$(terraform output -raw driver_ecr_repository_url); REGION=<region>
-TAG=$(date +%Y%m%d%H%M)
-aws ecr get-login-password --region $REGION | docker login --username AWS --password-stdin ${API%%/*}
-docker build -t $API:$TAG ../..                                     # api, sweeper, relay, migrate (Python image)
-docker build -f ../../docker/web.Dockerfile -t $WEB:$TAG ../..      # Caddy + frontend/, no Python, no secrets
-docker build -f ../../docker/driver.Dockerfile -t $DRV:$TAG ../..   # Gradio driver chat, no DB, no secrets
-docker push $API:$TAG; docker push $WEB:$TAG; docker push $DRV:$TAG
-terraform apply -var image_tag=$TAG                                 # task definitions point at the new tag
+terraform apply -target=aws_ecr_repository.app -target=aws_ecr_repository.web -target=aws_ecr_repository.driver
+cd ..\..                      # repo root
+scripts\aws-build-push.ps1    # bash: scripts/aws-build-push.sh   (optional tag argument)
 ```
-All three share `image_tag`. The first apply creates the services before images exist; they retry until the push completes (or force a rollout: `aws ecs update-service --cluster $(terraform output -raw ecs_cluster) --service api|web|driver|sweeper --force-new-deployment`).
-Run from `infra/terraform`; the context is the repo root. The web and driver images hold no database setting and no secret: only the api, sweeper, relay and migrate tasks get `DATABASE_URL`, `SESSION_SECRET` and the LLM secrets.
+It logs in to ECR, builds api (`Dockerfile`, also sweeper/migrate), web (`docker/web.Dockerfile`) and driver (`docker/driver.Dockerfile`) as `linux/amd64`, and pushes `<tag>` and `latest`.
 
-## 4. Migrate, then seed (one-off tasks)
+## 4. Apply everything
 ```
-CL=$(terraform output -raw ecs_cluster); TD=$(terraform output -raw migrate_task_definition)
-SN=$(terraform output -json private_subnet_ids | jq -r 'join(",")'); SG=$(terraform output -raw app_security_group_id)
-run() { aws ecs run-task --region $REGION --cluster $CL --launch-type FARGATE --task-definition $TD \
-  --network-configuration "awsvpcConfiguration={subnets=[$SN],securityGroups=[$SG],assignPublicIp=DISABLED}" \
-  --overrides "{\"containerOverrides\":[{\"name\":\"app\",\"command\":$1}]}"; }
-run '["migrate"]'      # wait for it to stop with exit code 0 (CloudWatch log group /setuhaul/<env>/migrate)
-run '["seed"]'         # demo data from the supplied snapshot; safe to re-run
+cd infra\terraform
+terraform plan -out tfplan ; terraform apply tfplan      # about 10 to 15 minutes (RDS)
+cd ....                      # back to the repo root for the next steps
 ```
-Check exit code: `aws ecs describe-tasks --cluster $CL --tasks <arn> --query 'tasks[0].containers[0].exitCode'`. `/readyz` stays 503 until migrations are at head, so check `/readyz` through the ALB after step 4 (the ALB target health also uses `/readyz`, so api tasks stay out of service until the schema is at head; run the migrate task before or right after the first deploy; `/healthz` is liveness only).
+Services start with `image_tag = latest`. The api stays unhealthy (`/readyz` is 503) until step 5. Later deploys: `scripts\aws-build-push.ps1`, then `terraform apply -var image_tag=<tag>`.
 
-## 5. First ops user
-Without printing the password in logs, use ECS Exec on the running api task (the `web` and `driver` tasks have no Exec and no Python):
+## 5. Migrate, seed, slots, price book, first user
 ```
-aws ecs execute-command --region $REGION --cluster $CL --task <api-task-arn> --container app --interactive \
-  --command "python -m setuhaul.cli create-user --username ops1 --role OPS --display-name 'Ops One'"
+scripts\aws-task.ps1 migrate        # bash: scripts/aws-task.sh migrate   (alembic + seed + 7 days of slots; exit code must be 0)
+scripts\aws-task.ps1 price-book     # loads config/price_book.example.csv (edit and rebuild the image to change prices)
+terraform -chdir=infra/terraform output -raw ops_user_command      # copy the printed command and run it: prompts for the password
 ```
-It prompts for the password. (Or run the migrate task definition with a command override and `SETUHAUL_USER_PASSWORD` set from your own secret, never in a file.)
+The ops-user command uses ECS Exec on the api task (`python -m setuhaul.cli create-user --username ops1 --role OPS_LEAD ...`); the password is typed at the prompt, never logged. The same jobs as raw `aws ecs run-task` commands (bash) are in `terraform output run_task_commands`.
+Slots exist only for the days generated: run `scripts\aws-task.ps1 slots -Days 7` (bash `scripts/aws-task.sh slots 7`) before they run out, or generate them from the ops console. Run `migrate` again after every deploy that adds a migration.
 
-## 6. Load the price book
-Copy `config/price_book.example.csv` (it is in the image) and edit prices for your Bedrock models, then:
-`python -m setuhaul.cli price-book load config/price_book.example.csv` via ECS Exec, or bake your own CSV into the image. Model ids in the price book must match the Bedrock ids in use.
+## 6. Verify
+`terraform output app_urls` prints: `/app/login` (ops console), `/driver/` (driver chat), `/app/track/` (customer tracking), `/api/docs` (Swagger, `api_docs_enabled`), `/readyz` (must be 200). Log in as `ops1`; ask the chatbot something to prove Bedrock works (if it fails: CloudWatch `/setuhaul/<env>/api`, usually model access not enabled or a model id not in `bedrock_model_ids`).
 
-## 7. Guardrail id, then redeploy
-Create the Guardrail (and evals) in the Bedrock console. Then set `bedrock_guardrail_id` and `bedrock_guardrail_version` in `terraform.tfvars`, `terraform apply`. This updates the task role (`bedrock:ApplyGuardrail`) and the task definitions; ECS rolls the services. The app's own code guardrails stay on.
-Bedrock eval dataset export (`evals export-bedrock`) is not built yet; it waits on the B9 scenario set.
+## 7. Guardrail (optional)
+Create the Guardrail in the Bedrock console, set `bedrock_guardrail_id` and `bedrock_guardrail_version` in tfvars, `terraform apply`. The task role then also gets `bedrock:ApplyGuardrail` on that guardrail.
 
-## 8. Rollback
-- App: `terraform apply -var image_tag=<previous tag>` (or `aws ecs update-service --task-definition <previous revision>`).
-- Schema: migrations are forward-only in the deploy path. Take an RDS snapshot before a risky migration (`aws rds create-db-snapshot`); roll back by restoring it to a new instance and pointing the `database-url` secret at it.
+## 8. Roll back, tear down
+- App: `terraform apply -var image_tag=<previous tag>`.
+- Schema is forward-only: take `aws rds create-db-snapshot` before a risky migration; restore to a new instance and update the `database-url` secret.
+- Tear down: set `db_deletion_protection = false`, apply, then `terraform destroy`. Trial profile skips the final snapshot (data is lost). ECR repos are force-deleted. Your own state bucket is not removed. Secrets Manager secrets are removed with a recovery window (7 to 30 days default), so re-applying the same name later may need `aws secretsmanager delete-secret --force-delete-without-recovery`; names carry a random suffix so a fresh apply is unaffected.
 
-## 9. Costs to expect (demo sizing, rough monthly, region dependent)
-NAT gateway about 32 USD plus data; ALB about 18 USD; RDS db.t4g.micro about 13 USD plus storage; Fargate api (0.5 vCPU / 1 GB), web (0.25 / 0.5), driver (0.25 / 0.5) and sweeper (0.25 / 0.5) together about 40 USD; CloudWatch logs and ECR a few USD; Bedrock is pay per token. Total about 90 to 110 USD per month. Set `single_nat_gateway = true` (default) to keep NAT at one; stop costs when idle by tearing down.
+## 9. How it is wired
+- Services: api (`/api/*`, `/healthz`, `/readyz`, default route), web (Caddy, `/app/*`), driver chat (Gradio, `/driver/*`, sticky sessions, ALB idle timeout `alb_idle_timeout_s` = 300), sweeper (health = heartbeat file, same check as compose), optional relay (`enable_relay`, off). ALB rule priorities: api 10, driver 15, web 20.
+- Secrets (Secrets Manager, generated by Terraform, in state): `DATABASE_URL` (`sslmode=require`), `SESSION_SECRET`, `SECRET_BOX_KEY` (encrypts the viewable handover codes/tracking ids; rotating it makes stored ones unreadable), `TRACKING_ID_SECRET`. Only api, sweeper, relay and migrate receive them; web and driver have none and no task role. The driver calls the api at `api.<name>.internal:8000` (Cloud Map).
+- Bedrock: the app uses the Converse API with the ECS task role (no keys) and `BEDROCK_REGION`. The role may invoke `llm_model_id` plus `bedrock_model_ids`: the account's inference-profile ARN in `region`, and the foundation-model ARN in every region (`arn:aws:bedrock:*::foundation-model/...`), which an `apac.` profile needs for each APAC region it routes to. Private path: NAT, or `enable_bedrock_vpc_endpoint = true`.
+- Not set by Terraform (defaults apply): `DRIVER_DAILY_SLOT_CAP`, `RANK_*`, `SLOT_MINUTES_DEFAULT`, `MAX_RUN_SLOTS`, `HOLD_TTL_MIN` and the other timers: put changes in `extra_env`.
 
-## 10. Tear down
-```
-aws ecr batch-delete-image ...   # not needed: the repository is force_delete
-terraform destroy
-```
-RDS has `skip_final_snapshot` unless `db_deletion_protection = true` (then set it false, apply, then destroy). The state bucket and lock table you created yourself are not removed.
+## 10. Known limits
+Not verified against a live AWS account in this repo (plan/apply were never run here). Slots are not auto-generated beyond the days you create. HTTP-only (`app_env = "development"`) is for a throwaway trial. Legacy pages are served by the api (`default_route = "api"`); Caddy's redirect file is not in that path. The Bedrock eval export is not built.
 
 ## Notes
-- Secrets: the DB URL and session secret are generated by Terraform into Secrets Manager (they are in the state file; protect it). `OPENROUTER_API_KEY` is only injected if you pass `openrouter_api_key_secret_arn` of a secret you created.
+- Secrets: the DB URL, session, secret-box and tracking secrets are generated by Terraform into Secrets Manager (they are in the state file; protect it). `OPENROUTER_API_KEY` is only injected if you pass `openrouter_api_key_secret_arn` of a secret you created.
 - Relay: `enable_relay = false` by default. The `relay` CLI command is built (`python -m setuhaul.cli relay [--once] [--interval]`); set `enable_relay = true` to run it as an ECS service.
 - Tracing: spans always go to the database; `enable_adot = true` also exports OTLP to X-Ray through an ADOT sidecar on the api task.
 - Client IP: the api container trusts `X-Forwarded-For` only from `FORWARDED_ALLOW_IPS` (default `127.0.0.1`; Terraform sets it to `vpc_cidr`, which contains the ALB). Never `*`: the driver sign-in lockout is keyed on the client address. If you add a CDN or proxy in front of the ALB, add its range and check that the ALB still appends the real client.

@@ -195,7 +195,7 @@ variable "enable_adot" {
 
 variable "extra_env" {
   type        = map(string)
-  description = "Extra non-secret environment variables for all app tasks (timers etc.)."
+  description = "Extra non-secret environment variables for the api, sweeper, relay and migrate tasks (any setting in src/setuhaul/config.py, upper-cased: HOLD_TTL_MIN, DRIVER_DAILY_SLOT_CAP, RANK_W_WAIT, SLOT_MINUTES_DEFAULT, MAX_RUN_SLOTS ...). Lists/maps are JSON strings. They all have defaults; set only what you change."
   default     = {}
 }
 
@@ -269,4 +269,32 @@ variable "driver_cpu" {
 variable "driver_memory" {
   type    = number
   default = 512
+}
+
+variable "app_env" {
+  type        = string
+  description = "APP_ENV for the app. production (default) enforces a real SESSION_SECRET and Secure cookies, so it needs HTTPS (certificate_arn). Use development ONLY for a throwaway HTTP-only trial: cookies are then not Secure."
+  default     = "production"
+  validation {
+    condition     = contains(["production", "staging", "development"], var.app_env)
+    error_message = "app_env must be production, staging or development."
+  }
+}
+
+variable "alb_idle_timeout_s" {
+  type        = number
+  description = "ALB idle timeout. Gradio streams over SSE / websockets, so keep it well above the 60 s default."
+  default     = 300
+}
+
+variable "enable_bedrock_vpc_endpoint" {
+  type        = bool
+  description = "Create a bedrock-runtime interface endpoint so Bedrock calls stay inside the VPC (about 8 USD/month per AZ). Off: calls go through the NAT gateway."
+  default     = false
+}
+
+variable "cookie_cross_site" {
+  type        = bool
+  description = "COOKIE_CROSS_SITE: SameSite=None cookies, only if the UI is served from another site than the api. Normally false (one origin through the ALB)."
+  default     = false
 }

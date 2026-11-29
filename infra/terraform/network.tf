@@ -194,3 +194,31 @@ resource "aws_security_group" "db" {
     create_before_destroy = true
   }
 }
+
+# Optional bedrock-runtime interface endpoint (enable_bedrock_vpc_endpoint): Bedrock calls from the private subnets stay
+# inside the VPC instead of going through the NAT gateway. Only the app tasks (api, sweeper, relay, migrate) may use it.
+resource "aws_security_group" "bedrock_endpoint" {
+  count       = var.enable_bedrock_vpc_endpoint ? 1 : 0
+  name_prefix = "${local.name}-bedrock-vpce-"
+  vpc_id      = aws_vpc.main.id
+  ingress {
+    from_port       = 443
+    to_port         = 443
+    protocol        = "tcp"
+    security_groups = [aws_security_group.app.id]
+  }
+  lifecycle {
+    create_before_destroy = true
+  }
+}
+
+resource "aws_vpc_endpoint" "bedrock_runtime" {
+  count               = var.enable_bedrock_vpc_endpoint ? 1 : 0
+  vpc_id              = aws_vpc.main.id
+  service_name        = "com.amazonaws.${var.region}.bedrock-runtime"
+  vpc_endpoint_type   = "Interface"
+  subnet_ids          = aws_subnet.private[*].id
+  security_group_ids  = [aws_security_group.bedrock_endpoint[0].id]
+  private_dns_enabled = true
+  tags                = { Name = "${local.name}-bedrock-runtime" }
+}

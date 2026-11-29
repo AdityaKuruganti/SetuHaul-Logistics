@@ -1,22 +1,65 @@
-region      = "ap-south-1"
+# Copy to terraform.tfvars (git-ignored) and edit. Full walk-through: docs/dev/deploy-runbook.md
+# Find model ids with scripts/bedrock-models.ps1 (or .sh); enable model access in the Bedrock console first.
+
+region      = "ap-southeast-2"   # Sydney. Bedrock model access must be enabled in THIS region.
 environment = "demo"
-image_tag   = "latest"
+image_tag   = "latest"           # scripts/aws-build-push.* push both a timestamp tag and latest
 
-llm_provider      = "bedrock"
-llm_model_id      = "REPLACE-WITH-BEDROCK-MODEL-OR-PROFILE-ID"
+# --- LLM (Amazon Bedrock Converse; credentials come from the ECS task role, no keys) ---
+llm_provider = "bedrock"
+# Exact id from scripts/bedrock-models (cross-region profiles in Sydney usually start with "apac."). Do not guess.
+llm_model_id = "REPLACE-WITH-BEDROCK-MODEL-OR-PROFILE-ID"
+# Everything the task role may invoke (llm_model_id is always added). Add eval models here.
 bedrock_model_ids = ["REPLACE-WITH-BEDROCK-MODEL-OR-PROFILE-ID"]
-
-# After you create a Guardrail in the console:
+# After you create a Guardrail in the console, set both and re-apply:
 bedrock_guardrail_id      = ""
 bedrock_guardrail_version = "DRAFT"
+enable_bedrock_vpc_endpoint = false   # true: private bedrock-runtime endpoint (about 8 USD/month per AZ)
 
-# Optional HTTPS
+# --- HTTPS (needed for real use: production session cookies are Secure) ---
+# ACM certificate in the SAME region (a public one for your domain, or an imported self-signed one for a trial).
 certificate_arn = ""
-domain_name     = ""
+domain_name     = ""             # informational; create the DNS record to the ALB yourself
+# app_env = "production"         # "development" only for a throwaway HTTP-only trial (cookies not Secure)
+alb_ingress_cidrs = ["0.0.0.0/0"]   # restrict to your office/VPN CIDRs if you can
 
-enable_adot  = false
-enable_relay = false
+# --- Edge ---
+api_docs_enabled = true          # Swagger at /api/docs
+default_route    = "api"         # "web" after the legacy pages are retired
+cors_allowed_origins = []        # empty = same origin through the ALB
 
-# Edge (B16)
-api_docs_enabled = true   # Swagger at /api/docs (user decision: on for the demo)
-default_route    = "api"  # "web" after the legacy pages are retired (M6)
+# --- TRIAL profile (cheap; the defaults below) ---
+single_nat_gateway       = true
+db_instance_class        = "db.t4g.micro"
+db_allocated_storage_gb  = 20
+db_deletion_protection   = false   # false also skips the final snapshot on destroy
+db_backup_retention_days = 1
+db_multi_az              = false
+api_desired_count        = 1
+web_desired_count        = 1
+driver_desired_count     = 1
+sweeper_desired_count    = 1       # keep 1: single worker
+enable_relay             = false
+enable_adot              = false
+log_retention_days       = 14
+
+# --- PRODUCTION variant (uncomment) ---
+# single_nat_gateway       = false
+# db_instance_class        = "db.t4g.small"
+# db_deletion_protection   = true    # destroy needs it set to false and applied first
+# db_backup_retention_days = 14
+# db_multi_az              = true
+# api_desired_count        = 2
+# web_desired_count        = 2
+# driver_desired_count     = 2
+# log_retention_days       = 90
+# alb_ingress_cidrs        = ["YOUR.OFFICE.CIDR/32"]
+
+# --- Any other app setting (all have defaults; JSON for lists) ---
+# extra_env = {
+#   HOLD_TTL_MIN          = "10"
+#   DRIVER_DAILY_SLOT_CAP = "8"
+#   SLOT_MINUTES_DEFAULT  = "15"
+#   MAX_RUN_SLOTS         = "8"
+#   LLM_EVAL_MODEL_IDS    = "[]"
+# }

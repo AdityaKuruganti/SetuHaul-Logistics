@@ -72,6 +72,10 @@ SetuHaul-Logistics/
   SetuHaul_Data_Package/     supplied SQLite snapshot, schema and seed SQL (do not modify)
 ```
 
+## Deploy to AWS
+
+Terraform (`infra/terraform`) builds the whole stack on AWS: VPC, ALB, ECS Fargate (api, web, driver chat, sweeper), RDS Postgres 16, ECR, Secrets Manager, and Amazon Bedrock as the LLM through the task role. The helper scripts are `scripts/bedrock-models.*`, `scripts/aws-build-push.*` and `scripts/aws-task.*` (PowerShell and bash). Follow [docs/dev/deploy-runbook.md](docs/dev/deploy-runbook.md) step by step; you run `terraform apply` yourself.
+
 ## Documentation
 
 - Architecture (diagrams first): [docs/architecture/setuhaul-architecture.md](docs/architecture/setuhaul-architecture.md) and the [HTML version](docs/architecture/setuhaul-architecture.html)

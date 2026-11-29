@@ -33,3 +33,8 @@ htmlcov/
 *.pyc
 **/__pycache__/
 *.egg-info/
+
+*.hcl
+!*.hcl.example
+backend.tf
+!.terraform.lock.hcl

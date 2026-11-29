@@ -3,6 +3,7 @@ resource "aws_lb" "main" {
   load_balancer_type = "application"
   subnets            = aws_subnet.public[*].id
   security_groups    = [aws_security_group.alb.id]
+  idle_timeout       = var.alb_idle_timeout_s
 }
 
 # api: JSON + legacy pages. Health: /readyz (503 until migrations are at head, which keeps tasks out of service); /healthz stays the liveness probe.
@@ -62,8 +63,9 @@ resource "aws_lb_target_group" "driver" {
   deregistration_delay = 30
   # Gradio streams over SSE / websockets: allow long-lived connections and keep a user on one task.
   stickiness {
-    type    = "lb_cookie"
-    enabled = true
+    type            = "lb_cookie"
+    enabled         = true
+    cookie_duration = 86400
   }
   lifecycle {
     create_before_destroy = true

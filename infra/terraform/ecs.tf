@@ -18,7 +18,7 @@ locals {
   web_image    = var.ui_image != "" ? var.ui_image : "${aws_ecr_repository.web.repository_url}:${var.image_tag}"
 
   base_env = merge({
-    APP_ENV                   = "production"
+    APP_ENV                   = var.app_env
     LLM_PROVIDER              = var.llm_provider
     LLM_MODEL_ID              = var.llm_model_id
     BEDROCK_REGION            = var.region
@@ -35,6 +35,7 @@ locals {
     APP_ROLE             = "api"
     FORWARDED_ALLOW_IPS  = var.vpc_cidr
     API_DOCS_ENABLED     = tostring(var.api_docs_enabled)
+    COOKIE_CROSS_SITE    = tostring(var.cookie_cross_site)
     CORS_ALLOWED_ORIGINS = jsonencode(var.cors_allowed_origins)
     }, var.enable_adot ? {
     TRACE_EXPORTERS             = "[\"db\",\"otlp\"]"
@@ -49,12 +50,21 @@ locals {
     ROOT_PATH    = "/driver"
     PORT         = tostring(var.driver_container_port)
   }
+  sweeper_healthcheck = {
+    command     = ["CMD", "python", "-c", "import os,sys,time,tempfile;f=os.path.join(tempfile.gettempdir(),'setuhaul-sweeper.heartbeat');sys.exit(0 if time.time()-os.path.getmtime(f)<180 else 1)"]
+    interval    = 15
+    timeout     = 5
+    startPeriod = 60
+    retries     = 3
+  }
   internal_api_url = "http://api.${local.name}.internal:8000"
   public_url       = "${var.certificate_arn == "" ? "http" : "https"}://${var.domain_name != "" ? var.domain_name : aws_lb.main.dns_name}"
 
   secrets = concat([
     { name = "DATABASE_URL", valueFrom = aws_secretsmanager_secret.database_url.arn },
     { name = "SESSION_SECRET", valueFrom = aws_secretsmanager_secret.session.arn },
+    { name = "SECRET_BOX_KEY", valueFrom = aws_secretsmanager_secret.secret_box.arn },
+    { name = "TRACKING_ID_SECRET", valueFrom = aws_secretsmanager_secret.tracking.arn },
     ], var.openrouter_api_key_secret_arn == "" ? [] : [
     { name = "OPENROUTER_API_KEY", valueFrom = var.openrouter_api_key_secret_arn },
   ])
@@ -82,7 +92,7 @@ locals {
     web     = { command = null, cpu = var.web_cpu, memory = var.web_memory, env = local.web_env, image = local.web_image }
     sweeper = { command = ["sweeper"], cpu = var.worker_cpu, memory = var.worker_memory, env = local.worker_env, image = local.image }
     relay   = { command = ["relay"], cpu = var.worker_cpu, memory = var.worker_memory, env = local.worker_env, image = local.image }
-    migrate = { command = ["migrate"], cpu = var.worker_cpu, memory = var.worker_memory, env = local.worker_env, image = local.image }
+    migrate = { command = ["sh", "-c", "entrypoint.sh migrate && entrypoint.sh seed && entrypoint.sh slots"], cpu = var.worker_cpu, memory = var.worker_memory, env = local.worker_env, image = local.image }
   }
 }
 
@@ -116,6 +126,8 @@ resource "aws_ecs_task_definition" "app" {
     }
     },
     each.value.command == null ? {} : { command = each.value.command },
+    # The sweeper has no HTTP port: healthy = a sweep finished in the last 3 minutes (heartbeat file written by run_forever; same check as docker-compose.yml).
+    each.key == "sweeper" ? { healthCheck = local.sweeper_healthcheck } : {},
     contains(["api", "web", "driver"], each.key) ? { portMappings = [{ containerPort = each.key == "web" ? var.ui_container_port : (each.key == "driver" ? var.driver_container_port : 8000), protocol = "tcp" }] } : {}
     )],
   each.key == "api" ? local.adot_container : []))

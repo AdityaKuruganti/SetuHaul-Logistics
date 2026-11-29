@@ -1,0 +1,5 @@
+# Copy to backend.tf to keep state in S3 (recommended). The bucket must exist first: private, versioned, encrypted.
+# Then: cp backend.hcl.example backend.hcl (fill it in) and run: terraform init -backend-config=backend.hcl
+terraform {
+  backend "s3" {}
+}

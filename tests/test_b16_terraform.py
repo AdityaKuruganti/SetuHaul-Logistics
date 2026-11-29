@@ -104,3 +104,15 @@ def test_driver_calls_api_internally_and_sg_allows_it():
     app_sg = block(net, 'resource "aws_security_group" "app"')
     assert "aws_security_group.driver.id" in app_sg and "aws_security_group.alb.id" in app_sg
     assert "0.0.0.0/0" not in app_sg.split("egress")[0]  # no other way in
+
+
+def test_aws_deploy_completeness():
+    ecs, iam, sec = tf("ecs"), tf("iam"), tf("secrets")
+    assert "setuhaul-sweeper.heartbeat" in ecs and 'each.key == "sweeper"' in ecs  # same health check as compose
+    assert "entrypoint.sh migrate && entrypoint.sh seed && entrypoint.sh slots" in ecs
+    assert "SECRET_BOX_KEY" in ecs and "TRACKING_ID_SECRET" in ecs and "secret_box" in sec and "sslmode=require" in sec
+    assert 'foundation-model/' in iam and "arn:aws:bedrock:*::" in iam and "inference-profile/" in iam
+    out = tf("outputs")
+    for o in ("app_urls", "run_task_commands", "ops_user_command"):
+        assert f'output "{o}"' in out
+    assert 'backend "s3"' not in tf("versions")  # local state by default; S3 via backend.tf.example

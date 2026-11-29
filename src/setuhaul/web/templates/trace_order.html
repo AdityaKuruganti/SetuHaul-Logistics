@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Trace {{ v.shipment_id }}{% endblock %}
+{% block content %}
+<p><a href="/traces">Trace explorer</a> · <a href="/costs/orders/{{ v.shipment_id|urlencode }}">Cost of this order</a></p>
+<h1>Order trace <code>{{ v.shipment_id }}</code></h1>
+<p>{{ v.requests|length }} request(s) · total time {{ v.total_ms|ms }} · total cost {{ v.total_cost|money }}</p>
+<div class="scroll"><table id="order-requests">
+  <thead><tr><th>Time</th><th>Request id</th><th>Kind</th><th>Operation</th><th>Status</th><th>Latency</th><th>Tokens</th><th>Cost</th></tr></thead><tbody>
+  {% for r in v.requests %}<tr><td>{{ r.started_at|ldt }}</td><td><a href="/traces/requests/{{ r.request_id|urlencode }}"><code>{{ r.request_id }}</code></a>
+    {% if r.kind == 'chat' %}<a href="/traces/chat/{{ r.request_id|urlencode }}">chat run</a>{% endif %}</td>
+    <td>{{ r.kind }}</td><td>{{ r.route }}</td><td><span class="pill {{ 'err' if r.status == 'ERROR' else 'ok' }}">{{ r.status }}</span></td>
+    <td>{{ r.duration_ms|ms }}</td><td>{{ r.llm_tokens|num }}</td><td>{{ r.cost|money }}</td></tr>
+  {% else %}<tr><td colspan="8" class="muted">No requests recorded for this order.</td></tr>{% endfor %}</tbody></table></div>
+<h2>Fulfilment cases</h2>
+{% for c in cases %}
+<div class="card"><b>{{ c.case_type|lower|replace('_',' ') }}</b> · {{ c.outcome or 'open' }} · total {{ (c.total_seconds if c.total_seconds is not none else c.age_seconds)|secs }}{% if c.total_seconds is none %} (open){% endif %}
+  <ol>{% for st in c.steps %}<li>{{ st.step|lower|replace('_',' ') }} · +{{ st.seconds_since_previous|secs }}{% if st.waiting %} <span class="pill warn">waiting</span>{% endif %}</li>{% endfor %}</ol>
+  {% if c.request_ids %}<p class="muted">Requests: {% for rid in c.request_ids %}<a href="/traces/requests/{{ rid|urlencode }}"><code>{{ rid }}</code></a> {% endfor %}</p>{% endif %}</div>
+{% else %}<p class="muted">No fulfilment cases for this order yet.</p>{% endfor %}
+{% endblock %}

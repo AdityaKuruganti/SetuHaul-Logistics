@@ -1,0 +1,36 @@
+{% import "_macros.html" as m with context %}
+{{ m.flash(flash) }}
+<div class="scroll">
+<table class="board">
+  <thead><tr><th>Order</th><th>Check</th><th>Driver · truck</th><th>Pickup</th><th>ETA</th><th>Booking</th><th>Alerts</th><th>Stage</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  {% set tzn = tz.get(r.facility_id) %}
+  <tr data-shipment="{{ r.shipment_id }}">
+    <td><b>{% if user.role != 'STAFF' %}<a href="/shipments/{{ r.shipment_id }}">{{ r.shipment_id }}</a>{% else %}{{ r.shipment_id }}{% endif %}</b><br><span class="muted">{{ r.order_reference }} · {{ r.customer_name }}</span><br>
+      <span class="pill {{ 'warn' if r.priority_code in ('HIGH','CRITICAL') }}">{{ r.priority_code }}</span>
+      {% if r.check.priority_defaulted %}<span class="pill warn">priority defaulted</span>{% endif %}</td>
+    <td>{% if r.check.result == 'VALID' %}<span class="pill ok">valid</span>{% else %}<span class="pill err">{{ (r.check.result or 'unchecked')|lower }}</span>{% for c in r.check.reasons %}<br><small>{{ c }}</small>{% endfor %}{% endif %}</td>
+    <td>{{ r.driver_name or '—' }}<br><span class="muted">{{ r.truck_registration or '—' }}</span></td>
+    <td>planned {{ r.pickup.planned_ts|ldt(tzn) }}<br>
+      {% if r.pickup.actual_ts %}actual {{ r.pickup.actual_ts|ldt(tzn) }} <span class="pill">{{ r.pickup.source or 'seed' }}</span>
+      {% elif user.role != 'STAFF' and r.stage in ('PLANNED','ASSIGNED') and r.check.result == 'VALID' %}
+      <details><summary>Mark pickup</summary>
+        <form hx-post="/board/pickup" hx-target="#board-rows" hx-swap="innerHTML" class="inline">
+          {{ m.guard() }}<input type="hidden" name="shipment_id" value="{{ r.shipment_id }}">
+          <input type="hidden" name="facility_id" value="{{ f_facility }}"><input type="hidden" name="status" value="{{ f_status }}"><input type="hidden" name="alert" value="{{ f_alert }}">
+          <input type="datetime-local" name="departure_local" required aria-label="Departure time (facility local)">
+          <input name="reported_order_reference" placeholder="Order id reported (optional)" maxlength="64">
+          <button type="submit">Mark picked up</button>
+        </form></details>
+      {% else %}<span class="muted">not picked up</span>{% endif %}</td>
+    <td>{% if r.eta %}{{ r.eta.point|lt(tzn) }} <span class="pill">{{ r.eta.confidence }}</span><br><small class="muted">{{ r.eta.source }}</small>{% else %}—{% endif %}</td>
+    <td><span class="pill {{ 'ok' if r.booking_status == 'CONFIRMED' }}">{{ r.booking_status }}</span>
+      {% if r.booking %}<br>{{ r.booking.dock_code }} · {{ r.booking.window_start|lt(tzn) }}–{{ r.booking.window_end|lt(tzn) }}{% if r.booking.slot_count > 1 %} ({{ r.booking.slot_count }} slots){% endif %}{% endif %}</td>
+    <td>{% for a in r.alerts %}{{ m.alert_pill(a) }}{% else %}<span class="muted">none</span>{% endfor %}</td>
+    <td>{{ r.stage }}</td>
+  </tr>
+  {% else %}<tr><td colspan="8" class="muted">No orders match.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>

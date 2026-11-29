@@ -1,0 +1,9 @@
+{% extends "driver_base.html" %}
+{% block title %}Chat{% endblock %}
+{% block header_extra %}
+<form method="post" action="/driver/logout" class="who"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="secondary" type="submit">Sign out</button></form>
+{% endblock %}
+{% block content %}
+<div id="panel" hx-get="/driver/panel" hx-trigger="every {{ poll }}s" hx-swap="innerHTML">{% include "_chat_panel.html" %}</div>
+{% set oob = false %}{% include "_chat_form.html" %}
+{% endblock %}

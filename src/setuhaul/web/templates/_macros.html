@@ -1,0 +1,9 @@
+{% macro guard() -%}<input type="hidden" name="csrf_token" value="{{ csrf }}"><input type="hidden" name="idem" value="{{ idem() }}">{%- endmacro %}
+{% macro flash(f) -%}
+{% if f %}<div class="flash {{ 'ok' if f.ok else 'err' }}" role="status">{{ f.text }}{% if f.detail %}<small>{{ f.detail }}</small>{% endif %}{% if not f.ok %}<small>Request id: <code>{{ f.request_id }}</code></small>{% endif %}</div>{% endif %}
+{%- endmacro %}
+{% macro alert_pill(a) -%}<span class="pill {{ 'err' if a in ('BOOKING_UNFIT','NOT_AT_GATE','PICKUP_OVERDUE','UNLOAD_OVERRUN','GATE_OUT_MISSING') else 'warn' }}">{{ a.replace('_',' ').lower() }}</span>{%- endmacro %}
+{% macro facility_select(facilities, selected) -%}
+<label>Facility<select name="facility_id" onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()">
+{% for f in facilities %}<option value="{{ f.facility_id }}" {{ 'selected' if f.facility_id == selected }}>{{ f.facility_name }}</option>{% endfor %}</select></label>
+{%- endmacro %}

@@ -1,0 +1,5 @@
+{% import "_driver_macros.html" as d %}
+<section class="quick" aria-label="Quick replies">
+  {% for a in view.option_buttons %}{{ d.send_form(a.text, a.label, csrf, new_id, 'quick opt') }}{% endfor %}
+  {% for a in view.actions %}{{ d.send_form(a.text, a.label, csrf, new_id, 'quick yes' if a.key == 'yes' else 'quick') }}{% endfor %}
+</section>

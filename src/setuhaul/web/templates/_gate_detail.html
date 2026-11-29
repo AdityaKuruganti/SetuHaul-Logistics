@@ -1,0 +1,46 @@
+{% import "_macros.html" as m with context %}
+<div class="card" id="card-detail" data-shipment="{{ card.shipment_id }}">
+  <h2>{{ card.truck_registration or '—' }} · {{ card.shipment_id }}
+    <button class="secondary" type="button" onclick="document.getElementById('detail').innerHTML=''">Close</button></h2>
+  <dl class="kv"><dt>Order</dt><dd>{{ card.order_reference }}</dd><dt>Driver</dt><dd>{{ card.driver_name or '—' }}</dd>
+    <dt>Booking</dt><dd>{% if card.booked_dock_code %}{{ card.booked_dock_code }} · {{ card.window_start|lt(tz) }}–{{ card.window_end|lt(tz) }} ({{ card.claim_status }}){% else %}none found{% endif %}</dd></dl>
+
+  <h2>Staff and driver times</h2>
+  <table><thead><tr><th>Step</th><th>Staff</th><th>Driver reported</th><th>Gap</th></tr></thead><tbody>
+  {% for t in card.times %}<tr><td>{{ STEP_LABEL[t.step] }}</td>
+    <td>{{ t.staff_ts|lt(tz) if t.staff_ts else '—' }}{% if t.staff_by %}<br><small class="muted">{{ t.staff_source }} · user {{ t.staff_by }}{% if t.is_late_entry %} · <span class="pill warn">late entry</span>{% endif %}</small>{% endif %}</td>
+    <td>{{ t.driver_ts|lt(tz) if t.driver_ts else '—' }}{% if t.driver_dock_code %} <small class="muted">dock {{ t.driver_dock_code }}</small>{% endif %}</td>
+    <td>{% if t.gap_min is not none %}{{ t.gap_min }} min {% if t.gap_flag %}<span class="pill err">flag</span>{% endif %}{% else %}—{% endif %}</td></tr>
+  {% else %}<tr><td colspan="4" class="muted">No steps recorded yet.</td></tr>{% endfor %}</tbody></table>
+
+  <h2>History</h2>
+  {% for h in card.history %}<div>{{ h.event_ts|lt(tz) }} · {{ STEP_LABEL[h.step] }} · {{ h.source }} (user {{ h.recorded_by }}){% if h.late_reason %} · late: {{ h.late_reason }}{% endif %}</div>
+  {% else %}<p class="muted">Nothing yet.</p>{% endfor %}
+
+  {% if card.undo_available %}
+  <form hx-post="/gate/undo" hx-target="#gate-board" hx-swap="innerHTML">{{ m.guard() }}
+    <input type="hidden" name="shipment_id" value="{{ card.shipment_id }}"><input type="hidden" name="facility_id" value="{{ fac.facility_id }}">
+    <button class="danger" type="submit">Undo last step ({{ STEP_LABEL[card.last_step] }})</button></form>
+  {% endif %}
+
+  {% if card.next_step %}
+  <h2>Happened earlier? ({{ STEP_LABEL[card.next_step] }})</h2>
+  <form hx-post="/gate/step" hx-target="#gate-board" hx-swap="innerHTML" class="filters">{{ m.guard() }}
+    <input type="hidden" name="shipment_id" value="{{ card.shipment_id }}"><input type="hidden" name="step" value="{{ card.next_step }}">
+    <input type="hidden" name="facility_id" value="{{ fac.facility_id }}">
+    <label>Time it happened<input type="datetime-local" name="event_local" required></label>
+    <label>Reason (required)<input name="late_reason" required maxlength="200"></label>
+    <button type="submit">Record late entry</button></form>
+  {% if card.next_step in ('SEND_TO_DOCK', 'DOCK_IN') %}
+  <h2>Different dock</h2>
+  <form hx-post="/gate/step" hx-target="#gate-board" hx-swap="innerHTML" class="filters">{{ m.guard() }}
+    <input type="hidden" name="shipment_id" value="{{ card.shipment_id }}"><input type="hidden" name="step" value="{{ card.next_step }}">
+    <input type="hidden" name="facility_id" value="{{ fac.facility_id }}">
+    <label>Dock<select name="dock_id">{% for d in docks %}<option value="{{ d.dock_id }}">{{ d.dock_code }}</option>{% endfor %}</select></label>
+    <label>Reason (required)<input name="dock_reason" required maxlength="200"></label>
+    <button type="submit">{{ STEP_LABEL[card.next_step] }} at this dock</button></form>
+  <p class="muted">If another booking is using that dock now, ops is alerted.</p>
+  {% endif %}
+  {% endif %}
+  {% if card.uncarded %}<p class="muted">No booking here today: tapping Gate in records an unexpected truck and alerts ops.</p>{% endif %}
+</div>

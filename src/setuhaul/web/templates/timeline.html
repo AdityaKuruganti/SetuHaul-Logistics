@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block title %}Dock timeline{% endblock %}
+{% block content %}
+<h1>Dock timeline · {{ fac.facility_name }}</h1>
+<form class="filters" method="get" action="/timeline">
+  {{ m.facility_select(facilities, fac.facility_id) }}
+  <label>Day<input type="date" name="day" value="{{ day }}"></label>
+  <button type="submit">Show</button>
+</form>
+<div id="timeline" hx-get="/timeline/panel?facility_id={{ fac.facility_id|urlencode }}&day={{ day }}"
+     hx-trigger="every {{ poll }}s [!document.querySelector('#timeline form:focus-within')]" hx-swap="innerHTML">
+{% include "_timeline_panel.html" %}
+</div>
+{% endblock %}

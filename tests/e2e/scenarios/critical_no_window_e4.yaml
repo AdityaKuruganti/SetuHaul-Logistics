@@ -1,0 +1,10 @@
+# A CRITICAL load with no feasible window: the bot escalates E4 with a hand-off record.
+name: critical_no_window_e4
+world: {docks: 1, hours: [8, 10], blocked_hours: [8, 9]}
+shipments:
+  - {alias: a, eta_hour: 7.0, priority: CRITICAL}
+start: "06:00"
+steps:
+  - {say: "I am 3 hours late and need a slot", ship: a, policy: book_or_escalate, expect_claims: {a: {HELD: 0}}}
+end:
+  escalations: {a: E4}

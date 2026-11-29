@@ -1,0 +1,21 @@
+# Data-package ops-only MVP flow: book the first slot -> confirm -> pickup -> gate-in -> dock-in -> unload end -> priority reschedule.
+name: ops_only_mvp
+world: {docks: 1, hours: [8, 14]}
+shipments:
+  - {alias: a, eta_hour: 7.0}
+  - {alias: b, eta_hour: 7.0}
+  - {alias: p, eta_hour: 7.0, priority: CRITICAL}
+start: "06:00"
+steps:
+  - {ops: book_first_slot, ship: a, hour: 9, expect_claims: {a: {CONFIRMED: 1}}}
+  - {ops: book_first_slot, ship: b, hour: 11, expect_claims: {b: {CONFIRMED: 1}}}
+  - {ops: pickup, ship: a}
+  # priority reschedule: p (CRITICAL, no booking) takes b's 11:00 slot; b gets a confirmed alternative at 12:00
+  - {at: "06:30", ops: priority_reschedule, ship: p, moved: b, alt_hour: 12, reason: PLANNED_PRIORITY_LOAD, expect_claims: {p: {CONFIRMED: 1}, b: {CONFIRMED: 1}}}
+  - {at: "08:55", ops: facility, ship: a, step: GATE_IN, expect_status: {a: AT_GATE}}
+  - {at: "09:00", ops: facility, ship: a, step: SEND_TO_DOCK}
+  - {at: "09:02", ops: facility, ship: a, step: DOCK_IN, expect_status: {a: IN_DOCK}}
+  - {at: "09:05", ops: facility, ship: a, step: UNLOAD_START}
+  - {at: "09:50", ops: facility, ship: a, step: UNLOAD_END, expect_status: {a: COMPLETED}}
+end:
+  claims: {a: {COMPLETED: 1}, p: {CONFIRMED: 1}, b: {CONFIRMED: 1}}

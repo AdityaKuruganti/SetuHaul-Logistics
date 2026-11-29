@@ -1,0 +1,20 @@
+{
+  "drivers": [
+    {"driver_id": "DRV-T-SUSP", "carrier_id": "CAR001", "driver_name": "Test Suspended", "phone": "+910000000001",
+     "licence_number": "LIC-T-001", "driver_status": "SUSPENDED"}
+  ],
+  "vehicles": [
+    {"vehicle_id": "VEH-T-DEAD", "carrier_id": "CAR001", "vehicle_type_code": "20FT", "registration_number": "TS00T0001",
+     "capacity_kg": 20000, "refrigeration_capable": false, "active_flag": false}
+  ],
+  "assignments": [
+    {"shipment_id": "C-VALID", "carrier_id": "CAR001", "driver_id": "DRV001", "vehicle_id": "VEH001"},
+    {"shipment_id": "C-LOADMISSING", "carrier_id": "CAR001", "driver_id": "DRV001", "vehicle_id": "VEH001"},
+    {"shipment_id": "C-REEFER", "carrier_id": "CAR001", "driver_id": "DRV001", "vehicle_id": "VEH001"},
+    {"shipment_id": "C-TOOHEAVY", "carrier_id": "CAR001", "driver_id": "DRV001", "vehicle_id": "VEH001"},
+    {"shipment_id": "C-BADDRIVER", "carrier_id": "CAR001", "driver_id": "DRV-T-SUSP", "vehicle_id": "VEH001"},
+    {"shipment_id": "C-BADTRUCK", "carrier_id": "CAR001", "driver_id": "DRV001", "vehicle_id": "VEH-T-DEAD"},
+    {"shipment_id": "C-NOPRIORITY", "carrier_id": "CAR001", "driver_id": "DRV001", "vehicle_id": "VEH001"},
+    {"shipment_id": "C-INACTIVEDEST", "carrier_id": "CAR001", "driver_id": "DRV001", "vehicle_id": "VEH001"}
+  ]
+}

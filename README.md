@@ -1,0 +1,81 @@
+# SetuHaul
+
+SetuHaul is a delay-exception chatbot for truck drivers, plus a dock-capacity system that can never double-book. Drivers report delays and ask for slot options in a chat; the code decides feasibility, holds and bookings, and the LLM only handles the conversation. Ops confirms every booking. An ops console runs the gate and docks, and a read-only customer tracking portal shows each customer its own confirmed windows. This is an FDE challenge project.
+
+## Prerequisites
+
+- Windows with Docker Desktop (or any Docker with Compose v2)
+- Python 3.14 (`py -3.14`); `pyproject.toml` allows 3.12 and newer
+
+## Setup
+
+```powershell
+# 1. Start PostgreSQL 16 (host port 5433)
+docker compose up -d
+
+# 2. Create the virtual environment and install the package with dev extras
+py -3.14 -m venv .venv
+.venv\Scripts\python -m pip install -e ".[dev]"
+
+# 3. Optional: copy the local defaults (the code works without it)
+copy .env.example .env
+```
+
+## One command: fresh migrated and seeded dev DB
+
+```powershell
+.venv\Scripts\python -m setuhaul.cli reset-db --yes
+```
+
+This drops and recreates the database named in `DATABASE_URL` (`setuhaul`), runs `alembic upgrade head`, loads the supplied SQLite snapshot, and runs the order checks. `--yes` is required because the dev DB name does not end in `_test`. Any data in the dev DB is lost. The CLI also has `migrate`, `seed` and `run-checks` subcommands.
+
+To re-run the order checks for every shipment without resetting the DB:
+
+```powershell
+.venv\Scripts\python -m setuhaul.cli run-checks
+```
+
+## Running tests
+
+```powershell
+.venv\Scripts\python -m pytest
+```
+
+Tests run against real PostgreSQL (`TEST_DATABASE_URL`, database `setuhaul_test`). The container must be running. The test database is created by `docker/init-test-db.sql`, which Postgres runs only when the volume is first created. If `setuhaul_test` is missing, recreate the volume with `docker compose down -v` and then `docker compose up -d`. That command also deletes the dev data.
+
+## Configuration
+
+- `src/setuhaul/config.py` (`Settings`) is the source of truth for every setting. Values come from environment variables or `.env`.
+- `.env.example` lists the local defaults: database URLs, connection pool, tracing exporter, and all timers and thresholds.
+- Timers and thresholds (hold TTL, alerts, gaps, expiries) are proposals to confirm with the client. Their proposed values are in the "Proposed defaults" table in `docs/architecture/setuhaul-architecture-detailed.md`.
+- Never commit a `.env` with secrets.
+
+## Project layout
+
+```
+SetuHaul-Logistics/
+  CLAUDE.md                  project guide (read first)
+  docker-compose.yml         PostgreSQL 16, host port 5433
+  docker/init-test-db.sql    creates the setuhaul_test database
+  .env.example               local defaults and thresholds
+  pyproject.toml             dependencies and pytest config
+  alembic.ini, migrations/   0001 supplied schema, 0002 new tables, 0003 orders and pickups
+  src/setuhaul/              config, db, clock, tracing, metering, pricing,
+                             repositories/, seed/loader.py, cli.py
+                             orders/ (feed import, order checks), pickups/,
+                             escalations.py, feasibility/ (pure rules, engine,
+                             read-only facts), eta/ (ETA estimate)
+  tests/                     pytest, real PostgreSQL
+  docs/architecture/         architecture, detailed design, development plan
+  docs/dev/                  runbooks (ops, deploy)
+  dev-artifacts/             build briefs, handoff notes, samples (not needed to build or run)
+  SetuHaul_Data_Package/     supplied SQLite snapshot, schema and seed SQL (do not modify)
+```
+
+## Documentation
+
+- Architecture (diagrams first): [docs/architecture/setuhaul-architecture.md](docs/architecture/setuhaul-architecture.md) and the [HTML version](docs/architecture/setuhaul-architecture.html)
+- Architecture (rationale, tables, proposed defaults): [docs/architecture/setuhaul-architecture-detailed.md](docs/architecture/setuhaul-architecture-detailed.md)
+- Development plan (blocks B1 to B14, phases, exit gates): [docs/architecture/setuhaul-dev-plan.md](docs/architecture/setuhaul-dev-plan.md)
+- Runbooks: [docs/dev/runbook.md](docs/dev/runbook.md), [docs/dev/deploy-runbook.md](docs/dev/deploy-runbook.md)
+- Build briefs and status (working material): [dev-artifacts/](dev-artifacts/), starting with [dev-artifacts/handoff/progress.md](dev-artifacts/handoff/progress.md)

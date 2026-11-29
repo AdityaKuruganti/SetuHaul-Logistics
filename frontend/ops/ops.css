@@ -1,0 +1,7 @@
+/* Ops console extras; the shared base.css carries tokens, tables, cards, timeline and gate styles. */
+details summary{cursor:pointer;min-height:32px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.actions form,.card form{margin:4px 0}
+.code-once{font-size:1.8rem;letter-spacing:.2em}
+.chat-line{margin:2px 0}
+.dockrow .track{min-width:600px}

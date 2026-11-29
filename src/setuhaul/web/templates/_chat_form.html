@@ -1,0 +1,5 @@
+<form id="send-form" {% if oob %}hx-swap-oob="true"{% endif %} hx-post="/driver/send" hx-target="#panel" hx-swap="innerHTML" hx-disabled-elt="find button" class="composer">
+  <input type="hidden" name="csrf_token" value="{{ csrf }}"><input type="hidden" name="client_message_id" value="{{ new_id() }}">
+  <textarea name="text" rows="2" maxlength="{{ max_chars }}" placeholder="Type a message" aria-label="Message" required>{{ draft or '' }}</textarea>
+  <button class="big" type="submit">Send</button>
+</form>

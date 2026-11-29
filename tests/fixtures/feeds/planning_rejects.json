@@ -1,0 +1,28 @@
+{
+  "orders": [
+    {"shipment_id": "R-OK", "order_reference": "ORD-R-001", "origin_name": "Neemrana Plant", "origin_city": "Neemrana",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "Test Customer R", "product_category": "FMCG",
+     "load_weight_kg": 5000, "required_dock_type": "STANDARD", "temperature_control_required": false, "priority_code": "NORMAL",
+     "planned_departure_ts": "2026-08-05T06:00:00+05:30", "original_eta_ts": "2026-08-05T12:00:00+05:30", "expected_unload_min": 45},
+    {"shipment_id": "R-NOREF", "origin_name": "Neemrana Plant", "origin_city": "Neemrana",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "Test Customer R", "product_category": "FMCG",
+     "load_weight_kg": 5000, "required_dock_type": "STANDARD", "temperature_control_required": false, "priority_code": "NORMAL",
+     "planned_departure_ts": "2026-08-05T06:00:00+05:30", "original_eta_ts": "2026-08-05T12:00:00+05:30", "expected_unload_min": 45},
+    {"shipment_id": "R-DUP", "order_reference": " ord-r-001 ", "origin_name": "Neemrana Plant", "origin_city": "Neemrana",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "Test Customer R", "product_category": "FMCG",
+     "load_weight_kg": 5000, "required_dock_type": "STANDARD", "temperature_control_required": false, "priority_code": "NORMAL",
+     "planned_departure_ts": "2026-08-05T06:00:00+05:30", "original_eta_ts": "2026-08-05T12:00:00+05:30", "expected_unload_min": 45},
+    {"shipment_id": "R-NODEST", "order_reference": "ORD-R-004", "origin_name": "Neemrana Plant", "origin_city": "Neemrana",
+     "destination_facility_id": "FAC-NOWHERE", "customer_name": "Test Customer R", "product_category": "FMCG",
+     "load_weight_kg": 5000, "required_dock_type": "STANDARD", "temperature_control_required": false, "priority_code": "NORMAL",
+     "planned_departure_ts": "2026-08-05T06:00:00+05:30", "original_eta_ts": "2026-08-05T12:00:00+05:30", "expected_unload_min": 45},
+    {"shipment_id": "R-BADPRIORITY", "order_reference": "ORD-R-005", "origin_name": "Neemrana Plant", "origin_city": "Neemrana",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "Test Customer R", "product_category": "FMCG",
+     "load_weight_kg": 5000, "required_dock_type": "STANDARD", "temperature_control_required": false, "priority_code": "URGENT",
+     "planned_departure_ts": "2026-08-05T06:00:00+05:30", "original_eta_ts": "2026-08-05T12:00:00+05:30", "expected_unload_min": 45},
+    {"shipment_id": "R-OK2", "order_reference": "ORD-R-006", "origin_name": "Neemrana Plant", "origin_city": "Neemrana",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "Test Customer R", "product_category": "FMCG",
+     "load_weight_kg": 5000, "required_dock_type": "STANDARD", "temperature_control_required": false, "priority_code": "NORMAL",
+     "planned_departure_ts": "2026-08-05T06:00:00+05:30", "original_eta_ts": "2026-08-05T12:00:00+05:30", "expected_unload_min": 45}
+  ]
+}

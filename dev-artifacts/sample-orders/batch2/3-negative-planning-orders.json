@@ -1,0 +1,12 @@
+{
+  "orders": [
+    {"shipment_id": "SHP4101", "order_reference": "ORD-261129-291", "origin_name": "FreshBasket Cold Store Ludhiana", "origin_city": "Ludhiana",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "FreshBasket Jaipur", "product_category": "DAIRY",
+     "load_weight_kg": 7000, "pallet_count": 20, "required_dock_type": "REEFER", "temperature_control_required": true,
+     "priority_code": "HIGH", "planned_departure_ts": "2026-11-29T09:30:00+05:30", "original_eta_ts": "2026-11-30T12:30:00+05:30", "expected_unload_min": 40},
+    {"shipment_id": "SHP4102", "order_reference": "ORD-261129-292", "origin_name": "StyleMart Depot Agra", "origin_city": "Agra",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "StyleMart Rajasthan", "product_category": "APPAREL",
+     "pallet_count": 30, "required_dock_type": "STANDARD", "temperature_control_required": false,
+     "priority_code": "NORMAL", "planned_departure_ts": "2026-11-29T10:30:00+05:30", "original_eta_ts": "2026-11-30T14:30:00+05:30"}
+  ]
+}

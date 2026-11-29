@@ -1,0 +1,18 @@
+{% import "_macros.html" as m with context %}
+{{ m.flash(flash) }}
+{% if clear_detail %}<div id="detail" hx-swap-oob="true"></div>{% endif %}
+{% if g.alerts or g.unexpected_trucks %}
+<div class="banner" role="alert" id="alerts">
+  {% for a in g.alerts %}<div>⚠ {{ a.alert_type.replace('_',' ').lower() }}{% if a.shipment_id %} · {{ a.shipment_id }}{% endif %}</div>{% endfor %}
+  {% for u in g.unexpected_trucks %}<div>⚠ unexpected truck at {{ u.event_ts|lt(tz) }}{% if u.shipment_id %} · {{ u.shipment_id }}{% elif u.details and u.details.identity %} · {{ u.details.identity.values()|join(' · ') }}{% endif %}</div>{% endfor %}
+</div>
+{% endif %}
+<div class="cols">
+  {% for key, title in columns %}
+  <section aria-label="{{ title }}" id="col-{{ key }}">
+    <h2>{{ title }} · {{ g[key]|length }}</h2>
+    {% for c in g[key] %}{% include "_gate_card.html" %}{% else %}<p class="muted">Nobody here.</p>{% endfor %}
+    {% if key == 'leaving' %}<p class="muted">Closed today: <b>{{ g.closed_today }}</b></p>{% endif %}
+  </section>
+  {% endfor %}
+</div>

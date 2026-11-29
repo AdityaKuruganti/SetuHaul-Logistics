@@ -1,0 +1,9 @@
+<section id="messages" class="messages" aria-live="polite" aria-label="Conversation">
+  {% if view.takeover %}<div class="flash ok" role="status">A person from the SetuHaul ops team is handling this chat and will reply here.</div>{% endif %}
+  {% for m in view.messages %}
+  <div class="msg {{ 'mine' if m.mine else 'theirs' }}" data-sender="{{ m.sender }}">
+    <small>{{ m.who }} · {{ m.ts|lt }}</small>
+    <div class="body">{{ m.text }}</div>
+  </div>
+  {% else %}<p class="muted">No messages yet. Choose an option below or type a message.</p>{% endfor %}
+</section>

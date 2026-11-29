@@ -1,0 +1,45 @@
+{% import "_macros.html" as m with context %}
+{{ m.flash(flash) }}
+{% macro hidden() %}{{ m.guard() }}<input type="hidden" name="facility_id" value="{{ f_facility }}">{% endmacro %}
+<h2>Booking requests to decide ({{ queue.requests|length }})</h2>
+{% for r in queue.requests %}
+{% set tzn = tz.get(r.facility_id) %}
+<div class="card {{ 'flag' if r.overdue }}" data-claim="{{ r.claim_id }}">
+  <div><b>{{ r.shipment_id }}</b> <span class="muted">{{ r.order_reference }} · {{ r.customer_name }}</span>
+    <span class="pill {{ 'warn' if r.priority_code in ('HIGH','CRITICAL') }}">{{ r.priority_code }}</span>
+    {% if r.overdue %}<span class="pill err">overdue {{ r.waiting_min|hm }}</span>{% else %}<span class="pill">waiting {{ r.waiting_min|hm }}</span>{% endif %}</div>
+  <div>Asked for {{ r.dock_code }} · {{ r.window_start|ldt(tzn) }}–{{ r.window_end|lt(tzn) }}{% if r.slot_count > 1 %} ({{ r.slot_count }} slots){% endif %}</div>
+  <div class="actions">
+    <form class="inline" hx-post="/approvals/{{ r.claim_id }}/confirm" hx-target="#approvals" hx-swap="innerHTML">{{ hidden() }}<button type="submit">Confirm</button></form>
+    <form class="inline" hx-post="/approvals/{{ r.claim_id }}/reject" hx-target="#approvals" hx-swap="innerHTML">{{ hidden() }}
+      <input name="reason" placeholder="Reason (required)" required maxlength="200"><button class="danger" type="submit">Reject</button></form>
+  </div>
+  <details><summary>Assign another dock / slot</summary>
+    {% for a in r.alternatives %}
+    <form class="inline" hx-post="/approvals/{{ r.claim_id }}/assign" hx-target="#approvals" hx-swap="innerHTML">{{ hidden() }}
+      <input type="hidden" name="target_start_slot_id" value="{{ a.start_slot_id }}"><input type="hidden" name="reason" value="Chosen by ops from ranked options">
+      <button class="secondary" type="submit">{{ a.dock_code }} · {{ a.window_start|lt(tzn) }}–{{ a.window_end|lt(tzn) }}{% for w in a.warnings %} ⚠ {{ w }}{% endfor %}</button></form>
+    {% else %}<p class="muted">No other free feasible slot right now.</p>{% endfor %}
+    <form class="inline" hx-post="/approvals/{{ r.claim_id }}/assign" hx-target="#approvals" hx-swap="innerHTML">{{ hidden() }}
+      <input type="hidden" name="mode" value="reroute"><input name="target_start_slot_id" placeholder="Slot id at another facility" required>
+      <input name="reason" placeholder="Reason" required maxlength="200"><button class="secondary" type="submit">Reroute facility</button></form>
+  </details>
+</div>
+{% else %}<p class="muted">No pending booking requests.</p>{% endfor %}
+
+<h2>Valid orders without a booking ({{ queue.book_first|length }})</h2>
+{% for o in queue.book_first %}
+{% set tzn = tz.get(o.facility_id) %}
+<div class="card {{ 'flag' if o.overdue }}" data-shipment="{{ o.shipment_id }}">
+  <div><b>{{ o.shipment_id }}</b> <span class="muted">{{ o.order_reference }} · {{ o.customer_name }} · {{ o.driver_name or 'no driver' }} · {{ o.truck_registration or 'no truck' }}</span>
+    <span class="pill {{ 'warn' if o.priority_code in ('HIGH','CRITICAL') }}">{{ o.priority_code }}</span>
+    {% if o.priority_defaulted %}<span class="pill warn">priority defaulted</span>{% endif %}
+    {% if o.overdue %}<span class="pill err">waiting {{ o.waiting_min|hm }}</span>{% else %}<span class="pill">waiting {{ o.waiting_min|hm }}</span>{% endif %}</div>
+  <div>Book the first slot:</div>
+  {% for opt in o.options %}
+  <form class="inline" hx-post="/approvals/book" hx-target="#approvals" hx-swap="innerHTML">{{ hidden() }}
+    <input type="hidden" name="shipment_id" value="{{ o.shipment_id }}"><input type="hidden" name="start_slot_id" value="{{ opt.start_slot_id }}">
+    <button type="submit">{{ opt.dock_code }} · {{ opt.window_start|lt(tzn) }}–{{ opt.window_end|lt(tzn) }}{% if opt.slot_count > 1 %} ({{ opt.slot_count }} slots){% endif %}{% for w in opt.warnings %} ⚠ {{ w }}{% endfor %}</button></form>
+  {% else %}<span class="muted">No free feasible slot. See the dock timeline for priority moves.</span>{% endfor %}
+</div>
+{% else %}<p class="muted">Every valid order has a booking.</p>{% endfor %}

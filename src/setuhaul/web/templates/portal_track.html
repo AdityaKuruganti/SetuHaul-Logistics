@@ -1,0 +1,10 @@
+{% extends "portal_base.html" %}
+{% block content %}
+<form class="card" method="post" action="/track" autocomplete="off">
+  <h1>Track your order</h1>
+  <p class="muted">Enter the tracking id from your delivery message, for example TRK-7K2M-9PQ4.</p>
+  {% if error %}<div class="flash err" role="alert" id="track-error">{{ error }}</div>{% endif %}
+  <label>Tracking id<input name="tracking_id" autocapitalize="characters" spellcheck="false" maxlength="32" required autofocus placeholder="TRK-XXXX-XXXX"></label>
+  <button class="big" type="submit">Track</button>
+</form>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block title %}Gate and docks{% endblock %}
+{% block content %}
+<h1>Gate and docks · {{ fac.facility_name }} <small class="muted">{{ now|lt(tz) }}</small></h1>
+<div class="filters">
+  {% if facilities|length > 1 %}<form method="get" action="/gate">{{ m.facility_select(facilities, fac.facility_id) }}</form>{% endif %}
+  <form hx-get="/gate/find" hx-target="#find-results" hx-trigger="submit, keyup changed delay:400ms from:#q">
+    <input type="hidden" name="facility_id" value="{{ fac.facility_id }}">
+    <label>Find a truck<input id="q" name="q" placeholder="Truck number, order id or driver" autocomplete="off"></label>
+  </form>
+</div>
+<div id="find-results"></div>
+<div id="gate-board" hx-get="/gate/board?facility_id={{ fac.facility_id|urlencode }}"
+     hx-trigger="every {{ poll }}s [!document.querySelector('#gate-board form:focus-within')]" hx-swap="innerHTML">
+{% include "_gate_board.html" %}
+</div>
+<div class="card">
+  <details><summary><b>Unexpected truck</b> (no booking found)</summary>
+    <form hx-post="/gate/unexpected" hx-target="#gate-board" hx-swap="innerHTML" class="filters">
+      {{ m.guard() }}<input type="hidden" name="facility_id" value="{{ fac.facility_id }}">
+      <label>Truck number<input name="truck_registration" maxlength="64"></label>
+      <label>Order id<input name="order_reference" maxlength="64"></label>
+      <label>Carrier<input name="carrier_name" maxlength="64"></label>
+      <label>Driver<input name="driver_name" maxlength="64"></label>
+      <button class="danger" type="submit">Record unexpected truck</button>
+    </form>
+    <p class="muted">The truck is recorded at the gate and ops is alerted. The gate never creates a booking.</p>
+  </details>
+</div>
+<div id="detail" aria-live="polite"></div>
+{% endblock %}

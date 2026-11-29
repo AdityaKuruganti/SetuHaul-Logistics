@@ -1,0 +1,12 @@
+# Two drivers, one free run left: exactly one gets the hold; the other is never double booked.
+name: two_drivers_last_slot
+world: {docks: 2, hours: [8, 10], blocked_hours: [9], leave_free: {8: 1}}
+shipments:
+  - {alias: a, eta_hour: 7.0}
+  - {alias: b, eta_hour: 7.0}
+start: "06:00"
+steps:
+  - {say: "late, need a slot", ship: a, policy: book, expect_claims: {a: {HELD: 1}}}
+  - {advance_min: 1, say: "late, need a slot", ship: b, policy: book, expect_claims: {b: {HELD: 0}}}
+end:
+  claims: {a: {HELD: 1}}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Escalations{% endblock %}
+{% block content %}
+<h1>Escalation queue</h1>
+<form class="filters" method="get" action="/escalations">
+  <label>Facility<select name="facility_id"><option value="">All</option>
+    {% for f in facilities %}<option value="{{ f.facility_id }}" {{ 'selected' if f.facility_id == f_facility }}>{{ f.facility_name }}</option>{% endfor %}</select></label>
+  <label>Trigger<select name="trigger"><option value="">Any</option>{% for t in triggers %}<option {{ 'selected' if t == f_trigger }}>{{ t }}</option>{% endfor %}</select></label>
+  <button type="submit">Filter</button>
+</form>
+<div id="escalations" hx-get="/escalations/panel?facility_id={{ f_facility|urlencode }}&trigger={{ f_trigger|urlencode }}"
+     hx-trigger="every {{ poll }}s [!document.querySelector('#escalations form:focus-within')]" hx-swap="innerHTML">
+{% include "_escalations_panel.html" %}
+</div>
+{% endblock %}

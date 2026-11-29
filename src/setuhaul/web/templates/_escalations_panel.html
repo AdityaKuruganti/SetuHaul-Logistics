@@ -1,0 +1,44 @@
+{% import "_macros.html" as m with context %}
+{{ m.flash(flash) }}
+{% for e in queue %}
+<div class="card" data-escalation="{{ e.escalation_id }}">
+  <div><span class="pill err">{{ e.trigger_code }}</span> <b>{{ e.handoff.summary_code }}</b>
+    {% if e.shipment_id %}· {{ e.shipment_id }} <span class="muted">{{ e.order_reference }}</span>{% endif %}
+    <span class="pill">{{ e.status }}</span>{% if e.assigned_to %}<span class="pill">user {{ e.assigned_to }}</span>{% endif %}
+    <span class="muted">open {{ e.age_min|hm }}</span></div>
+  <details open><summary>Hand-off record</summary>
+    <dl class="kv"><dt>Trigger</dt><dd>{{ e.trigger_detail or e.trigger_code }}</dd>
+    {% for k, v in e.handoff.facts.items() %}<dt>{{ k }}</dt><dd>{{ v if v is string or v is number else v|tojson }}</dd>{% endfor %}
+    {% if e.handoff.options_tried %}<dt>Options tried</dt><dd>{{ e.handoff.options_tried|tojson }}</dd>{% endif %}</dl>
+  </details>
+  {% set th = threads.get(e.escalation_id) %}
+  {% if th %}
+  <details class="takeover" data-thread="{{ th.thread_id }}" {{ 'open' if th.takeover }}><summary>Driver chat{% if th.takeover %} · <span class="pill warn">taken over{% if th.taken_by %} by user {{ th.taken_by }}{% endif %}</span>{% endif %}</summary>
+    {% for msg in th.messages %}<div class="muted"><b>{{ msg.sender_type }}</b> {{ msg.message_ts|lt }}: {{ msg.message_text }}</div>{% else %}<div class="muted">No messages yet.</div>{% endfor %}
+    {% if th.takeover %}
+    <form class="inline" hx-post="/threads/{{ th.thread_id }}/message" hx-target="#escalations" hx-swap="innerHTML">{{ m.guard() }}
+      <input type="hidden" name="facility_id" value="{{ f_facility }}"><input type="hidden" name="trigger" value="{{ f_trigger }}">
+      <input name="message" placeholder="Reply to the driver" maxlength="1000" required><button type="submit">Send</button></form>
+    <form class="inline" hx-post="/threads/{{ th.thread_id }}/release" hx-target="#escalations" hx-swap="innerHTML">{{ m.guard() }}
+      <input type="hidden" name="facility_id" value="{{ f_facility }}"><input type="hidden" name="trigger" value="{{ f_trigger }}">
+      <button class="secondary" type="submit">Release to bot</button></form>
+    {% else %}
+    <form class="inline" hx-post="/threads/{{ th.thread_id }}/takeover" hx-target="#escalations" hx-swap="innerHTML">{{ m.guard() }}
+      <input type="hidden" name="facility_id" value="{{ f_facility }}"><input type="hidden" name="trigger" value="{{ f_trigger }}">
+      <button class="secondary" type="submit">Take over chat</button></form>
+    {% endif %}
+  </details>
+  {% endif %}
+  <div class="actions">
+    {% if e.status == 'OPEN' %}
+    <form class="inline" hx-post="/escalations/{{ e.escalation_id }}/take" hx-target="#escalations" hx-swap="innerHTML">{{ m.guard() }}
+      <input type="hidden" name="facility_id" value="{{ f_facility }}"><input type="hidden" name="trigger" value="{{ f_trigger }}">
+      <button class="secondary" type="submit">Take</button></form>
+    {% endif %}
+    <form class="inline" hx-post="/escalations/{{ e.escalation_id }}/resolve" hx-target="#escalations" hx-swap="innerHTML">{{ m.guard() }}
+      <input type="hidden" name="facility_id" value="{{ f_facility }}"><input type="hidden" name="trigger" value="{{ f_trigger }}">
+      <select name="resolution_code" aria-label="Resolution">{% for r in resolutions %}<option>{{ r }}</option>{% endfor %}</select>
+      <input name="note" placeholder="Note (optional)" maxlength="500"><button type="submit">Resolve</button></form>
+  </div>
+</div>
+{% else %}<p class="muted">No open escalations.</p>{% endfor %}

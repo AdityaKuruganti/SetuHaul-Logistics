@@ -1,0 +1,6 @@
+{% macro send_form(text, label, csrf, new_id, css='quick') -%}
+<form hx-post="/driver/send" hx-target="#panel" hx-swap="innerHTML" hx-disabled-elt="find button" class="inline">
+  <input type="hidden" name="csrf_token" value="{{ csrf }}"><input type="hidden" name="client_message_id" value="{{ new_id() }}">
+  <input type="hidden" name="text" value="{{ text }}"><button class="{{ css }}" type="submit">{{ label }}</button>
+</form>
+{%- endmacro %}

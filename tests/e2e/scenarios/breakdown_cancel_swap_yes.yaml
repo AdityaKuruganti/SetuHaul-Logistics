@@ -1,0 +1,14 @@
+# Breakdown: "cancel it" -> prepare only (swap first); cancel happens only after an explicit YES.
+name: breakdown_cancel_swap_yes
+world: {docks: 2, hours: [8, 14]}
+shipments:
+  - {alias: a, eta_hour: 7.5}
+start: "06:00"
+steps:
+  - {say: "I need a slot", ship: a, policy: book}
+  - {advance_min: 1, say: "send it", ship: a, policy: send}
+  - {advance_min: 1, ops: confirm, ship: a, expect_claims: {a: {CONFIRMED: 1}}}
+  - {advance_min: 5, say: "my truck broke down, cancel it", ship: a, policy: cancel_prepare, expect_claims: {a: {CONFIRMED: 1}}}
+  - {advance_min: 1, say: "YES", ship: a, policy: cancel_yes, expect_claims: {a: {CONFIRMED: 0, CANCELLED: 1}}}
+end:
+  claims: {a: {CANCELLED: 1}}

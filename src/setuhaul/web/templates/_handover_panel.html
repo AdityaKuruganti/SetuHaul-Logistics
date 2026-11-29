@@ -1,0 +1,14 @@
+{% import "_macros.html" as m with context %}
+{{ m.flash(flash) }}
+<section class="card" aria-label="Driver handover code">
+  <h2>Driver handover code</h2>
+  {% if new_code %}
+  <p>Give this code to the driver at handover. It is shown only now and stored only as a hash.</p>
+  <p><code id="handover-code" style="font-size:1.8rem;letter-spacing:.2em">{{ new_code }}</code></p>
+  {% elif code_row %}
+  <p class="muted">A code is active (generated {{ code_row.issued_at|ldt(ship.timezone) }}). It cannot be shown again; generating a new one revokes it.</p>
+  {% else %}<p class="muted">No active code.</p>{% endif %}
+  <p class="muted">The driver signs in with this code and the truck number {{ ship.registration_number or '' }}.</p>
+  <form class="inline" hx-post="/shipments/{{ ship.shipment_id }}/handover-code" hx-target="#handover" hx-swap="innerHTML">{{ m.guard() }}
+    <button type="submit">{{ 'Generate a new code' if code_row or new_code else 'Generate handover code' }}</button></form>
+</section>

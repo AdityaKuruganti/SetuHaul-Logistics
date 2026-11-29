@@ -1,0 +1,9 @@
+{
+  "assignments": [
+    {"shipment_id": "SHP3001", "carrier_id": "CAR001", "driver_id": "DRV001", "vehicle_id": "VEH001"},
+    {"shipment_id": "SHP3002", "carrier_id": "CAR003", "driver_id": "DRV005", "vehicle_id": "VEH005"},
+    {"shipment_id": "SHP3003", "carrier_id": "CAR003", "driver_id": "DRV006", "vehicle_id": "VEH011"},
+    {"shipment_id": "SHP3004", "carrier_id": "CAR002", "driver_id": "DRV003", "vehicle_id": "VEH004"},
+    {"shipment_id": "SHP3005", "carrier_id": "CAR002", "driver_id": "DRV010", "vehicle_id": "VEH014"}
+  ]
+}

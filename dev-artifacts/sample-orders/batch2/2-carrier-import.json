@@ -1,0 +1,29 @@
+{
+  "drivers": [
+    {"driver_id": "DRV022", "carrier_id": "CAR001", "driver_name": "Test Driver Six", "phone": "+919800000022", "licence_number": "RJ1420260022", "home_base_city": "Delhi"},
+    {"driver_id": "DRV023", "carrier_id": "CAR003", "driver_name": "Test Driver Seven", "phone": "+919800000023", "licence_number": "PB1020260023", "home_base_city": "Chandigarh"},
+    {"driver_id": "DRV024", "carrier_id": "CAR003", "driver_name": "Test Driver Eight", "phone": "+919800000024", "licence_number": "PB1020260024", "home_base_city": "Gurugram"},
+    {"driver_id": "DRV025", "carrier_id": "CAR002", "driver_name": "Test Driver Nine", "phone": "+919800000025", "licence_number": "UP1420260025", "home_base_city": "Noida"},
+    {"driver_id": "DRV026", "carrier_id": "CAR002", "driver_name": "Test Driver Ten", "phone": "+919800000026", "licence_number": "UP1420260026", "home_base_city": "Agra"},
+    {"driver_id": "DRV027", "carrier_id": "CAR004", "driver_name": "Test Driver Eleven", "phone": "+919800000027", "licence_number": "HR2620260027", "home_base_city": "Ludhiana"},
+    {"driver_id": "DRV028", "carrier_id": "CAR003", "driver_name": "Test Driver Twelve", "phone": "+919800000028", "licence_number": "HR2620260028", "home_base_city": "Karnal"}
+  ],
+  "vehicles": [
+    {"vehicle_id": "VEH022", "carrier_id": "CAR001", "vehicle_type_code": "32FT_SXL", "registration_number": "RJ14TS6022", "capacity_kg": 15000, "refrigeration_capable": false},
+    {"vehicle_id": "VEH023", "carrier_id": "CAR003", "vehicle_type_code": "REEFER_32", "registration_number": "PB10TS6023", "capacity_kg": 12000, "refrigeration_capable": true},
+    {"vehicle_id": "VEH024", "carrier_id": "CAR003", "vehicle_type_code": "HEAVY_40", "registration_number": "PB10TS6024", "capacity_kg": 32000, "refrigeration_capable": false},
+    {"vehicle_id": "VEH025", "carrier_id": "CAR002", "vehicle_type_code": "20FT", "registration_number": "UP14TS6025", "capacity_kg": 9000, "refrigeration_capable": false},
+    {"vehicle_id": "VEH026", "carrier_id": "CAR002", "vehicle_type_code": "32FT_MXL", "registration_number": "UP14TS6026", "capacity_kg": 21000, "refrigeration_capable": false},
+    {"vehicle_id": "VEH027", "carrier_id": "CAR004", "vehicle_type_code": "32FT_SXL", "registration_number": "HR26TS6027", "capacity_kg": 15000, "refrigeration_capable": false},
+    {"vehicle_id": "VEH028", "carrier_id": "CAR003", "vehicle_type_code": "REEFER_32", "registration_number": "HR26TS6028", "capacity_kg": 12000, "refrigeration_capable": true}
+  ],
+  "assignments": [
+    {"shipment_id": "SHP4001", "carrier_id": "CAR001", "driver_id": "DRV022", "vehicle_id": "VEH022", "departed_at": "2026-11-29T08:15:00+05:30", "reported_order_reference": "ORD-261129-201"},
+    {"shipment_id": "SHP4002", "carrier_id": "CAR003", "driver_id": "DRV023", "vehicle_id": "VEH023", "departed_at": "2026-11-29T07:15:00+05:30", "reported_order_reference": "ORD-261129-202"},
+    {"shipment_id": "SHP4003", "carrier_id": "CAR003", "driver_id": "DRV024", "vehicle_id": "VEH024", "departed_at": "2026-11-29T09:15:00+05:30", "reported_order_reference": "ORD-261129-203"},
+    {"shipment_id": "SHP4004", "carrier_id": "CAR002", "driver_id": "DRV025", "vehicle_id": "VEH025", "departed_at": "2026-11-29T10:15:00+05:30", "reported_order_reference": "ORD-261129-204"},
+    {"shipment_id": "SHP4005", "carrier_id": "CAR002", "driver_id": "DRV026", "vehicle_id": "VEH026", "departed_at": "2026-11-29T11:15:00+05:30", "reported_order_reference": "ORD-261129-205"},
+    {"shipment_id": "SHP4006", "carrier_id": "CAR004", "driver_id": "DRV027", "vehicle_id": "VEH027", "departed_at": "2026-11-29T06:15:00+05:30", "reported_order_reference": "ORD-261129-206"},
+    {"shipment_id": "SHP4007", "carrier_id": "CAR003", "driver_id": "DRV028", "vehicle_id": "VEH028", "departed_at": "2026-11-29T08:45:00+05:30", "reported_order_reference": "ORD-261129-207"}
+  ]
+}

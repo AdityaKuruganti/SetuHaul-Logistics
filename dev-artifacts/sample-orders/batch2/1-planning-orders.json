@@ -1,0 +1,32 @@
+{
+  "orders": [
+    {"shipment_id": "SHP4001", "order_reference": "ORD-261129-201", "origin_name": "RajRetail Warehouse Delhi", "origin_city": "Delhi",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "RajRetail Distribution", "product_category": "FMCG",
+     "load_weight_kg": 10000, "pallet_count": 32, "required_dock_type": "STANDARD", "temperature_control_required": false,
+     "priority_code": "NORMAL", "planned_departure_ts": "2026-11-29T08:00:00+05:30", "original_eta_ts": "2026-11-30T09:30:00+05:30", "expected_unload_min": 45},
+    {"shipment_id": "SHP4002", "order_reference": "ORD-261129-202", "origin_name": "CareSupply Cold Store Chandigarh", "origin_city": "Chandigarh",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "CareSupply Rajasthan", "product_category": "PHARMA",
+     "load_weight_kg": 6000, "pallet_count": 18, "required_dock_type": "REEFER", "temperature_control_required": true,
+     "priority_code": "HIGH", "planned_departure_ts": "2026-11-29T07:00:00+05:30", "original_eta_ts": "2026-11-30T10:30:00+05:30", "expected_unload_min": 40},
+    {"shipment_id": "SHP4003", "order_reference": "ORD-261129-203", "origin_name": "BuildPro Yard Gurugram", "origin_city": "Gurugram",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "BuildPro Rajasthan", "product_category": "BUILDING_MATERIAL",
+     "load_weight_kg": 29000, "pallet_count": 20, "required_dock_type": "HEAVY", "temperature_control_required": false,
+     "priority_code": "NORMAL", "planned_departure_ts": "2026-11-29T09:00:00+05:30", "original_eta_ts": "2026-11-30T12:00:00+05:30", "expected_unload_min": 60},
+    {"shipment_id": "SHP4004", "order_reference": "ORD-261129-204", "origin_name": "ElectroWorld Hub Noida", "origin_city": "Noida",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "ElectroWorld Jaipur", "product_category": "ELECTRONICS",
+     "load_weight_kg": 8000, "pallet_count": 26, "required_dock_type": "STANDARD", "temperature_control_required": false,
+     "priority_code": "CRITICAL", "planned_departure_ts": "2026-11-29T10:00:00+05:30", "original_eta_ts": "2026-11-30T11:00:00+05:30", "expected_unload_min": 30},
+    {"shipment_id": "SHP4005", "order_reference": "ORD-261129-205", "origin_name": "HomeCraft Depot Agra", "origin_city": "Agra",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "HomeCraft Retail", "product_category": "FURNITURE",
+     "load_weight_kg": 16000, "pallet_count": 40, "required_dock_type": "STANDARD", "temperature_control_required": false,
+     "planned_departure_ts": "2026-11-29T11:00:00+05:30", "original_eta_ts": "2026-11-30T13:00:00+05:30", "expected_unload_min": 50},
+    {"shipment_id": "SHP4006", "order_reference": "ORD-261129-206", "origin_name": "NorthWest Retail DC Ludhiana", "origin_city": "Ludhiana",
+     "destination_facility_id": "FAC-GGN-01", "customer_name": "NorthWest Retail", "product_category": "APPAREL",
+     "load_weight_kg": 14000, "pallet_count": 44, "required_dock_type": "STANDARD", "temperature_control_required": false,
+     "priority_code": "NORMAL", "planned_departure_ts": "2026-11-29T06:00:00+05:30", "original_eta_ts": "2026-11-30T09:00:00+05:30", "expected_unload_min": 45},
+    {"shipment_id": "SHP4007", "order_reference": "ORD-261129-207", "origin_name": "AgriServe Cold Chain Karnal", "origin_city": "Karnal",
+     "destination_facility_id": "FAC-GGN-01", "customer_name": "AgriServe Jaipur", "product_category": "FROZEN_FOOD",
+     "load_weight_kg": 9000, "pallet_count": 28, "required_dock_type": "REEFER", "temperature_control_required": true,
+     "priority_code": "HIGH", "planned_departure_ts": "2026-11-29T08:30:00+05:30", "original_eta_ts": "2026-11-30T10:30:00+05:30", "expected_unload_min": 50}
+  ]
+}

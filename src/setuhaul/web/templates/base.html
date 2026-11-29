@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Console{% endblock %} · SetuHaul</title>
+<link rel="stylesheet" href="/static/console.css">
+<script src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.min.js" crossorigin="anonymous"></script>
+</head>
+<body hx-headers='{"X-CSRF-Token": "{{ csrf }}"}'>
+<header class="top">
+  <strong>SetuHaul</strong>
+  {% if user %}
+  <nav aria-label="Console sections">
+    <a href="/board" class="{{ 'active' if active == 'board' }}">Board</a>
+    {% if user.role in ('OPS','OPS_LEAD') %}<a href="/approvals" class="{{ 'active' if active == 'approvals' }}">Approvals</a>
+    <a href="/timeline" class="{{ 'active' if active == 'timeline' }}">Dock timeline</a>{% endif %}
+    <a href="/gate" class="{{ 'active' if active == 'gate' }}">Gate and docks</a>
+    {% if user.role in ('OPS','OPS_LEAD') %}<a href="/escalations" class="{{ 'active' if active == 'escalations' }}">Escalations</a>
+    <a href="/traces" data-slot="traces" class="{{ 'active' if active == 'traces' }}">Traces</a>{% endif %}
+    {% if user.role == 'OPS_LEAD' %}<a href="/costs" data-slot="cost" class="{{ 'active' if active == 'cost' }}">Cost</a>{% endif %}
+  </nav>
+  <form class="who" method="post" action="/logout">
+    <span>{{ user.display_name }} · {{ user.role }}</span>
+    <input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="secondary" type="submit">Sign out</button>
+  </form>
+  {% endif %}
+</header>
+<main>{% block content %}{% endblock %}</main>
+<div id="toast" aria-live="polite"></div>
+<footer>Request id: <code id="request-id">{{ request_id }}</code></footer>
+<script>
+document.body.addEventListener('htmx:responseError', function (e) {
+  var rid = e.detail.xhr.getResponseHeader('X-Request-ID') || '';
+  var t = document.getElementById('toast');
+  t.textContent = 'Request failed (' + e.detail.xhr.status + '). Request id: ' + rid;
+  t.className = 'flash err';
+});
+</script>
+</body>
+</html>

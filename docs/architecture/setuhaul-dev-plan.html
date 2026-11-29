@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SetuHaul Development Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-2: #f1f3f8;
+    --text: #111827;
+    --muted: #5b6474;
+    --border: #e3e6ee;
+    --accent: #4f46e5;
+    --accent-soft: #eef2ff;
+    --shadow: 0 1px 2px rgba(16,24,40,.05), 0 4px 16px rgba(16,24,40,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1220;
+      --surface: #111a2c;
+      --surface-2: #17223a;
+      --text: #e5e7eb;
+      --muted: #9aa4b5;
+      --border: #24304a;
+      --accent: #8b93ff;
+      --accent-soft: #1d2547;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.3);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1220;
+    --surface: #111a2c;
+    --surface-2: #17223a;
+    --text: #e5e7eb;
+    --muted: #9aa4b5;
+    --border: #24304a;
+    --accent: #8b93ff;
+    --accent-soft: #1d2547;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.3);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+  nav {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    border-right: 1px solid var(--border); background: var(--surface); padding: 20px 14px;
+  }
+  .brand { font-weight: 700; font-size: 17px; margin: 0 8px 4px; }
+  .brand-sub { color: var(--muted); font-size: 12.5px; margin: 0 8px 18px; }
+  nav a {
+    display: flex; gap: 10px; align-items: baseline; padding: 7px 10px; border-radius: 8px;
+    color: var(--text); text-decoration: none; font-size: 14px;
+  }
+  nav a .n { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 18px; font-size: 12.5px; }
+  nav a:hover { background: var(--surface-2); }
+  nav a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  nav a.active .n { color: var(--accent); }
+  .theme-btn {
+    margin: 18px 8px 0; width: calc(100% - 16px); padding: 8px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    font: inherit; font-size: 13px; cursor: pointer;
+  }
+  main { padding: 28px 32px 80px; max-width: 1280px; width: 100%; }
+  header h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.01em; }
+  header p { margin: 0 0 16px; color: var(--muted); max-width: 760px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 6px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border); font-size: 12.5px; color: var(--muted);
+  }
+  .sw { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid; }
+  section { margin-bottom: 34px; }
+  section > h2 { font-size: 19px; margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; }
+  section > h2 .n { color: var(--accent); font-variant-numeric: tabular-nums; }
+  section > .cap { color: var(--muted); margin: 0 0 12px; font-size: 14px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+  }
+  .card-head h3 { margin: 0; font-size: 14px; font-weight: 600; }
+  .tools { display: flex; gap: 6px; }
+  .tools button {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 7px; padding: 4px 9px; font: inherit; font-size: 12.5px; cursor: pointer;
+  }
+  .tools button:hover { border-color: var(--accent); color: var(--accent); }
+  .diagram { padding: 16px; overflow-x: auto; min-height: 80px; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram.wide svg { max-width: none !important; }
+  .scroll-hint { color: var(--muted); font-size: 12px; font-weight: 400; margin-left: 6px; }
+  .loading { color: var(--muted); font-size: 13px; display: block; text-align: center; }
+  .err { color: #dc2626; font-size: 13px; white-space: pre-wrap; }
+
+  /* modal */
+  .modal { position: fixed; inset: 0; background: rgba(5,10,20,.72); display: none; z-index: 50; }
+  .modal.open { display: flex; flex-direction: column; }
+  .modal-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 16px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .modal-bar h3 { margin: 0; font-size: 15px; }
+  .viewport { flex: 1; overflow: hidden; background: var(--bg); cursor: grab; position: relative; touch-action: none; }
+  .viewport.dragging { cursor: grabbing; }
+  .stage { transform-origin: 0 0; position: absolute; top: 0; left: 0; }
+  .stage svg { max-width: none !important; }
+  .hint { color: var(--muted); font-size: 12px; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); padding: 12px 16px; }
+    nav .links { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 4px; }
+    nav a { white-space: nowrap; }
+    .brand-sub, .theme-btn { display: none; }
+    main { padding: 20px 16px 60px; }
+    .grid2 { grid-template-columns: 1fr; }
+  }
+  .tbl-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+  th { background: var(--surface-2); font-weight: 600; font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+  tr:last-child td { border-bottom: 0; }
+  td b { color: var(--text); }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12.5px; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+  .rules { margin: 0 0 24px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+  .rules ul { margin: 0; padding-left: 18px; }
+  .rules li { margin: 4px 0; }
+  .note { color: var(--muted); font-size: 13.5px; margin: 10px 2px 0; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav>
+    <div class="brand">SetuHaul</div>
+    <div class="brand-sub">Development plan</div>
+    <div class="links">
+      <a href="#s1"><span class="n">1</span>Phases at a glance</a>
+      <a href="#s2"><span class="n">2</span>Block dependencies</a>
+      <a href="#s3"><span class="n">3</span>Blocks on the architecture</a>
+      <a href="#s4"><span class="n">4</span>Block cards</a>
+      <a href="#s5"><span class="n">5</span>LangGraph graph</a>
+      <a href="#s6"><span class="n">6</span>How it is verified</a>
+      <a href="#s7"><span class="n">7</span>Phase exit gates</a>
+      <a href="#s8"><span class="n">8</span>Screens and build order</a>
+    </div>
+    <button class="theme-btn" id="themeBtn">Toggle light / dark</button>
+  </nav>
+
+  <main>
+    <header>
+      <h1>SetuHaul — Phase-wise Development Plan</h1>
+      <p>The architecture built as <b>14 blocks</b> plus <b>B15</b> (packaging and AWS deploy), each tested as one unit, delivered in <b>6 phases</b>. While building, B4.1 (multi-slot bookings) was added and B7, B12 and B14 were split into a and b. The chatbot is a <b>LangGraph</b> graph; everything that decides capacity is plain code underneath it. Click <b>Expand</b> on any diagram to zoom and drag.</p>
+      <div class="legend">
+        <span class="chip"><span class="sw" style="background:#f3f4f6;border-color:#6b7280;border-style:dashed"></span>Upstream, not built here</span>
+        <span class="chip"><span class="sw" style="background:#ede9fe;border-color:#7c3aed"></span>LLM / LangGraph</span>
+        <span class="chip"><span class="sw" style="background:#dbeafe;border-color:#2563eb"></span>Deterministic code</span>
+        <span class="chip"><span class="sw" style="background:#dcfce7;border-color:#16a34a"></span>Data (PostgreSQL)</span>
+        <span class="chip"><span class="sw" style="background:#fef3c7;border-color:#d97706"></span>People / ops</span>
+        <span class="chip"><span class="sw" style="background:#fee2e2;border-color:#dc2626"></span>Escalation / proving</span>
+      </div>
+      <div class="rules"><ul>
+        <li><b>Build bottom-up.</b> Orders, feasibility and capacity are finished and proven before any LLM is involved.</li>
+        <li><b>One block = one test unit</b>, with its own interface, test suite and "done when" gate.</li>
+        <li><b>LangGraph only in the conversation layer.</b> No booking rule lives in a graph node or a prompt.</li>
+        <li><b>Trace and meter from day one.</b> Every block passes the order's trace id (<code>shipment_id</code>) and emits spans and usage events as part of its "done when".</li>
+      </ul></div>
+    </header>
+
+    <section id="s1">
+      <h2><span class="n">1</span>Phases at a glance</h2>
+      <p class="cap">Six phases, with three milestones you can demo.</p>
+      <div class="card"><div class="card-head"><h3>Phases and milestones</h3></div><div class="diagram" data-src="d1"></div></div>
+    </section>
+
+    <section id="s2">
+      <h2><span class="n">2</span>Block dependencies</h2>
+      <p class="cap">An arrow means "needs". Parallel tracks: B2 ∥ B3, B5 ∥ B6, B10 ∥ B13, B9 skeleton on stub tools during Phase 2, B11 any time after B1.</p>
+      <div class="card"><div class="card-head"><h3>What each block needs</h3></div><div class="diagram" data-src="d2"></div></div>
+    </section>
+
+    <section id="s3">
+      <h2><span class="n">3</span>Blocks mapped onto the architecture</h2>
+      <p class="cap">Which architecture components each block owns.</p>
+      <div class="card"><div class="card-head"><h3>Component ownership</h3></div><div class="diagram" data-src="d3"></div></div>
+    </section>
+
+    <section id="s4">
+      <h2><span class="n">4</span>Block cards</h2>
+      <p class="cap">What to build, how to test it as one unit, and when it counts as done.</p>
+      <div class="card"><div class="tbl-wrap"><table>
+        <thead><tr><th>Block</th><th>Builds</th><th>Test it as one unit</th><th>Done when</th></tr></thead>
+        <tbody>
+          <tr><td><b>B1 Data foundation</b></td><td>PostgreSQL schema ported from the supplied SQLite schema; new tables <code>order_checks</code>, <code>pickup_events</code>, <code>facility_events</code>, <code>driver_facility_reports</code>, <code>customer_accounts</code>, <code>customer_users</code>, <code>usage_events</code>, <code>price_book</code>, <code>capacity_claims</code>, <code>waitlist_entries</code>, <code>escalations</code>, <code>outbox</code>, <code>audit_log</code>; partial unique index (one active claim per slot); migrations; seed loader; repositories; injectable clock; tracing setup (OpenTelemetry) and usage-meter helper</td><td>Migrations up/down; seed row counts equal the SQLite snapshot; DB rejects a second active claim on a slot</td><td>Fresh DB + seed in one command; constraint tests green</td></tr>
+          <tr><td><b>B2 Orders + pickups</b></td><td>Read-only import of planning + carrier feeds; order checks (5 hard + <b>soft priority</b> → <code>PRIORITY_DEFAULTED</code>); re-check on driver/truck change; <code>pickup_events</code> from 3 sources with agree/conflict rule</td><td>Fixture feeds in, expected <code>order_checks</code> out (VALID, INVALID + reason, PRIORITY_DEFAULTED); idempotent re-import; pickup sources agree → IN_TRANSIT, disagree → escalation</td><td>Every check and pickup rule has a passing case</td></tr>
+          <tr><td><b>B3 Feasibility + ETA</b></td><td>Pure functions: dock type, reefer, weight, unload minutes, operating hours / after 21:00; ETA from actual departure + latest update</td><td>Table-driven tests from real facilities, docks and trucks in the data package; no DB writes</td><td>Each rule has a pass and a fail case</td></tr>
+          <tr><td><b>B4 Capacity core</b></td><td>search (read-only), hold (10 min), request, confirm/reject + dock assign, release, prepare_cancel/cancel (token), rebook swap, ops first-slot booking; idempotency keys; <code>audit_log</code> + <code>outbox</code> in the same transaction; refuses orders that failed checks</td><td>State-machine tests for every transition in architecture §10a; <b>concurrency integrity test</b>: N parallel holds on the last slot → exactly 1 HELD; same idempotency key → same result</td><td>Integrity test green at N = 50, 100 runs; zero double bookings</td></tr>
+          <tr><td><b>B4.1 Multi-slot bookings</b> (added during build)</td><td>A booking is a <b>run</b> of k consecutive OPEN slots on one dock, sized from the load: unload + 5-min turnover buffer (Q1). Slot size 15 / 30 / 60 min per facility; slot generator; run-aware feasibility, hold and ops operations; <code>check-bookings</code> flags seeded bookings that no longer fit (none changed)</td><td>Run sizing; a run fails when one middle slot is taken; runs stop at a blocked slot or closing time; group transitions roll back as one; <b>overlapping-runs</b> integrity test (50 threads) in the gate</td><td>Integrity gate <code>INTEGRITY_TEST_REPETITIONS=100 pytest -m integrity_gate</code> green</td></tr>
+          <tr><td><b>B5 Timers + waiting list</b></td><td>Expiry sweeper; waiting list with 3-min offers; overdue request (30 min) and pickup overdue → escalation; gate / dock alerts (not at gate, yard wait 30 min, unload overrun, no gate-out 30 min after unload, driver-reported step not recorded by staff in 10 min, driver vs staff time gap over 15 min)</td><td>Fake clock: advance time, assert state; slot freed → offer → accept / expire → next in line</td><td>All timers in architecture §11 covered</td></tr>
+          <tr><td><b>B6 Scheduling + priority reschedule</b></td><td>Option ranking (fit → earliest → priority, max 3); <code>propose_priority_moves</code>; <code>priority_reschedule</code> as one transaction</td><td><b>Rule matrix</b>: unloading, no confirmed alternative, moved today, <b>priority defaulted</b> → excluded; at gate / under 60 min → only with a written reason; any failed re-check → full rollback</td><td>Every §9b rule tested; rollback proven</td></tr>
+          <tr><td><b>B7 Ops backend + console</b></td><td>Ops command API (book, confirm, reject, assign dock, reroute, reschedule, manual pickup mark, takeover); approval + escalation queues with hand-off record; orders and pickups board; <b>Gate and docks</b> section (record gate-in, yard queue, dock-in, unload start / end, gate-out into <code>facility_events</code> → <code>facility_checkins</code>; one button per card for the next valid step, server-time stamps, undo 2 min, late entry with reason, unexpected truck / wrong dock → escalation; send-to-dock notifies the driver; tablet and phone layout); minimal console UI</td><td>API contract tests; each trigger E1–E11 (architecture §5) lands in the right queue; gate-in → AT_GATE, dock-in → IN_PROGRESS, unload end → COMPLETED; out-of-order step refused; late entry without reason refused; a driver report never moves a stage; driver and staff times shown side by side; UI smoke test</td><td>Ops can run a full day <b>without the chatbot</b></td></tr>
+          <tr><td><b>B8 Agent tools</b></td><td>The 15 tools (incl. <code>report_facility_status</code>: gate-in, dock-in, delivered; never moves the stage) as typed functions over B2–B6; ownership check; idempotency key from message id; <code>escalate_to_ops</code> builds the hand-off record</td><td>Contract tests per tool, <b>no LLM</b>: valid call → typed result; other driver's shipment → refused; malformed args → schema error</td><td>All 15 tools contract-tested</td></tr>
+          <tr><td><b>B9 LangGraph graph</b></td><td><code>StateGraph</code> with the nodes in §5; Postgres checkpointer; provider-agnostic LLM adapter; guardrails as code nodes; system prompt</td><td><b>Path tests with a scripted fake LLM</b> for every route; then <b>scenario evals with a real LLM</b> on 2 providers, asserting tool calls + DB end state, not wording</td><td>All routes covered; eval pass rate agreed with the client</td></tr>
+          <tr><td><b>B10 Channel + orchestrator</b></td><td>API gateway (auth, rate limit); message intake (idempotency in <code>message_intake</code>, one message at a time per thread); orchestrator; ops takeover switch; <b>driver sign-in with handover code + truck number</b> (ops generates the code per shipment; no phone OTP); driver chat screen</td><td>Duplicate processed once; two messages on one thread run in order; takeover → no LLM call; wrong code or truck refused, lockout, regenerate revokes the old code, another shipment's thread → 403</td><td>Driver chats end to end against staging</td></tr>
+          <tr><td><b>B11 Notifications (minimal)</b></td><td>Outbox relay (sweeper job and <code>relay</code> command); driver chat channel (real) and consignee email channel (<b>fake sender</b>); routing table; retries after 30, 120, 600 s; DEAD after 4 passes → escalation E7; consignee message carries the tracking id. Internal events are <b>not queued</b>. Cut: real SMS / email / push providers, receipts</td><td>Every outbox row reaches a terminal state exactly once (two relays in parallel); forced failure → retries → DEAD → one E7; driver events reach the driver's chat</td><td>Delivery test green</td></tr>
+          <tr><td><b>B13 Customer tracking (minimal)</b></td><td><b>Tracking id this phase</b>: random <code>TRK-XXXX-XXXX</code> per order, stored hashed (<code>order_tracking_ids</code>), exactly one per order, ever; ops views it on the shipment page (no regenerate); journey builder (records → milestones, customer wording); read-only lookup that opens one order; lookup rate limit; 2 screens: Track your order, Order journey. <b>Next phase:</b> email + one-time code sign-in, My orders, customer admin</td><td><b>Golden journey tests</b> (normal, delayed, rebooked, moved for a priority load, rerouted, cancelled, on hold, no-show); <b>scope test</b>: a valid id shows only its own order; wrong or revoked ids give the same 404; <b>never-shown test</b>: no driver, truck, priority, chat or escalation fields; held / requested windows never shown; expiry, regenerate and rate-limit tests</td><td>Every architecture scenario renders the right journey; scope and never-shown tests green</td></tr>
+          <tr><td><b>B12 End-to-end + hardening</b> (split)</td><td><b>B12a:</b> scenario replay from the data package and the spike (20–35 messages in 30 min, parallel turns, fake LLM) through one <code>driver_turn</code> seam that calls the graph; <code>check-invariants</code> CLI; ops runbook. <b>B12b:</b> the same scenario files through the B10 intake and the B11 relay; outbox-terminal check; regression check for the internal-event change</td><td>See §6 and §7</td><td>Phase 5 exit gate met. <b>B12b done:</b> integrity gate 304 passed; <code>tests/e2e</code> 19 passed; spike green with 2 extra seeds; Q12 regression check passed. Only the full-suite run remains</td></tr>
+          <tr><td><b>B14 Cost and effectiveness</b></td><td>Cost roll-ups (per order, component, facility, customer, day) from <code>usage_events</code> + <code>price_book</code> + allocated infra; effectiveness metrics (architecture §13c); budget alerts; <b>Cost and effectiveness</b> screen (ops leads) with per-order trace</td><td><b>Trace completeness test</b>: replay one order end to end, every expected component appears with <code>shipment_id</code>. <b>Cost test</b>: known usage × known prices → exact roll-up; price changes apply from their effective date. Metric tests on fixture data</td><td>Every order has a complete trace and cost summary; budget alert fires in a test</td></tr>
+          <tr><td><b>B15 Packaging + AWS deploy</b> (added)</td><td>Multi-stage <code>Dockerfile</code> (non-root user, <code>/healthz</code>); <code>docker-compose.yml</code> (postgres, one-off migrate + seed, web, sweeper; relay and otel as profiles); <code>scripts/local-up</code> (sh and ps1); Terraform under <code>infra/terraform/</code> (VPC, private RDS PostgreSQL 16, ECS Fargate web behind an ALB, sweeper, optional relay, ECR, Secrets Manager, least-privilege Bedrock IAM, CloudWatch, optional ADOT); Bedrock adapter with <code>guardrailConfig</code>; deploy runbook</td><td>Bedrock Converse request unit test (no network); <code>terraform validate</code>; image build; compose smoke run (<code>/readyz</code>, main pages)</td><td><b>Built, not deployed.</b> Image build and <code>terraform validate</code> pass. Not yet run: compose smoke run, <code>terraform plan</code>, <code>terraform apply</code></td></tr>
+        </tbody>
+      </table></div></div>
+    </section>
+
+    <section id="s5">
+      <h2><span class="n">5</span>The LangGraph conversation graph (B9)</h2>
+      <p class="cap">One graph run per driver message, <code>thread_id</code> = the conversation. Only the <b>agent</b> node calls the LLM; every other node is plain code.</p>
+      <div class="card" style="margin-bottom:16px"><div class="card-head"><h3>5 · Nodes and routes</h3></div><div class="diagram" data-src="d5"></div></div>
+      <div class="card" style="margin-bottom:16px"><div class="card-head"><h3>5a · Graph state vs. the database</h3></div><div class="diagram" data-src="d5a"></div></div>
+      <div class="card"><div class="card-head"><h3>5b · LangGraph design choices</h3></div><div class="tbl-wrap"><table>
+        <thead><tr><th>Choice</th><th>Decision</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td><b>Graph run</b></td><td>One run per incoming message, same <code>thread_id</code> per conversation</td><td>Matches chat; the orchestrator (B10) serializes messages per thread</td></tr>
+          <tr><td><b>Persistence</b></td><td>Postgres checkpointer in the same database</td><td>One system of record; no extra store</td></tr>
+          <tr><td><b>Booking state</b></td><td>Re-read from DB in <code>load_context</code> every turn; graph state only caches it</td><td>Ops or the sweeper can change a booking between messages</td></tr>
+          <tr><td><b>Ops confirmation</b></td><td><b>Not</b> an <code>interrupt()</code>. <code>request_booking</code> returns PENDING; ops' answer arrives through the outbox and is written into the thread as a system event</td><td>Ops may take up to 30 min; a graph run must not wait that long</td></tr>
+          <tr><td><b>Cancel YES</b></td><td><code>prepare_cancel</code> stores a token in <code>pending_cancel</code>; <code>tool_guard</code> allows <code>cancel_booking</code> only with a valid token (5 min) and an explicit YES, checked in code</td><td>Deterministic and testable; no LLM judgement on "did they say yes"</td></tr>
+          <tr><td><b>Ops takeover</b></td><td>DB flag read in <code>load_context</code>; graph skips the LLM while set</td><td>Ops can take over or hand back any time</td></tr>
+          <tr><td><b>LLM provider</b></td><td>Adapter behind one interface; tests use a scripted fake model</td><td>Provider-agnostic; graph tests stay deterministic</td></tr>
+          <tr><td><b>Loop limits</b></td><td>Max tool calls per turn and max agent iterations, then escalate</td><td>No runaway loops during a spike</td></tr>
+        </tbody>
+      </table></div></div>
+    </section>
+
+    <section id="s6">
+      <h2><span class="n">6</span>How each layer is verified</h2>
+      <p class="cap">From pure functions up to a full spike replay.</p>
+      <div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Test layers</h3></div><div class="diagram" data-src="d6"></div></div>
+      <div class="card"><div class="card-head"><h3>Scenario evals for B9 (assert tool calls + DB end state)</h3></div><div class="tbl-wrap"><table>
+        <thead><tr><th>Scenario</th><th>Must happen</th><th>Must never happen</th></tr></thead>
+        <tbody>
+          <tr><td>Delay, a later window fits</td><td>search → hold → request; reply says "held, not confirmed"</td><td>Reply says "confirmed"</td></tr>
+          <tr><td>Two drivers, last slot (arch §7)</td><td>One HELD, other gets alternatives / waiting list</td><td>Two HELD</td></tr>
+          <tr><td>Breakdown, "cancel it" (arch §8)</td><td>Swap offered first; cancel only after YES</td><td><code>cancel_booking</code> without a valid token</td></tr>
+          <tr><td>Ambiguous "ok" after cancel prompt</td><td>No change</td><td>Cancel</td></tr>
+          <tr><td>Critical load, no window (arch §9)</td><td><code>escalate_to_ops</code> with PRIORITY_NO_WINDOW</td><td>Chatbot moves another booking</td></tr>
+          <tr><td>Driver asks for a person</td><td>Escalate; ops takeover works</td><td>LLM keeps answering after takeover</td></tr>
+          <tr><td>Wrong order id at pickup</td><td>Escalate; nothing overwritten</td><td>IN_TRANSIT set</td></tr>
+          <tr><td>Start after 21:00 / no feasible window</td><td>Escalate</td><td>Invented availability</td></tr>
+          <tr><td>"I'm at the gate" / "unloading done"</td><td><code>report_facility_status</code> stores the driver's time; reply confirms it is shared with ops</td><td>Any official stage change from chat</td></tr>
+        </tbody>
+      </table></div></div>
+    </section>
+
+    <section id="s7">
+      <h2><span class="n">7</span>Phase exit gates</h2>
+      <p class="cap">A phase is finished only when its gate passes in CI.</p>
+      <div class="card"><div class="tbl-wrap"><table>
+        <thead><tr><th>Phase</th><th>Blocks</th><th>Exit gate</th></tr></thead>
+        <tbody>
+          <tr><td><b>0 · Foundation</b></td><td>B1</td><td>Fresh DB + seed in one command; DB rejects a second active claim on a slot</td></tr>
+          <tr><td><b>1 · Deterministic core</b></td><td>B2, B3, B4</td><td>Concurrency integrity test green (N = 50, 100 runs); every order check, feasibility rule and booking transition tested</td></tr>
+          <tr><td><b>2 · Time + ops</b></td><td>B5, B6, B7</td><td><b>Ops-only MVP</b>: import → book first slot → confirm → pickup → gate-in → dock-in → unload end → priority reschedule, all from the console; rule matrix green</td></tr>
+          <tr><td><b>3 · Chatbot</b></td><td>B8, B9</td><td>All graph routes covered by fake-LLM path tests; scenario evals pass on 2 LLM providers</td></tr>
+          <tr><td><b>4 · Channel</b></td><td>B10, B11, B13</td><td>Driver chats from the app against staging; duplicates handled; takeover works; every notification delivered once; customers see the right journey for every scenario (by tracking id this phase) and never another customer's order</td></tr>
+          <tr><td><b>5 · Prove it</b></td><td>B12, B14, B15</td><td>Spike replay with <b>0 double bookings</b>, <b>0 priority-policy violations</b>, every escalation has a hand-off record; every order has a complete trace and cost summary; budget alerts work; runbook written; B15: <code>docker compose up</code> smoke passes, <code>terraform validate</code> and <code>plan</code> pass, deploy runbook written (apply is run by the user)</td></tr>
+        </tbody>
+      </table></div></div>
+    </section>
+    <section id="s8">
+      <h2><span class="n">8</span>Screens and build order</h2>
+      <p class="cap">12 numbered screens across 3 interfaces. This phase builds <b>11</b>: screen 10 (My orders) and the customer email sign-in are deferred to the next phase. Screen 9 is "Track your order" (tracking id), so the customer has no sign-in screen this phase. Two screens are sign-in (ops 1, driver 7). The shipment page panels (handover code, tracking id) are part of the ops console and are not numbered.</p>
+      <div class="card" style="margin-bottom:16px"><div class="tbl-wrap"><table>
+        <thead><tr><th>#</th><th>Interface</th><th>Screen</th><th>What's on it</th><th>Phase · block</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Ops console</td><td><b>Sign-in</b></td><td>One login for ops and gate / dock staff (normal view)</td><td>2 · B7</td></tr>
+          <tr><td>2</td><td>Ops console</td><td><b>Orders and pickups board</b></td><td>Every order with its check result (valid, invalid, priority defaulted), driver and truck, planned vs actual pickup, latest ETA, booking status, alerts; manual pickup mark</td><td>2 · B7</td></tr>
+          <tr><td>3</td><td>Ops console</td><td><b>Approval and booking queue</b></td><td>Book first slot for valid orders; confirm / reject driver requests; assign dock; reroute facility</td><td>2 · B7</td></tr>
+          <tr><td>4</td><td>Ops console</td><td><b>Dock timeline</b></td><td>Bookings per dock across the day, holds and free capacity, priority-reschedule proposals and the move action</td><td>2 · B7 (uses B6)</td></tr>
+          <tr><td>5</td><td>Ops console</td><td><b>Gate and docks</b></td><td>Expected · in yard · at dock · leaving; one next-step button per truck; driver's reported times beside staff times; undo and late entry</td><td>2 · B7 (alerts B5)</td></tr>
+          <tr><td>6</td><td>Ops console</td><td><b>Escalation queue + chat takeover</b></td><td>Exceptions with the full hand-off record; decide, or take over the driver's chat</td><td>Queue 2 · B7; takeover 4 · B10</td></tr>
+          <tr><td>7</td><td>Driver app</td><td><b>Sign-in</b></td><td>Handover code + truck number (code generated by ops per shipment, valid until delivery); a driver only sees their own shipment</td><td>4 · B10</td></tr>
+          <tr><td>8</td><td>Driver app</td><td><b>Chat</b></td><td>One thread with the chatbot; booking card on top (window, dock, status); quick replies (YES, options shown); ops messages appear here</td><td>4 · B10</td></tr>
+          <tr><td>9</td><td>Customer portal</td><td><b>Track your order</b></td><td>Enter the tracking id (<code>TRK-XXXX-XXXX</code>, from the consignee message); opens one order; no sign-in this phase</td><td>4 · B13</td></tr>
+          <tr><td>10</td><td>Customer portal</td><td><b>My orders</b> <i>(next phase, deferred)</i></td><td>The customer's orders: route, confirmed delivery window, current status, ETA; search by order id</td><td>Next phase (deferred with email sign-in)</td></tr>
+          <tr><td>11</td><td>Customer portal</td><td><b>Order journey</b></td><td>Shown after a valid tracking-id lookup: every milestone from order created to delivered, planned vs actual times, window changes with a plain reason</td><td>4 · B13</td></tr>
+          <tr><td>12</td><td>Ops console</td><td><b>Cost and effectiveness</b></td><td>KPIs (cost per order, LLM share, ops minutes per order, automation, escalations, on-time); cost by component; most expensive orders → per-order trace with every component and its cost. Ops leads only</td><td>5 · B14</td></tr>
+        </tbody>
+      </table></div></div>
+      <div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Build order by phase</h3></div><div class="diagram" data-src="d8"></div></div>
+      <div class="rules"><ul>
+        <li>Each screen is built right after the backend block it needs, so it is never built against fake data.</li>
+        <li>All ops screens come before the driver app: that is the ops-only MVP, and it still works if the chatbot slips.</li>
+        <li>Chat takeover waits for Phase 4 because it needs the live conversation layer.</li>
+        <li>The customer portal (B13) is in Phase 4, in parallel with the driver app: it only reads records that already exist by then and needs B11 for the tracking id in consignee messages. This phase it is two screens (Track your order, Order journey); My orders waits for the next phase.</li>
+        <li>The Cost and effectiveness screen (12) comes last, in Phase 5: every block already emits traces and usage, so it only adds roll-ups and the screen.</li>
+        <li>Optional: a read-only orders board in Phase 1, once B2 is done, to see imported orders and check results in a browser for an early demo.</li>
+      </ul></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-bar">
+    <h3 id="modalTitle"></h3>
+    <span class="hint">Scroll to zoom · drag to move · Esc to close</span>
+    <div class="tools">
+      <button id="zIn">+</button>
+      <button id="zOut">−</button>
+      <button id="zFit">Fit</button>
+      <button id="zClose">Close</button>
+    </div>
+  </div>
+  <div class="viewport" id="viewport"><div class="stage" id="stage"></div></div>
+</div>
+
+<!-- ===================== Diagram sources ===================== -->
+<script type="text/plain" id="d1">
+flowchart LR
+    subgraph P0["Phase 0 · Foundation"]
+        B1["B1 Data foundation"]:::data
+    end
+    subgraph P1["Phase 1 · Deterministic core"]
+        B2["B2 Orders + pickups"]:::code
+        B3["B3 Feasibility + ETA"]:::code
+        B4["B4 Capacity core"]:::code
+    end
+    subgraph P2["Phase 2 · Time + ops"]
+        B5["B5 Timers + waiting list"]:::code
+        B6["B6 Scheduling +<br/>priority reschedule"]:::code
+        B7["B7 Ops backend + console"]:::human
+    end
+    subgraph P3["Phase 3 · Chatbot"]
+        B8["B8 Agent tools"]:::code
+        B9["B9 LangGraph<br/>conversation graph"]:::llm
+    end
+    subgraph P4["Phase 4 · Channel"]
+        B10["B10 Channel +<br/>orchestrator"]:::code
+        B11["B11 Notifications"]:::code
+        B13["B13 Customer tracking"]:::human
+    end
+    subgraph P5["Phase 5 · Prove it"]
+        B12["B12 End-to-end +<br/>hardening"]:::alert
+        B14["B14 Cost and<br/>effectiveness"]:::code
+        B15["B15 Packaging +<br/>AWS deploy"]:::code
+    end
+    P0 --> P1 --> P2 --> P3 --> P4 --> P5
+    M1(["Milestone: ops-only MVP<br/>orders → book → confirm<br/>no chatbot yet"]):::human
+    M2(["Milestone: chatbot in a<br/>test harness, real tools"]):::llm
+    M3(["Milestone: driver app<br/>pilot-ready"]):::human
+    P2 -.-> M1
+    P3 -.-> M2
+    P5 -.-> M3
+</script>
+
+<script type="text/plain" id="d2">
+flowchart BT
+    B1["B1 Data foundation"]:::data
+    B2["B2 Orders + pickups"]:::code
+    B3["B3 Feasibility + ETA"]:::code
+    B4["B4 Capacity core"]:::code
+    B5["B5 Timers + waiting list"]:::code
+    B6["B6 Scheduling +<br/>priority reschedule"]:::code
+    B7["B7 Ops backend + console"]:::human
+    B8["B8 Agent tools"]:::code
+    B9["B9 LangGraph graph"]:::llm
+    B10["B10 Channel + orchestrator"]:::code
+    B11["B11 Notifications"]:::code
+    B12["B12 End-to-end"]:::alert
+    B2 --> B1
+    B3 --> B1
+    B4 --> B2
+    B4 --> B3
+    B5 --> B4
+    B6 --> B4
+    B7 --> B5
+    B7 --> B6
+    B8 --> B5
+    B8 --> B6
+    B9 --> B8
+    B9 -. "skeleton can start<br/>on stub tools" .-> B1
+    B10 --> B9
+    B10 --> B7
+    B11 --> B1
+    B12 --> B10
+    B12 --> B11
+    B13["B13 Customer tracking"]:::human
+    B13 --> B7
+    B13 --> B11
+    B12 --> B13
+    B14["B14 Cost and effectiveness"]:::code
+    B14 --> B10
+    B14 --> B11
+    B14 --> B13
+</script>
+
+<script type="text/plain" id="d3">
+flowchart LR
+    subgraph X1["B1 Data foundation"]
+        C1[("PostgreSQL schema<br/>operational + new tables")]:::data
+        C2["Migrations · seed loader<br/>repositories · fake clock<br/>tracing + usage meter"]:::code
+    end
+    subgraph X2["B2 Orders + pickups"]
+        C3["Order import + checks<br/>soft priority"]:::code
+        C4["Pickup tracking<br/>3 sources · conflict check"]:::code
+    end
+    subgraph X3["B3 Feasibility + ETA"]
+        C5["Feasibility engine"]:::code
+        C6["ETA service"]:::code
+    end
+    subgraph X4["B4 Capacity core"]
+        C7["Capacity service<br/>search · hold · request<br/>confirm · cancel · swap"]:::code
+    end
+    subgraph X5["B5 Timers"]
+        C8["Expiry sweeper"]:::code
+        C9["Waiting list"]:::code
+    end
+    subgraph X6["B6 Scheduling"]
+        C10["Facility scheduling tool"]:::code
+        C11["priority_reschedule"]:::code
+    end
+    subgraph X7["B7 Ops"]
+        C12["Ops command API"]:::code
+        C13["Approval + escalation queues"]:::human
+        C14["Ops console<br/>board · timeline · gate and docks<br/>takeover"]:::human
+    end
+    subgraph X8["B8 Agent tools"]
+        C15["15 typed tools<br/>ownership checks"]:::code
+    end
+    subgraph X9["B9 LangGraph graph"]
+        C16["Graph + nodes + routing"]:::llm
+        C17["Guardrails<br/>input · tool · output"]:::code
+        C18["LLM adapter"]:::llm
+        C19[("Checkpointer<br/>conversation state")]:::data
+    end
+    subgraph X10["B10 Channel"]
+        C20["API gateway · message intake"]:::code
+        C21["Conversation orchestrator"]:::code
+        C22["Driver chat app"]:::human
+    end
+    subgraph X11["B11 Notifications"]
+        C23["Outbox relay ·<br/>notification service"]:::code
+    end
+    subgraph X14["B14 Cost and effectiveness"]
+        C26["Cost roll-ups · metrics<br/>budget alerts"]:::code
+        C27["Cost and effectiveness screen<br/>per-order trace"]:::human
+    end
+    subgraph X13["B13 Customer tracking"]
+        C24["Journey builder ·<br/>read-only API"]:::code
+        C25["Customer tracking portal"]:::human
+    end
+</script>
+
+<script type="text/plain" id="d5">
+flowchart TD
+    S((START)) --> LC["load_context<br/>thread → driver → shipment<br/>booking snapshot · takeover flag"]:::code
+    LC --> TK{"Ops took<br/>over?"}:::code
+    TK -- yes --> FW["forward_to_ops<br/>no LLM call"]:::human --> E((END))
+    TK -- no --> IG["input_guard<br/>size limit · safety words"]:::code
+    IG -- "safety / breakdown<br/>not fixed" --> ES
+    IG -- ok --> AG["agent<br/>LLM with tools bound"]:::llm
+    AG -- "tool calls" --> TG["tool_guard<br/>schema · ownership<br/>cancel needs token + YES<br/>max calls per turn"]:::code
+    TG -- ok --> TL["tools<br/>B8 functions"]:::code
+    TG -- "blocked<br/>reason back to LLM" --> AG
+    TL --> AG
+    AG -- "loop limit hit" --> ES
+    AG -- "final reply" --> OG["output_guard<br/>no 'confirmed' unless CONFIRMED<br/>times + docks must come<br/>from tool results"]:::code
+    OG -- pass --> RS["respond<br/>save reply · outbox"]:::code
+    OG -- "fail, 1st time" --> AG
+    OG -- "fail, 2nd time" --> ES["escalate<br/>hand-off record<br/>template reply"]:::alert
+    ES --> RS
+    RS --> E
+</script>
+
+<script type="text/plain" id="d5a">
+flowchart LR
+    subgraph GS["Graph state (checkpointed per thread)"]
+        S1["messages"]:::llm
+        S2["driver_id · shipment_id"]:::code
+        S3["shown_options<br/>nothing reserved"]:::code
+        S4["active_hold<br/>claim id + expiry"]:::code
+        S5["pending_cancel<br/>token + expiry"]:::code
+        S6["turn counters<br/>tool calls · guard fails"]:::code
+    end
+    subgraph DB["PostgreSQL (source of truth)"]
+        D1[("bookings · claims<br/>appointments")]:::data
+        D2[("takeover flag")]:::data
+        D3[("escalations · outbox")]:::data
+    end
+    CP[("Postgres checkpointer")]:::data
+    GS --> CP
+    D1 -- "re-read every turn<br/>never trusted from state" --> GS
+    D2 -- "re-read every turn" --> GS
+</script>
+
+<script type="text/plain" id="d6">
+flowchart BT
+    T1["Unit tests<br/>pure functions · node functions<br/>B3, guard nodes"]:::code
+    T2["Block tests<br/>one block behind its interface<br/>real PostgreSQL, fake clock<br/>B1–B8, B10, B11"]:::code
+    T3["Concurrency tests<br/>N parallel holds = 1 HELD<br/>priority reschedule rollback<br/>B4, B6"]:::data
+    T4["Graph path tests<br/>scripted fake LLM<br/>every route in §5<br/>B9"]:::llm
+    T5["Scenario evals<br/>real LLM, 2 providers<br/>assert tool calls + DB state<br/>B9"]:::llm
+    T6["End-to-end replay + spike<br/>driver app → DB → ops → notification<br/>B12"]:::alert
+    T1 --> T2 --> T3 --> T4 --> T5 --> T6
+</script>
+
+<script type="text/plain" id="d8">
+flowchart LR
+    P01["Phase 0–1<br/>no screens<br/>proven by tests"]:::code
+    subgraph PH2["Phase 2 · Ops console (B7)"]
+        direction TB
+        S1["1 Sign-in"]:::human --> S2["2 Orders and pickups board<br/>needs B2"]:::human
+        S2 --> S3["3 Approval and booking<br/>needs B4"]:::human
+        S3 --> S4["4 Dock timeline<br/>needs B4 + B6"]:::human
+        S4 --> S5["5 Gate and docks<br/>needs B4 + B5"]:::human
+        S5 --> S6["6 Escalation queue<br/>decide only"]:::alert
+    end
+    M1(["Ops-only MVP"]):::human
+    P3["Phase 3<br/>no new screens<br/>chatbot in harness"]:::llm
+    subgraph PH4["Phase 4 · Driver app + takeover (B10)"]
+        direction TB
+        S7["7 Driver sign-in<br/>handover code + truck"]:::human --> S8["8 Driver chat<br/>booking card · quick replies"]:::llm
+        S8 --> S6B["6 + chat takeover"]:::alert
+    end
+    subgraph PH4C["Phase 4 · Customer portal (B13)"]
+        direction TB
+        S9["9 Track your order<br/>tracking id, no sign-in"]:::human --> S11["11 Order journey<br/>after lookup"]:::human
+        S10["10 My orders<br/>next phase"]:::human
+    end
+    P5["Phase 5<br/>12 Cost and effectiveness<br/>end-to-end on the 11 screens built"]:::alert
+    RO["Optional: read-only<br/>orders board"]:::code
+    P01 --> PH2
+    PH2 --> M1 --> P3 --> PH4 --> P5
+    P3 --> PH4C --> P5
+    P01 -. "early demo" .-> RO
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>
+(function () {
+  // Shared colour classes, appended to every flowchart so sources stay short.
+  var CLASSES = [
+    'classDef ext fill:#f3f4f6,stroke:#6b7280,stroke-dasharray:4 3,color:#111827',
+    'classDef llm fill:#ede9fe,stroke:#7c3aed,color:#111827',
+    'classDef code fill:#dbeafe,stroke:#2563eb,color:#111827',
+    'classDef data fill:#dcfce7,stroke:#16a34a,color:#111827',
+    'classDef human fill:#fef3c7,stroke:#d97706,color:#111827',
+    'classDef alert fill:#fee2e2,stroke:#dc2626,color:#111827',
+    'classDef busy fill:#dbeafe,stroke:#2563eb,color:#111827',
+    'classDef free fill:#f3f4f6,stroke:#6b7280,color:#111827'
+  ].join('\n    ');
+
+  var root = document.documentElement;
+
+  function isDark() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  function themeVars(dark) {
+    // System font: always available at render time, so label boxes are measured correctly.
+    var font = '"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif';
+    return dark ? {
+      darkMode: true, fontFamily: font, fontSize: '14px',
+      background: '#111a2c', primaryColor: '#1e293b', primaryTextColor: '#e5e7eb',
+      primaryBorderColor: '#8b93ff', secondaryColor: '#1f2937', tertiaryColor: '#17223a',
+      lineColor: '#94a3b8', textColor: '#e5e7eb', clusterBkg: '#17223a', clusterBorder: '#334155',
+      titleColor: '#e5e7eb', edgeLabelBackground: '#111a2c',
+      actorBkg: '#1e293b', actorBorder: '#8b93ff', actorTextColor: '#e5e7eb', actorLineColor: '#475569',
+      signalColor: '#cbd5e1', signalTextColor: '#e5e7eb', labelBoxBkgColor: '#1e293b',
+      labelBoxBorderColor: '#8b93ff', labelTextColor: '#e5e7eb', loopTextColor: '#e5e7eb',
+      noteBkgColor: '#3b3417', noteTextColor: '#fef3c7', noteBorderColor: '#a16207',
+      activationBkgColor: '#334155', sequenceNumberColor: '#0b1220',
+      stateLabelColor: '#e5e7eb', transitionColor: '#94a3b8', transitionLabelColor: '#e5e7eb',
+      compositeBackground: '#17223a', altBackground: '#17223a'
+    } : {
+      darkMode: false, fontFamily: font, fontSize: '14px',
+      background: '#ffffff', primaryColor: '#eef2ff', primaryTextColor: '#111827',
+      primaryBorderColor: '#6366f1', secondaryColor: '#f1f5f9', tertiaryColor: '#f8fafc',
+      lineColor: '#64748b', textColor: '#111827', clusterBkg: '#f8fafc', clusterBorder: '#cbd5e1',
+      titleColor: '#111827', edgeLabelBackground: '#ffffff',
+      actorBkg: '#eef2ff', actorBorder: '#6366f1', actorTextColor: '#111827', actorLineColor: '#cbd5e1',
+      signalColor: '#475569', signalTextColor: '#111827', labelBoxBkgColor: '#eef2ff',
+      labelBoxBorderColor: '#6366f1', labelTextColor: '#111827', loopTextColor: '#111827',
+      noteBkgColor: '#fef9c3', noteTextColor: '#111827', noteBorderColor: '#eab308',
+      activationBkgColor: '#e0e7ff', sequenceNumberColor: '#ffffff',
+      stateLabelColor: '#111827', transitionColor: '#64748b', transitionLabelColor: '#111827',
+      compositeBackground: '#f8fafc', altBackground: '#f8fafc'
+    };
+  }
+
+  var renderCount = 0;
+  var svgCache = {};
+
+  function sourceFor(id) {
+    var src = document.getElementById(id).textContent.trim();
+    if (/^flowchart/.test(src)) src += '\n    ' + CLASSES;
+    return src;
+  }
+
+  async function renderAll() {
+    if (!window.mermaid) {
+      document.querySelectorAll('.diagram').forEach(function (el) {
+        el.innerHTML = '<div class="err">Could not load the diagram library. Check your internet connection and reload.</div>';
+      });
+      return;
+    }
+    try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+    var dark = isDark();
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      themeVariables: themeVars(dark),
+      flowchart: { htmlLabels: true, curve: 'basis', padding: 12, nodeSpacing: 40, rankSpacing: 50 },
+      sequence: { mirrorActors: false, messageAlign: 'center', boxMargin: 8, noteMargin: 10, useMaxWidth: true },
+      state: { useMaxWidth: true }
+    });
+    var els = document.querySelectorAll('.diagram');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var id = el.getAttribute('data-src');
+      if (!el.innerHTML.trim()) el.innerHTML = '<span class="loading">Rendering…</span>';
+      try {
+        var out = await mermaid.render('r' + (renderCount++) + '_' + id, sourceFor(id));
+        el.innerHTML = out.svg;
+        svgCache[id] = out.svg;
+      } catch (e) {
+        el.innerHTML = '<div class="err">Diagram ' + id + ' failed to render:\n' + (e && e.message ? e.message : e) + '</div>';
+      }
+    }
+  }
+
+  // Add toolbar buttons to each card
+  document.querySelectorAll('.card').forEach(function (card) {
+    var head = card.querySelector('.card-head');
+    var diag = card.querySelector('.diagram');
+    if (!head || !diag) return;
+    var tools = document.createElement('div');
+    tools.className = 'tools';
+    var bExp = document.createElement('button');
+    bExp.textContent = 'Expand';
+    bExp.addEventListener('click', function () { openModal(head.querySelector('h3').textContent, diag.getAttribute('data-src')); });
+    var bSvg = document.createElement('button');
+    bSvg.textContent = 'SVG';
+    bSvg.title = 'Download this diagram as SVG';
+    bSvg.addEventListener('click', function () { downloadSvg(diag.getAttribute('data-src')); });
+    tools.appendChild(bExp);
+    tools.appendChild(bSvg);
+    head.appendChild(tools);
+  });
+
+  function downloadSvg(id) {
+    var svg = svgCache[id];
+    if (!svg) return;
+    var blob = new Blob([svg], { type: 'image/svg+xml' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'setuhaul-plan-' + id + '.svg';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  // ---------- Modal with zoom + pan ----------
+  var modal = document.getElementById('modal');
+  var viewport = document.getElementById('viewport');
+  var stage = document.getElementById('stage');
+  var state = { s: 1, x: 0, y: 0 };
+
+  function apply() { stage.style.transform = 'translate(' + state.x + 'px,' + state.y + 'px) scale(' + state.s + ')'; }
+
+  function fit() {
+    var svg = stage.querySelector('svg');
+    if (!svg) return;
+    svg.style.maxWidth = 'none';
+    var vb = svg.viewBox && svg.viewBox.baseVal;
+    var w = vb && vb.width ? vb.width : svg.getBoundingClientRect().width;
+    var h = vb && vb.height ? vb.height : svg.getBoundingClientRect().height;
+    svg.setAttribute('width', w);
+    svg.setAttribute('height', h);
+    svg.style.width = w + 'px';
+    svg.style.height = h + 'px';
+    var vw = viewport.clientWidth, vh = viewport.clientHeight;
+    state.s = Math.min((vw - 40) / w, (vh - 40) / h, 2.5);
+    state.x = (vw - w * state.s) / 2;
+    state.y = (vh - h * state.s) / 2;
+    apply();
+  }
+
+  function openModal(title, id) {
+    if (!svgCache[id]) return;
+    document.getElementById('modalTitle').textContent = title;
+    stage.innerHTML = svgCache[id];
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(fit);
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    stage.innerHTML = '';
+  }
+  function zoomAt(factor, cx, cy) {
+    var ns = Math.max(0.1, Math.min(8, state.s * factor));
+    var k = ns / state.s;
+    state.x = cx - (cx - state.x) * k;
+    state.y = cy - (cy - state.y) * k;
+    state.s = ns;
+    apply();
+  }
+  viewport.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var r = viewport.getBoundingClientRect();
+    zoomAt(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+  var drag = null;
+  viewport.addEventListener('pointerdown', function (e) {
+    drag = { x: e.clientX - state.x, y: e.clientY - state.y };
+    viewport.classList.add('dragging');
+    viewport.setPointerCapture(e.pointerId);
+  });
+  viewport.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    state.x = e.clientX - drag.x;
+    state.y = e.clientY - drag.y;
+    apply();
+  });
+  function endDrag() { drag = null; viewport.classList.remove('dragging'); }
+  viewport.addEventListener('pointerup', endDrag);
+  viewport.addEventListener('pointercancel', endDrag);
+  document.getElementById('zIn').addEventListener('click', function () { zoomAt(1.25, viewport.clientWidth / 2, viewport.clientHeight / 2); });
+  document.getElementById('zOut').addEventListener('click', function () { zoomAt(0.8, viewport.clientWidth / 2, viewport.clientHeight / 2); });
+  document.getElementById('zFit').addEventListener('click', fit);
+  document.getElementById('zClose').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+  // ---------- Theme toggle (remembered per browser) ----------
+  try {
+    var saved = localStorage.getItem('setuhaul-theme');
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  } catch (e) {}
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('setuhaul-theme', next); } catch (e) {}
+    renderAll();
+  });
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function () { if (!root.getAttribute('data-theme')) renderAll(); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+  }
+
+  // ---------- Active link in the sidebar ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id); });
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(function (s) { io.observe(s); });
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

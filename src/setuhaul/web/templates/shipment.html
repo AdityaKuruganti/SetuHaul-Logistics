@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ ship.shipment_id }}{% endblock %}
+{% block content %}
+<h1>Shipment {{ ship.shipment_id }}</h1>
+<div class="card">
+  <dl class="kv">
+    <dt>Order</dt><dd>{{ ship.order_reference }} · {{ ship.customer_name }}</dd>
+    <dt>Status</dt><dd>{{ ship.current_status }}</dd>
+    <dt>Driver · truck</dt><dd>{{ ship.driver_name or '—' }} · {{ ship.registration_number or '—' }}</dd>
+    <dt>Delivering to</dt><dd>{{ ship.facility_name or '—' }}</dd>
+  </dl>
+</div>
+<div id="handover">{% include "_handover_panel.html" %}</div>
+<div id="tracking">{% include "_tracking_panel.html" %}</div>
+<p><a href="/board">Back to the board</a></p>
+{% endblock %}

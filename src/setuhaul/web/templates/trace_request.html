@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Request {{ d.request_id }}{% endblock %}
+{% block content %}
+<p><a href="/traces">Trace explorer</a></p>
+<h1>Request <code>{{ d.request_id }}</code></h1>
+<div class="card">
+  <p>{{ d.root.kind }} · {{ d.root.operation }} · <span class="pill {{ 'err' if d.root.status == 'ERROR' else 'ok' }}">{{ d.root.status }}</span>
+  · total {{ d.total_ms|ms }} · cost {{ d.cost|money }}{% if d.unpriced_rows %} <span class="pill warn">{{ d.unpriced_rows }} unpriced</span>{% endif %}</p>
+  <p class="muted">trace id: <code>{{ d.root.trace_id }}</code>{% if d.traceparent %} · traceparent <code>{{ d.traceparent }}</code>{% endif %}
+  {% if d.root.trace_key and d.root.trace_key != 'none' %} · order <a href="/traces/orders/{{ d.root.trace_key|urlencode }}">{{ d.root.trace_key }}</a> · <a href="/costs/orders/{{ d.root.trace_key|urlencode }}">its cost</a>{% endif %}
+  {% if is_chat %} · <a href="/traces/chat/{{ d.request_id|urlencode }}">Chat run view</a>{% endif %}</p>
+  <p>Time split:
+  {% for k, v in d.time_split_ms.items() %}<span class="pill">{{ {'app':'app code','db':'DB','llm':'LLM','tool':'tools','wait':'waiting'}.get(k, k) }} {{ v|ms }}</span>{% endfor %}</p>
+</div>
+<div class="scroll"><table id="waterfall">
+  <thead><tr><th>Span</th><th>Duration</th><th>Self</th><th>Tokens</th><th>Cost</th><th style="width:40%">Timeline</th></tr></thead>
+  <tbody>
+  {% for s in d.spans %}
+  <tr class="{{ 'errrow' if s.status == 'ERROR' }}">
+    <td style="padding-left: {{ 8 + s.depth * 16 }}px"><b>{{ s.component }}</b> {{ s.operation }}
+      <span class="pill">{{ s.category }}</span>{% if s.status == 'ERROR' %} <span class="pill err">ERROR {{ s.error_type or '' }}</span>{% endif %}
+      {% if s.attrs %}<details><summary>attributes</summary><dl class="attrs">{% for k, v in s.attrs %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl></details>{% endif %}</td>
+    <td>{{ s.duration_ms|ms }}</td><td>{{ s.self_ms|ms }}</td><td>{{ s.llm_tokens|num if s.llm_tokens else '' }}</td>
+    <td>{% if s.usage_rows %}{{ s.cost|money }}{% if s.unpriced_rows %} <span class="pill warn">unpriced</span>{% endif %}{% endif %}</td>
+    <td><div class="wf"><span class="wfbar cat-{{ s.category }}" style="left: {{ s.left }}%; width: {{ s.width }}%" title="{{ s.duration_ms|ms }}"></span></div></td>
+  </tr>
+  {% endfor %}
+  </tbody></table></div>
+{% endblock %}

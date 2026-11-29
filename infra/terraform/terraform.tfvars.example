@@ -1,0 +1,22 @@
+region      = "ap-south-1"
+environment = "demo"
+image_tag   = "latest"
+
+llm_provider      = "bedrock"
+llm_model_id      = "REPLACE-WITH-BEDROCK-MODEL-OR-PROFILE-ID"
+bedrock_model_ids = ["REPLACE-WITH-BEDROCK-MODEL-OR-PROFILE-ID"]
+
+# After you create a Guardrail in the console:
+bedrock_guardrail_id      = ""
+bedrock_guardrail_version = "DRAFT"
+
+# Optional HTTPS
+certificate_arn = ""
+domain_name     = ""
+
+enable_adot  = false
+enable_relay = false
+
+# Edge (B16)
+api_docs_enabled = true   # Swagger at /api/docs (user decision: on for the demo)
+default_route    = "api"  # "web" after the legacy pages are retired (M6)

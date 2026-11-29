@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="card flag" role="alert">
+  <h1>{{ status }} · {{ title }}</h1>
+  <p>{{ message }}</p>
+  <p>Request id: <code>{{ request_id }}</code></p>
+  <p><a href="/">Back to the console</a></p>
+</div>
+{% endblock %}

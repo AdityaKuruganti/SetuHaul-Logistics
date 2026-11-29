@@ -1,0 +1,4 @@
+# Legacy path -> new page. One line per retired screen, added at merge step M5:
+#   redir /board /app/ops/board 301
+# HTML POST paths of a retired screen get 410:
+#   respond /board/pickup 410

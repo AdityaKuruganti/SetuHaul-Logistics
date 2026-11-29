@@ -1,0 +1,14 @@
+{
+  "drivers": [
+    {"driver_id": "DRV029", "carrier_id": "CAR002", "driver_name": "Test Driver Thirteen", "phone": "+919800000029", "licence_number": "UP1420260029", "home_base_city": "Ludhiana"},
+    {"driver_id": "DRV030", "carrier_id": "CAR002", "driver_name": "Test Driver Fourteen", "phone": "+919800000030", "licence_number": "UP1420260030", "home_base_city": "Agra"}
+  ],
+  "vehicles": [
+    {"vehicle_id": "VEH029", "carrier_id": "CAR002", "vehicle_type_code": "32FT_SXL", "registration_number": "UP14TS6029", "capacity_kg": 15000, "refrigeration_capable": false},
+    {"vehicle_id": "VEH030", "carrier_id": "CAR002", "vehicle_type_code": "32FT_SXL", "registration_number": "UP14TS6030", "capacity_kg": 15000, "refrigeration_capable": false}
+  ],
+  "assignments": [
+    {"shipment_id": "SHP4101", "carrier_id": "CAR002", "driver_id": "DRV029", "vehicle_id": "VEH029", "departed_at": "2026-11-29T09:45:00+05:30", "reported_order_reference": "ORD-261129-291"},
+    {"shipment_id": "SHP4102", "carrier_id": "CAR002", "driver_id": "DRV030", "vehicle_id": "VEH030", "departed_at": "2026-11-29T10:45:00+05:30", "reported_order_reference": "ORD-261129-292"}
+  ]
+}

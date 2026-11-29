@@ -1,0 +1,15 @@
+{% set c = view.card %}
+{% if c %}
+<section class="card booking" data-state="{{ c.state }}" aria-label="Your booking">
+  <h2>Your booking <span class="pill state-{{ c.state|lower }}">{{ c.words }}</span></h2>
+  <dl class="kv">
+    <dt>Load</dt><dd>{{ c.order_reference or c.shipment_id }}</dd>
+    {% if c.destination %}<dt>Delivering to</dt><dd>{{ c.destination }}</dd>{% endif %}
+    {% if c.window %}<dt>Window</dt><dd>{{ c.window }}</dd>{% endif %}
+    {% if c.arrive_by %}<dt>Be at the gate by</dt><dd>{{ c.arrive_by }}</dd>{% endif %}
+    {% if c.state == 'HELD' and c.expires %}<dt>Held until</dt><dd>{{ c.expires }}</dd>{% endif %}
+    {% if c.dock %}<dt>Dock</dt><dd>{{ c.dock }}</dd>{% endif %}
+  </dl>
+  {% if c.state in ('HELD', 'REQUESTED') %}<p class="muted">Nothing is confirmed until the ops team confirms it.</p>{% endif %}
+</section>
+{% endif %}

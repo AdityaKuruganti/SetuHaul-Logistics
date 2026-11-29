@@ -1,0 +1,27 @@
+<div id="journey" hx-post="/track" hx-trigger="every {{ refresh_s }}s" hx-vals='{"tracking_id": "{{ tid }}"}' hx-target="#journey" hx-swap="outerHTML">
+<section class="card" aria-label="Order status">
+  <h1>Order {{ journey.order_reference }}</h1>
+  <p class="headline state-{{ journey.state|lower }}" id="headline">{{ journey.headline }}</p>
+  {% if journey.window %}<p>Delivery window: <strong>{{ journey.window.label }}</strong> at {{ journey.window.facility }}</p>
+  {% else %}<p class="muted">Delivering to {{ journey.facility }}</p>{% endif %}
+  {% if journey.expected %}<p>{{ journey.expected }}{% if journey.delayed %} <span class="pill late">delayed</span>{% endif %}</p>{% endif %}
+  {% if journey.missed_note %}<p class="flash err">{{ journey.missed_note }}</p>{% endif %}
+</section>
+<section class="card" aria-label="Journey">
+  <h2>Journey</h2>
+  <ol class="journey">
+  {% for m in journey.milestones %}
+    <li class="m-{{ m.state|lower }}"><span class="dot"></span><div><strong>{{ m.title }}</strong>
+      {% if m.time %}<small>{{ m.time }}</small>{% endif %}{% if m.detail %}<small>{{ m.detail }}</small>{% endif %}</div></li>
+  {% endfor %}
+  </ol>
+</section>
+{% if journey.window_changes %}
+<section class="card" aria-label="Window changes">
+  <h2>Delivery window changes</h2>
+  <ul class="changes">{% for c in journey.window_changes %}
+    <li><strong>{{ c.text }}</strong><small>{{ c.when }} · now {{ c.new_window }} at {{ c.facility }}</small></li>{% endfor %}</ul>
+</section>
+{% endif %}
+<p class="muted">Updated {{ journey.updated_at }}</p>
+</div>

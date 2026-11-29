@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Cost {{ v.shipment_id }}{% endblock %}
+{% block content %}
+<p><a href="/costs">Cost and effectiveness</a> · <a href="/traces/orders/{{ v.shipment_id|urlencode }}">Requests of this order</a></p>
+<h1>Per-order cost <code>{{ v.shipment_id }}</code></h1>
+<p>Total {{ v.total_cost|money }}{% if v.unpriced_rows %} <span class="pill warn">{{ v.unpriced_rows }} unpriced row(s)</span>{% endif %} · request time {{ v.request_total_ms|ms }}</p>
+<div class="card"><h2>By component</h2>
+  {% for name, c in v.by_component.items() %}<span class="pill">{{ name }} {{ c.cost|money }}</span>{% else %}<span class="muted">No usage recorded.</span>{% endfor %}</div>
+<div class="scroll"><table id="usage"><thead><tr><th>Time</th><th>Component</th><th>Unit</th><th>Quantity</th><th>Cost</th><th>Request</th></tr></thead><tbody>
+{% for u in v.usage %}<tr><td>{{ u.at[:16]|replace('T',' ') }}</td><td>{{ u.component }}</td><td>{{ u.unit }}</td><td>{{ u.quantity }}</td>
+<td>{% if u.cost is not none %}{{ u.cost|money }} {{ u.currency or '' }}{% else %}<span class="pill warn">unpriced</span>{% endif %}</td>
+<td>{% if u.request_id %}<a href="/traces/requests/{{ u.request_id|urlencode }}"><code>{{ u.request_id }}</code></a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">No usage recorded for this order.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

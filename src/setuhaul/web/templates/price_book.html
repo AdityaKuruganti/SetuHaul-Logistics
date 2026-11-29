@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Price book{% endblock %}
+{% block content %}
+<p><a href="/costs">Cost and effectiveness</a></p>
+<h1>Price book</h1>
+<p class="muted">Versioned prices; a new version applies only from its effective date. Load changes with the <code>price-book load</code> command or the API.</p>
+<div class="scroll"><table id="prices"><thead><tr><th>Unit</th><th>Provider</th><th>Model</th><th>Channel</th><th>Price</th><th>Per</th><th>Currency</th><th>From</th><th>To</th><th></th></tr></thead><tbody>
+{% for p in prices %}<tr><td>{{ p.unit }}</td><td>{{ p.provider or '' }}</td><td>{{ p.model or '' }}</td><td>{{ p.channel or '' }}</td>
+<td>{{ p.unit_price }}</td><td>{{ p.per_quantity }}</td><td>{{ p.currency }}</td><td>{{ p.effective_from|ldt }}</td><td>{{ p.effective_to|ldt if p.effective_to else 'open' }}</td>
+<td>{% if p.current %}<span class="pill ok">current</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="10" class="muted">No prices loaded. Usage is shown as unpriced until a price book is loaded.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

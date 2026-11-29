@@ -1,0 +1,12 @@
+# Delay -> hold -> request -> ops confirm. Nothing is confirmed until ops confirms.
+name: delay_hold_request_confirm
+world: {docks: 2, hours: [8, 14]}
+shipments:
+  - {alias: a, eta_hour: 7.5}
+start: "06:00"
+steps:
+  - {say: "I will be late, I need a new slot", ship: a, policy: book, expect_outcome: REPLIED, expect_claims: {a: {HELD: 1}}}
+  - {advance_min: 2, say: "yes send it to ops", ship: a, policy: send, expect_outcome: REPLIED, expect_claims: {a: {REQUESTED: 1, HELD: 0}}}
+  - {advance_min: 3, ops: confirm, ship: a, expect_claims: {a: {CONFIRMED: 1}}}
+end:
+  claims: {a: {CONFIRMED: 1}}

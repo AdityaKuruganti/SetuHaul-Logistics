@@ -1,0 +1,41 @@
+{% import "_macros.html" as m with context %}
+{{ m.flash(flash) }}
+<p class="legend" aria-label="Legend">
+  <span style="background:var(--free)">free</span><span style="background:var(--held)">held</span>
+  <span style="background:var(--requested)">requested</span><span style="background:var(--confirmed)">confirmed</span>
+  <span style="background:var(--progress)">in progress</span><span style="background:var(--blocked)">blocked</span>
+  <span style="border:2px solid var(--err)">booking no longer fits (BOOKING_UNFIT)</span></p>
+{% if tl.unfit_alerts %}<div class="banner" role="alert">{% for a in tl.unfit_alerts %}<div>⚠ {{ a.shipment_id }}: booking no longer fits the current rules (BOOKING_UNFIT)</div>{% endfor %}</div>{% endif %}
+<div class="scroll"><div style="min-width:720px">
+  <div class="ruler">{% for t in tl.ticks %}<span style="left:{{ t.left }}%">{{ t.label }}</span>{% endfor %}</div>
+  {% for d in tl.docks %}
+  <div class="dockrow" data-dock="{{ d.dock_code }}"><b>{{ d.dock_code }}{% if d.dock_status != 'ACTIVE' %}<br><small class="pill err">{{ d.dock_status|lower }}</small>{% endif %}</b>
+    <div class="track">
+      {% for s in d.slots %}<div class="slot {{ s.state }}" title="{{ s.slot_id }} · {{ s.state }}{% if s.block_reason %} · {{ s.block_reason }}{% endif %}" style="left:{{ s.pos.left }}%;width:{{ s.pos.width }}%"></div>{% endfor %}
+      {% for b in d.bars %}<div class="bar {{ b.state }}{{ ' unfit' if b.unfit }}" data-booking="{{ b.claim_id }}" title="{{ b.shipment_id }} · {{ b.status }} · {{ b.slot_ids|length }} slot(s)" style="left:{{ b.pos.left }}%;width:{{ b.pos.width }}%">{% if b.unfit %}⚠ {% endif %}{{ b.shipment_id }}{% if b.priority_code in ('HIGH','CRITICAL') %} ★{% endif %}</div>{% endfor %}
+    </div>
+  </div>
+  {% for e in d.events %}<div class="muted" style="margin-left:56px">{{ d.dock_code }}: {{ e.event_type|lower }} {{ e.event_start_ts|lt(tz) }}{% if e.event_end_ts %}–{{ e.event_end_ts|lt(tz) }}{% endif %} · {{ e.reason }}</div>{% endfor %}
+  {% endfor %}
+</div></div>
+
+<h2>Priority proposals</h2>
+{% for p in tl.priority_proposals %}
+<div class="card" data-priority="{{ p.priority_shipment_id }}">
+  <b>{{ p.priority_shipment_id }}</b> needs room.
+  {% if p.reasons %}{% for r in p.reasons %}<span class="pill err">{{ r }}</span>{% endfor %}{% endif %}
+  {% for c in p.candidates %}
+  <form class="inline" hx-post="/timeline/move" hx-target="#timeline" hx-swap="innerHTML">
+    {{ m.guard() }}<input type="hidden" name="facility_id" value="{{ fac.facility_id }}"><input type="hidden" name="day" value="{{ day }}">
+    <input type="hidden" name="priority_shipment_id" value="{{ p.priority_shipment_id }}"><input type="hidden" name="moved_claim_id" value="{{ c.claim_id }}">
+    <input type="hidden" name="alternative_slot_id" value="{{ c.alternative.start_slot_id if c.alternative else '' }}">
+    <span>Move <b>{{ c.shipment_id }}</b> ({{ c.priority_code }}, {{ c.dock_code }} {{ c.window_start|lt(tz) }}){% if c.alternative %} to {{ c.alternative.dock_code }} {{ c.alternative.window_start|lt(tz) }}{% endif %}</span>
+    {% if c.needs_reason %}<span class="pill warn">{{ c.reason_codes|join(', ')|lower }}</span><input name="reason" placeholder="Written reason (required)" required maxlength="200">
+    {% else %}<input name="reason" placeholder="Reason (optional)" maxlength="200">{% endif %}
+    <button type="submit">Move</button>
+  </form>
+  {% else %}<p class="muted">No booking can be moved for this load.</p>{% endfor %}
+  {% if p.excluded %}<details><summary>Not movable ({{ p.excluded|length }})</summary>
+    {% for c in p.excluded %}<div>{{ c.shipment_id }} · {{ c.dock_code }} {{ c.window_start|lt(tz) }}: <span class="pill">{{ c.excluded_reason }}</span></div>{% endfor %}</details>{% endif %}
+</div>
+{% else %}<p class="muted">No priority load is waiting without a slot.</p>{% endfor %}

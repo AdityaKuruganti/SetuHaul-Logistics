@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}SetuHaul{% endblock %} · SetuHaul driver</title>
+<link rel="stylesheet" href="/static/driver.css">
+<script src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.min.js" crossorigin="anonymous"></script>
+</head>
+<body hx-headers='{"X-CSRF-Token": "{{ csrf }}"}'>
+<header><strong>SetuHaul</strong>
+  {% block header_extra %}{% endblock %}
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer>Request id: <code id="request-id">{{ request_id }}</code></footer>
+<script>
+// show the refusal panel for rate limit / too long / busy (htmx does not swap 4xx by default)
+document.body.addEventListener('htmx:beforeSwap', function (e) {
+  var s = e.detail.xhr.status;
+  if (s === 429 || s === 413 || s === 400 || s === 503 || s === 502) { e.detail.shouldSwap = true; e.detail.isError = false; }
+});
+</script>
+</body>
+</html>

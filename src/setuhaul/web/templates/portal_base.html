@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>{% block title %}Track your order{% endblock %} · SetuHaul</title>
+<link rel="stylesheet" href="/static/driver.css"><link rel="stylesheet" href="/static/portal.css">
+<script src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><strong>SetuHaul</strong><a href="/track">Track another order</a></header>
+<main>{% block content %}{% endblock %}</main>
+<footer>SetuHaul order tracking</footer>
+</body>
+</html>

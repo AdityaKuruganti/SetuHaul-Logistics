@@ -1,0 +1,26 @@
+<article class="card {{ 'flag' if c.gap_flag or c.overrun }}" data-shipment="{{ c.shipment_id }}" data-next="{{ c.next_step }}">
+  <div><b>{{ c.truck_registration or '—' }}</b> {{ c.shipment_id }}
+    {% if c.gap_flag %}<span class="pill err">driver/staff gap</span>{% endif %}</div>
+  <div class="muted">{{ c.order_reference }} · {{ c.driver_name or '—' }}</div>
+  {% if c.booked_dock_code %}<div>Booked {{ c.booked_dock_code }} · {{ c.window_start|lt(tz) }}–{{ c.window_end|lt(tz) }}</div>{% endif %}
+  {% if key == 'expected' %}
+    <div>ETA {{ c.eta.point|lt(tz) if c.eta else '—' }} · arrive by {{ c.arrive_by|lt(tz) }}
+      {% if c.minutes_to_window is not none and c.minutes_to_window < 0 %}<span class="pill err">late</span>{% endif %}</div>
+  {% elif key == 'in_yard' %}
+    <div>Waiting {{ c.wait_min|hm }} {% if c.wait_min >= 30 %}<span class="pill err">long wait</span>{% endif %}{% if c.sent_dock_id %} · sent to dock{% endif %}</div>
+  {% elif key == 'at_dock' %}
+    <div>Unloading {{ c.unload_elapsed_min|hm }} of expected {{ c.unload_expected_min }} min {% if c.overrun %}<span class="pill err">over expected</span>{% endif %}</div>
+  {% else %}
+    <div>Unloaded {{ c.since_min|hm }} ago</div>
+  {% endif %}
+  {% for t in c.times %}{% if t.driver_ts %}<div class="muted">{{ STEP_LABEL[t.step] }}: staff {{ t.staff_ts|lt(tz) if t.staff_ts else '—' }} · driver {{ t.driver_ts|lt(tz) }}{% if t.gap_flag %} <span class="pill err">gap {{ t.gap_min }} min</span>{% endif %}</div>{% endif %}{% endfor %}
+  {% if c.next_step %}
+  <form hx-post="/gate/step" hx-target="#gate-board" hx-swap="innerHTML">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}"><input type="hidden" name="idem" value="{{ idem() }}">
+    <input type="hidden" name="shipment_id" value="{{ c.shipment_id }}"><input type="hidden" name="step" value="{{ c.next_step }}">
+    <input type="hidden" name="facility_id" value="{{ fac.facility_id }}">
+    <button class="big" type="submit">{{ STEP_LABEL[c.next_step] }}{% if c.next_step == 'SEND_TO_DOCK' and c.booked_dock_code %} {{ c.booked_dock_code }}{% endif %}</button>
+  </form>
+  {% endif %}
+  <p><button class="secondary" type="button" hx-get="/gate/card/{{ c.shipment_id }}?facility_id={{ fac.facility_id|urlencode }}" hx-target="#detail" hx-swap="innerHTML">Details</button></p>
+</article>

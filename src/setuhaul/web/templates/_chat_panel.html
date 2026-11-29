@@ -1,0 +1,4 @@
+{% if flash %}<div class="flash {{ 'ok' if flash.ok else 'err' }}" role="alert">{{ flash.text }}</div>{% endif %}
+{% include "_booking_card.html" %}
+{% include "_chat_messages.html" %}
+{% include "_quick_actions.html" %}

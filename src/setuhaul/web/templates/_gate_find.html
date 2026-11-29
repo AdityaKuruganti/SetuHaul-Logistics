@@ -1,0 +1,8 @@
+{% if q %}
+<div class="card">
+  {% for t in found %}
+  <div><b>{{ t.registration_number or '—' }}</b> {{ t.shipment_id }} · {{ t.order_reference }} · {{ t.driver_name or '—' }} <span class="pill">{{ t.current_status }}</span>
+    <button class="secondary" type="button" hx-get="/gate/card/{{ t.shipment_id }}?facility_id={{ fac.facility_id|urlencode }}" hx-target="#detail" hx-swap="innerHTML">Open</button></div>
+  {% else %}<p class="muted">No truck matches “{{ q }}” at this facility.</p>{% endfor %}
+</div>
+{% endif %}

@@ -1,0 +1,10 @@
+# Local testing override: DeepSeek model + $1 daily LLM budget alert.
+# Use: docker compose -f docker-compose.yml -f docker-compose.llm.yml up -d
+services:
+  api:
+    environment:
+      LLM_MODEL_ID: deepseek/deepseek-v4.1-flash-1017
+      BUDGET_DAILY_LLM: "1"
+  sweeper:
+    environment:
+      BUDGET_DAILY_LLM: "1"

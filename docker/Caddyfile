@@ -1,0 +1,62 @@
+{
+	admin off
+	auto_https off
+}
+
+:8000 {
+	encode gzip
+	handle /app/healthz {
+		respond "ok" 200
+	}
+
+	# JSON api and health. The proxy REPLACES any browser-sent X-Forwarded-For with the real peer address.
+	@api path /api/* /healthz /readyz
+	handle @api {
+		reverse_proxy {$API_UPSTREAM:api:8000} {
+			header_up X-Forwarded-For {remote_host}
+			header_up -Forwarded
+			header_up -X-Real-IP
+		}
+	}
+
+	redir /app /app/ 308
+
+	# The new UI: static files only.
+	handle_path /app/* {
+		root * /srv
+		header {
+			Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' {$CSP_CONNECT_EXTRA}; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+			X-Content-Type-Options nosniff
+			Referrer-Policy no-referrer
+			-Server
+		}
+		# Always revalidate (ETag) so a rebuilt UI shows on the next reload, not after heuristic cache expiry.
+		header Cache-Control no-cache
+		try_files {path} {path}.html {path}/index.html
+		file_server
+	}
+
+	# Driver chat (Gradio): mounted at /driver inside the app, so the prefix is kept. Websocket upgrades pass through;
+	# flush_interval -1 keeps server-sent events live. The proxy replaces any browser-sent X-Forwarded-For.
+	redir /driver /driver/ 308
+	handle /driver/* {
+		reverse_proxy {$DRIVER_UPSTREAM:driver-chat:7860} {
+			flush_interval -1
+			header_up X-Forwarded-For {remote_host}
+			header_up -Forwarded
+			header_up -X-Real-IP
+		}
+	}
+
+	# Grows as screens retire (M5); after M6 also: redir / /app/ 302
+	import /etc/caddy/legacy-redirects.caddy
+
+	# Legacy pages until M6; after M6 replace the proxy with: redir * /app/ 302
+	handle {
+		reverse_proxy {$API_UPSTREAM:api:8000} {
+			header_up X-Forwarded-For {remote_host}
+			header_up -Forwarded
+			header_up -X-Real-IP
+		}
+	}
+}

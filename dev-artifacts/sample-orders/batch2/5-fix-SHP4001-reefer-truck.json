@@ -1,0 +1,11 @@
+{
+  "drivers": [
+    {"driver_id": "DRV031", "carrier_id": "CAR003", "driver_name": "Test Driver Fifteen", "phone": "+919800000031", "licence_number": "PB1020260031", "home_base_city": "Ludhiana"}
+  ],
+  "vehicles": [
+    {"vehicle_id": "VEH031", "carrier_id": "CAR003", "vehicle_type_code": "REEFER_32", "registration_number": "PB10TS6031", "capacity_kg": 12000, "refrigeration_capable": true}
+  ],
+  "assignments": [
+    {"shipment_id": "SHP4001", "carrier_id": "CAR003", "driver_id": "DRV031", "vehicle_id": "VEH031", "departed_at": "2026-11-28T08:45:00+05:30", "reported_order_reference": "ORD-261129-201"}
+  ]
+}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Trace explorer{% endblock %}
+{% block content %}
+<h1>Trace explorer</h1>
+<form class="filters" method="get" action="/traces">
+  <label>Request id<input name="request_id" value="{{ f.request_id }}"></label>
+  <label>Shipment<input name="shipment_id" value="{{ f.shipment_id }}"></label>
+  <label>Thread<input name="thread_id" value="{{ f.thread_id }}"></label>
+  <label>Kind<select name="kind"><option value="">All</option>{% for k in kinds %}<option value="{{ k }}" {{ 'selected' if f.kind == k }}>{{ k }}</option>{% endfor %}</select></label>
+  <label>Status<select name="status"><option value="">All</option>{% for k in ('OK','ERROR') %}<option value="{{ k }}" {{ 'selected' if f.status == k }}>{{ k }}</option>{% endfor %}</select></label>
+  <label>From<input type="datetime-local" name="start" value="{{ f.start }}"></label>
+  <label>To<input type="datetime-local" name="end" value="{{ f.end }}"></label>
+  <label><span>Errors only</span><input type="checkbox" name="errors_only" value="1" {{ 'checked' if f.errors_only }}></label>
+  <label><span>Slow only (over {{ slow_ms }} ms)</span><input type="checkbox" name="slow_only" value="1" {{ 'checked' if f.slow_only }}></label>
+  <button type="submit">Filter</button>
+</form>
+
+<div class="split">
+<section>
+  <div class="scroll"><table id="requests">
+    <thead><tr><th>Time</th><th>Request id</th><th>Kind</th><th>Route or operation</th><th>Role</th><th>Shipment</th><th>Status</th><th>Latency</th><th>LLM tokens</th><th>Cost</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.started_at|ldt }}</td>
+      <td><a href="/traces/requests/{{ r.request_id|urlencode }}"><code>{{ r.request_id }}</code></a></td>
+      <td>{{ r.kind }}</td><td>{{ r.route }}</td><td>{{ r.actor_role or '' }}</td>
+      <td>{% if r.trace_key and r.trace_key != 'none' %}<a href="/traces/orders/{{ r.trace_key|urlencode }}">{{ r.trace_key }}</a>{% endif %}</td>
+      <td><span class="pill {{ 'err' if r.status == 'ERROR' else 'ok' }}">{{ r.status }}</span>{% if r.error_type %} {{ r.error_type }}{% endif %}</td>
+      <td>{{ r.duration_ms|ms }}{% if r.duration_ms > slow_ms %} <span class="pill warn">slow</span>{% endif %}</td>
+      <td>{{ r.llm_tokens|num }}</td>
+      <td>{{ r.cost|money }}{% if r.unpriced_rows %} <span class="pill warn">{{ r.unpriced_rows }} unpriced</span>{% endif %}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="10" class="muted">No requests match these filters.</td></tr>
+    {% endfor %}
+    </tbody></table></div>
+  {% set qs = '&request_id=' ~ (f.request_id|urlencode) ~ '&shipment_id=' ~ (f.shipment_id|urlencode) ~ '&thread_id=' ~ (f.thread_id|urlencode) ~ '&kind=' ~ (f.kind|urlencode) ~ '&status=' ~ (f.status|urlencode) %}
+  <p>
+    {% if page > 0 %}<a href="/traces?page={{ page - 1 }}{{ qs }}">Newer</a>{% endif %}
+    {% if more %}<a href="/traces?page={{ page + 1 }}{{ qs }}">Older</a>{% endif %}
+  </p>
+</section>
+<aside>
+  <div class="card" id="latency" hx-get="/traces/panel" hx-trigger="load, every {{ poll * 3 }}s" hx-swap="innerHTML"><span class="muted">Loading error and latency panel.</span></div>
+  <div class="card" id="cases">
+    <h2>Fulfilment cases (30 days)</h2>
+    <table><thead><tr><th>Case</th><th>Closed</th><th>Open</th><th>p50</th><th>p95</th><th>Ageing</th></tr></thead><tbody>
+    {% for t in ('DRIVER_EXCEPTION','BOOKING_REQUEST','ESCALATION','ORDER','PICKUP') %}{% set st = stats.get(t) %}
+      <tr><td>{{ t|replace('_',' ')|lower }}</td>{% if st %}<td>{{ st.closed }}</td><td>{{ st.open }}</td><td>{{ st.p50_seconds|secs }}</td><td>{{ st.p95_seconds|secs }}</td><td>{{ st.ageing_open }}</td>{% else %}<td colspan="5" class="muted">none</td>{% endif %}</tr>
+    {% endfor %}</tbody></table>
+    <h3>Slowest cases</h3>
+    <ol>{% for c in stats.slowest %}<li>{{ c.case_type|lower|replace('_',' ') }} {% if c.shipment_id %}<a href="/traces/orders/{{ c.shipment_id|urlencode }}">{{ c.shipment_id }}</a>{% endif %}: {{ c.total_seconds|secs }}</li>{% else %}<li class="muted">No closed cases yet.</li>{% endfor %}</ol>
+  </div>
+</aside>
+</div>
+{% endblock %}

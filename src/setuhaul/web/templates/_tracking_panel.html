@@ -1,0 +1,14 @@
+{% import "_macros.html" as m with context %}
+{% if new_tracking %}{{ m.flash(flash) }}{% endif %}
+<section class="card" aria-label="Customer tracking id">
+  <h2>Customer tracking id</h2>
+  {% if new_tracking %}
+  <p>Give this id to the customer. It is shown only now and stored only as a hash. The customer enters it at <code>/track</code>.</p>
+  <p><code id="tracking-id" style="font-size:1.6rem;letter-spacing:.1em">{{ new_tracking }}</code></p>
+  {% elif tracking_row %}
+  <p>Active id <code>TRK-••••-••••</code>, issued {{ tracking_row.created_at|ldt(ship.timezone) }}. Exactly one tracking id is issued per shipment; it cannot be regenerated.</p>
+  {% if tracking_ends %}<p class="muted">Expires {{ tracking_ends|ldt(ship.timezone) }}.</p>{% endif %}
+  {% else %}<p class="muted">No tracking id yet (one is created with the first customer message, or generate it here).</p>{% endif %}
+  {% if not (tracking_row or new_tracking) %}<form class="inline" hx-post="/shipments/{{ ship.shipment_id }}/tracking-id" hx-target="#tracking" hx-swap="innerHTML">{{ m.guard() }}
+    <button type="submit">Generate tracking id</button></form>{% endif %}
+</section>

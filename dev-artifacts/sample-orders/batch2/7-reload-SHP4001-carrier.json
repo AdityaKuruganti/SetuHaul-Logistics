@@ -1,0 +1,5 @@
+{
+  "assignments": [
+    {"shipment_id": "SHP4001", "carrier_id": "CAR001", "driver_id": "DRV022", "vehicle_id": "VEH022", "departed_at": "2026-11-29T08:15:00+05:30", "reported_order_reference": "ORD-261129-201"}
+  ]
+}

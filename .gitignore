@@ -1,0 +1,35 @@
+.venv/
+__pycache__/
+*.egg-info/
+.env
+.pytest_cache/
+.claude
+.venv
+
+
+# Terraform
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# Local data and secrets
+backups/
+*.dump
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Misc
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+htmlcov/
+.coverage
+*.pyc
+**/__pycache__/
+*.egg-info/

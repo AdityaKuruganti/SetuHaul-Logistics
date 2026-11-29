@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Cost and effectiveness{% endblock %}
+{% block content %}
+<h1>Cost and effectiveness</h1>
+<form class="filters" method="get" action="/costs">
+  <label>Facility<select name="facility_id"><option value="">All</option>{% for x in facilities %}<option value="{{ x.facility_id }}" {{ 'selected' if x.facility_id == f.facility_id }}>{{ x.facility_name }}</option>{% endfor %}</select></label>
+  <label>Customer<select name="customer_account_id"><option value="">All</option>{% for x in customers %}<option value="{{ x.customer_account_id }}" {{ 'selected' if x.customer_account_id == f.customer_account_id }}>{{ x.customer_name }}</option>{% endfor %}</select></label>
+  <label>From<input type="date" name="start" value="{{ f.start }}"></label>
+  <label>To<input type="date" name="end" value="{{ f.end }}"></label>
+  <button type="submit">Filter</button> <a href="/costs/prices">Price book</a>
+</form>
+<p class="muted">Window {{ s.window.start[:10] }} to {{ s.window.end[:10] }} · currency {{ s.currencies|join(', ') if s.currencies else 'none yet' }}</p>
+{% if s.data_quality and s.data_quality.unpriced_rows %}<div class="banner">Data quality: {{ s.data_quality.unpriced_rows }} usage row(s) have no price and are shown as unpriced, not zero.</div>{% endif %}
+{% set k = s.kpis %}
+<div class="cols" id="kpis">
+  <div class="card"><div class="muted">Cost per order</div><b>{{ k.cost_per_order|money }}</b><div class="muted">{{ k.orders }} order(s), metered {{ k.metered_cost|money }}</div></div>
+  <div class="card"><div class="muted">LLM share of cost</div><b>{{ k.llm_share|pct }}</b></div>
+  <div class="card"><div class="muted">Ops minutes per order</div><b>{{ k.ops_minutes_per_order|num }}</b></div>
+  <div class="card"><div class="muted">Automation rate</div><b>{{ k.automation_rate|pct }}</b></div>
+  <div class="card"><div class="muted">Escalations per 100 orders</div><b>{{ k.escalations_per_100_orders|num }}</b></div>
+  <div class="card"><div class="muted">On-time arrival</div><b>{{ k.on_time_rate|pct }}</b></div>
+</div>
+<div class="split">
+<section class="card" id="by-component"><h2>Cost by component</h2>
+  {% for name, c in s.cost_by_component.items() %}
+  <div class="hbar"><span class="lbl">{{ name }}</span><span class="track2"><span class="fill" style="width: {{ c.pct }}%"></span></span><span class="val">{{ c.cost|money }}{% if c.unpriced_rows %} <span class="pill warn">{{ c.unpriced_rows }} unpriced</span>{% endif %}</span></div>
+  {% else %}<p class="muted">No usage recorded in this window.</p>{% endfor %}
+  <h3>Infrastructure (allocated, kept apart)</h3>
+  {% set i = s.infra_allocated %}
+  <p>{% if i.bill is none %}{{ i.note or 'No infrastructure price set: shown as unpriced.' }}{% else %}Bill {{ i.bill|money }} · per order {{ i.per_order|money }} (allocated){% endif %}</p>
+</section>
+<section class="card" id="expensive"><h2>Most expensive orders</h2>
+  <table><thead><tr><th>Order</th><th>Cost</th><th>Trace</th></tr></thead><tbody>
+  {% for o in s.most_expensive_orders %}<tr><td><a href="/costs/orders/{{ o.shipment_id|urlencode }}">{{ o.shipment_id }}</a></td><td>{{ o.cost|money }}{% if o.unpriced_rows %} <span class="pill warn">unpriced rows</span>{% endif %}</td>
+  <td><a href="/traces/orders/{{ o.shipment_id|urlencode }}">requests</a></td></tr>
+  {% else %}<tr><td colspan="3" class="muted">No orders with usage in this window.</td></tr>{% endfor %}</tbody></table>
+</section>
+</div>
+{% endblock %}

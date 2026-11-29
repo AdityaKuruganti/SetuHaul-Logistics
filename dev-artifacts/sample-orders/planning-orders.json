@@ -1,0 +1,24 @@
+{
+  "orders": [
+    {"shipment_id": "SHP3001", "order_reference": "ORD-261128-101", "origin_name": "RajRetail Warehouse Delhi", "origin_city": "Delhi",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "RajRetail Distribution", "product_category": "FMCG",
+     "load_weight_kg": 12000, "pallet_count": 40, "required_dock_type": "STANDARD", "temperature_control_required": false,
+     "priority_code": "NORMAL", "planned_departure_ts": "2026-11-27T21:15:00+05:30", "original_eta_ts": "2026-11-28T10:00:00+05:30", "expected_unload_min": 45},
+    {"shipment_id": "SHP3002", "order_reference": "ORD-261128-102", "origin_name": "FreshBasket Cold Store Ludhiana", "origin_city": "Ludhiana",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "FreshBasket Jaipur", "product_category": "DAIRY",
+     "load_weight_kg": 8000, "pallet_count": 24, "required_dock_type": "REEFER", "temperature_control_required": true,
+     "priority_code": "HIGH", "planned_departure_ts": "2026-11-27T18:30:00+05:30", "original_eta_ts": "2026-11-28T11:00:00+05:30", "expected_unload_min": 40},
+    {"shipment_id": "SHP3003", "order_reference": "ORD-261128-103", "origin_name": "BuildPro Yard Gurugram", "origin_city": "Gurugram",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "BuildPro Rajasthan", "product_category": "BUILDING_MATERIAL",
+     "load_weight_kg": 28000, "pallet_count": 20, "required_dock_type": "HEAVY", "temperature_control_required": false,
+     "priority_code": "NORMAL", "planned_departure_ts": "2026-11-27T19:45:00+05:30", "original_eta_ts": "2026-11-28T12:30:00+05:30", "expected_unload_min": 60},
+    {"shipment_id": "SHP3004", "order_reference": "ORD-261128-104", "origin_name": "ElectroWorld Hub Noida", "origin_city": "Noida",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "ElectroWorld Jaipur", "product_category": "ELECTRONICS",
+     "load_weight_kg": 9000, "pallet_count": 30, "required_dock_type": "STANDARD", "temperature_control_required": false,
+     "priority_code": "CRITICAL", "planned_departure_ts": "2026-11-27T19:15:00+05:30", "original_eta_ts": "2026-11-28T13:00:00+05:30", "expected_unload_min": 30},
+    {"shipment_id": "SHP3005", "order_reference": "ORD-261128-105", "origin_name": "StyleMart Depot Agra", "origin_city": "Agra",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "StyleMart Rajasthan", "product_category": "APPAREL",
+     "load_weight_kg": 18000, "pallet_count": 50, "required_dock_type": "STANDARD", "temperature_control_required": false,
+     "planned_departure_ts": "2026-11-27T20:15:00+05:30", "original_eta_ts": "2026-11-28T14:00:00+05:30", "expected_unload_min": 50}
+  ]
+}

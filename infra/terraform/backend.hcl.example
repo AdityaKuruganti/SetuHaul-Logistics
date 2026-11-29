@@ -1,0 +1,5 @@
+bucket         = "YOUR-TF-STATE-BUCKET"
+key            = "setuhaul/demo/terraform.tfstate"
+region         = "YOUR-REGION"
+dynamodb_table = "YOUR-TF-LOCK-TABLE"
+encrypt        = true

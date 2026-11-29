@@ -1,0 +1,117 @@
+x-app: &app
+  build: .
+  image: setuhaul:local
+  env_file:
+    - path: .env
+      required: false
+  environment: &appenv
+    DATABASE_URL: postgresql+psycopg://setuhaul:setuhaul@postgres:5432/setuhaul
+    APP_ENV: ${APP_ENV:-development}
+    SESSION_SECRET: ${SESSION_SECRET:-local-only-session-secret-change-me-0123456789}
+    LLM_PROVIDER: ${LLM_PROVIDER:-fake}
+    OTEL_EXPORTER: ${OTEL_EXPORTER:-none}
+  depends_on:
+    postgres: {condition: service_healthy}
+    migrate: {condition: service_completed_successfully}
+
+services:
+  postgres:
+    image: postgres:16
+    command: ["postgres", "-c", "max_connections=200"]
+    container_name: ${POSTGRES_CONTAINER_NAME:-setuhaul-postgres}
+    environment:
+      POSTGRES_USER: setuhaul
+      POSTGRES_PASSWORD: setuhaul
+      POSTGRES_DB: setuhaul
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - setuhaul_pgdata:/var/lib/postgresql/data
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U setuhaul -d setuhaul"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:  # one-off: alembic upgrade head, then the demo seed, then 15-minute slots for the next 7 days (idempotent)
+    <<: *app
+    depends_on:
+      postgres: {condition: service_healthy}
+    command: ["sh", "-c", "entrypoint.sh migrate && entrypoint.sh seed && entrypoint.sh slots"]
+    restart: "no"
+
+  api:  # Python image, APP_ROLE=api: the only UI-facing service with database credentials
+    <<: *app
+    environment:
+      <<: *appenv
+      APP_ROLE: api
+      # uvicorn believes X-Forwarded-For only from the fixed Caddy address below, never "*"
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-172.28.0.10,172.28.0.11}  # Caddy, driver-chat
+    ports:
+      - "${API_PORT:-8001}:8000"  # direct use (Swagger, cross-origin dev)
+    command: ["api"]
+
+  web:  # Caddy: serves frontend/ and routes one public origin. No Python, no DB driver, no secrets.
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    image: setuhaul-web:local
+    # keep this service free of the shared app settings
+    environment:
+      API_UPSTREAM: api:8000
+    ports:
+      - "${WEB_PORT:-8000}:8000"
+    networks:
+      default:
+        ipv4_address: 172.28.0.10
+    depends_on:
+      api: {condition: service_healthy}
+
+  driver-chat:  # Gradio driver chat under /driver. No DB, no secrets: calls the api over HTTP and forwards the client IP.
+    build:
+      context: .
+      dockerfile: docker/driver.Dockerfile
+    image: setuhaul-driver:local
+    environment:
+      API_BASE_URL: http://api:8000
+      ROOT_PATH: /driver
+      PORT: "7860"
+    networks:
+      default:
+        ipv4_address: 172.28.0.11
+    depends_on:
+      api: {condition: service_healthy}
+
+  sweeper:
+    <<: *app
+    command: ["sweeper"]
+    healthcheck:  # no HTTP port: healthy = a sweep finished in the last 3 minutes (heartbeat file written by run_forever)
+      test: ["CMD", "python", "-c", "import os,sys,time,tempfile;f=os.path.join(tempfile.gettempdir(),'setuhaul-sweeper.heartbeat');sys.exit(0 if time.time()-os.path.getmtime(f)<180 else 1)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+
+  relay:  # outbox relay (B11); start with `docker compose --profile relay up`
+    <<: *app
+    profiles: ["relay"]
+    command: ["relay"]
+
+  otel-collector:  # optional: `docker compose --profile otel up`; set OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+    image: otel/opentelemetry-collector:0.110.0
+    profiles: ["otel"]
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./docker/otel-collector.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "4318:4318"
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+volumes:
+  setuhaul_pgdata:

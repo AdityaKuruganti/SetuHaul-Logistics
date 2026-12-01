@@ -10,7 +10,8 @@ TF="terraform -chdir=infra/terraform"
 what="${1:?usage: aws-task.sh migrate|slots|price-book}"
 CL=$($TF output -raw ecs_cluster); TD=$($TF output -raw migrate_task_definition); SG=$($TF output -raw app_security_group_id)
 SN=$($TF output -json private_subnet_ids | tr -d '[]" ')
-REGION="${AWS_REGION:-${AWS_DEFAULT_REGION:-$(aws configure get region || true)}}"; REGION="${REGION:-ap-southeast-2}"
+REGION=$($TF output -raw region 2>/dev/null || true); REGION="${REGION:-${AWS_REGION:-${AWS_DEFAULT_REGION:-}}}"
+[ -n "$REGION" ] || { echo "No region: terraform output region, AWS_REGION or AWS_DEFAULT_REGION"; exit 2; }
 ENVJ=""
 case "$what" in
   migrate)    CMD='["sh","-c","entrypoint.sh migrate && entrypoint.sh seed && entrypoint.sh slots"]' ;;

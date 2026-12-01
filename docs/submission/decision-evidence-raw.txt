@@ -1,0 +1,29 @@
+##### D3: ETA rule applied to two seeded driver messages (now = 04 Aug 2026 08:00 IST)
+SHP1006 | message: 'Traffic after Shahpura. Reaching around 11:20. Any slot after 12?'
+  original plan ETA 10:20 -> point 11:20 range 11:20-11:20 confidence=HIGH source=DRIVER_DECLARED
+SHP1013 | message: 'I am late by one hour.'
+  original plan ETA 10:00 -> point 11:00 range 10:30-11:30 confidence=LOW source=DRIVER_DECLARED
+##### D4: feasibility check (default WITHIN_SLOT rule) of the seeded booking of three shipments
+SHP1003 CONFIRMED SLOT-JAI-002: feasible=True reasons=[] warnings=[]
+SHP1005 CONFIRMED SLOT-JAI-030: feasible=False reasons=['OVERWEIGHT_FOR_DOCK', 'DOCK_EVENT_BLOCKS', 'UNLOAD_EXCEEDS_SLOT', 'ETA_TOO_LATE'] warnings=[]
+SHP1014 PENDING_CONFIRMATION SLOT-JAI-004: feasible=False reasons=['OVERWEIGHT_FOR_DOCK', 'UNLOAD_EXCEEDS_SLOT', 'ETA_TOO_LATE'] warnings=[]
+##### D7/D10: suggest_slots (ranked, reserves nothing) for the competing standard-dock trucks and the no-slot reefer
+SHP1006 priority=HIGH load=7800kg feasible=True eta=11:20 conf=HIGH reasons=[]
+   #1 D2 12:00-13:00 slots=1 tier=0 warnings=[] why=['earliest feasible', 'dock type match (STANDARD)', 'least idle time (10 min spare)', 'priority fit (HIGH load gets the earliest slot)', 'no warnings']
+   #2 D4 12:00-13:00 slots=1 tier=0 warnings=[] why=['earliest feasible', 'dock type match (STANDARD)', 'least idle time (10 min spare)', 'priority fit (HIGH load gets the earliest slot)', 'no warnings']
+   #3 D1 13:00-14:00 slots=1 tier=0 warnings=[] why=['1 slot(s) after the earliest start', 'dock type match (STANDARD)', 'least idle time (10 min spare)', 'no warnings']
+SHP1012 priority=NORMAL load=8000kg feasible=True eta=11:10 conf=HIGH reasons=[]
+   #1 D2 12:00-13:00 slots=1 tier=0 warnings=[] why=['earliest feasible', 'dock type match (STANDARD)', 'least idle time (10 min spare)', 'priority fit (NORMAL load gets the earliest slot)', 'no warnings']
+   #2 D4 12:00-13:00 slots=1 tier=0 warnings=[] why=['earliest feasible', 'dock type match (STANDARD)', 'least idle time (10 min spare)', 'priority fit (NORMAL load gets the earliest slot)', 'no warnings']
+   #3 D1 13:00-14:00 slots=1 tier=0 warnings=[] why=['1 slot(s) after the earliest start', 'dock type match (STANDARD)', 'least idle time (10 min spare)', 'no warnings']
+SHP1013 priority=NORMAL load=14000kg feasible=True eta=11:00 conf=LOW reasons=[]
+   #1 D2 12:00-14:00 slots=2 tier=1 warnings=['ETA_LOW_CONFIDENCE'] why=['earliest feasible', 'dock type match (STANDARD)', 'least idle time (55 min spare)', 'priority fit (NORMAL load gets the earliest slot)']
+   #2 D4 12:00-14:00 slots=2 tier=1 warnings=['ETA_LOW_CONFIDENCE'] why=['earliest feasible', 'dock type match (STANDARD)', 'least idle time (55 min spare)', 'priority fit (NORMAL load gets the earliest slot)']
+   #3 D1 13:00-15:00 slots=2 tier=1 warnings=['ETA_LOW_CONFIDENCE'] why=['1 slot(s) after the earliest start', 'dock type match (STANDARD)', 'least idle time (55 min spare)']
+SHP1014 priority=CRITICAL load=21000kg feasible=True eta=11:25 conf=HIGH reasons=[]
+   #1 D2 12:00-14:00 slots=2 tier=0 warnings=[] why=['earliest feasible', 'dock type match (STANDARD)', 'least idle time (40 min spare)', 'priority fit (CRITICAL load gets the earliest slot)', 'no warnings']
+   #2 D4 12:00-14:00 slots=2 tier=0 warnings=[] why=['earliest feasible', 'dock type match (STANDARD)', 'least idle time (40 min spare)', 'priority fit (CRITICAL load gets the earliest slot)', 'no warnings']
+   #3 D2 13:00-15:00 slots=2 tier=0 warnings=[] why=['1 slot(s) after the earliest start', 'dock type match (STANDARD)', 'least idle time (40 min spare)', 'no warnings']
+SHP1015 priority=HIGH load=15000kg feasible=False eta=18:30 conf=HIGH reasons=['ETA_TOO_LATE', 'DOCK_TYPE_MISMATCH', 'REEFER_REQUIRED', 'DOCK_EVENT_BLOCKS', 'SLOT_NOT_OPEN']
+.
+============================== warnings summary ===============================

@@ -1,5 +1,19 @@
+output "region" {
+  description = "Region of the stack; scripts/aws-*.ps1/.sh read it."
+  value       = var.region
+}
+
+output "bedrock_region" {
+  description = "Effective Bedrock region (bedrock_region, or region when empty)."
+  value       = local.bedrock_region
+}
+
 output "alb_url" {
   value = "${var.certificate_arn == "" ? "http" : "https"}://${aws_lb.main.dns_name}"
+}
+
+output "cloudfront_url" {
+  value = var.enable_cloudfront ? "https://${aws_cloudfront_distribution.main[0].domain_name}" : ""
 }
 
 output "alb_dns_name" {

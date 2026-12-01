@@ -1,0 +1,69 @@
+=== SetuHaul demo scenario (fake LLM, real PostgreSQL, code decides capacity) ===
+Order A = SHP-W4043572-001 (NORMAL, ETA 07:30), Order B = SHP-W4043572-002 (CRITICAL, ETA 12:30). Free slots: 08:00-12:00, 2 docks.
+[06:00] A: driver reports delay
+  DRIVER : I will be late, I need a new slot
+  TOOLS  : get_driver_context [OK], get_booking_status [OK], search_window_options [OK], hold_window [OK]
+  BOT    : Your window is held, not confirmed. Shall I send it to ops?   (outcome=REPLIED)
+  STATE  : claims A = {'HELD': 1} (held 10 min, not confirmed)
+[06:02] A: driver asks ops to book it
+  DRIVER : yes send it to ops
+  TOOLS  : get_driver_context [OK], get_booking_status [OK], request_booking [OK]
+  BOT    : Sent to ops, not confirmed yet.   (outcome=REPLIED)
+  STATE  : claims A = {'REQUESTED': 1}
+[06:05] OPS confirms A -> outcome=CONFIRMED; claims A = {'CONFIRMED': 1}
+  DRIVER NOTIFIED: Ops has confirmed your unloading slot at World 4043572, dock D1, 10 Aug 08:00 to 09:00. Please be at the gate by 07:50.
+[06:05] B: critical driver reports delay
+  DRIVER : I am 6 hours late and I need a slot, this load is critical
+  TOOLS  : get_driver_context [OK], get_booking_status [OK], search_window_options [OK], escalate_to_ops [OK]
+  BOT    : I have passed this to ops and they will help you.   (outcome=REPLIED)
+=== ESCALATION ROWS FOR THIS RUN ===
+  escalation_id=34587eb2-2a55-419b-a5e5-a89ec1c29134 shipment=SHP-W4043572-002 trigger=E4 detail=NO_WINDOW status=OPEN
+  hand-off record: {
+    "facts": {
+      "thread_id": "THR-1a74a620b60a4963",
+      "latest_eta": {
+        "point": "2026-08-10T12:30:00+05:30",
+        "latest": "2026-08-10T12:45:00+05:30",
+        "source": "DEPARTURE_ADJUSTED",
+        "earliest": "2026-08-10T12:15:00+05:30",
+        "confidence": "MEDIUM"
+      },
+      "open_claims": [],
+      "reason_code": "NO_WINDOW",
+      "booking_risk": "NO_BOOKING",
+      "order_reference": "ORD-W4043572-002",
+      "shipment_status": "IN_TRANSIT",
+      "booking_snapshot": {
+        "state": "NONE",
+        "claim_id": null,
+        "arrive_by": null,
+        "dock_code": null,
+        "expires_at": null,
+        "slot_count": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "driver_message_ids": [
+        "MSG-D-2350beeb710c1c49dede3a36d7fbd033"
+      ],
+      "recent_tool_results": [
+        {
+          "tool": "search_window_options",
+          "outcome": "NO_FEASIBLE_WINDOW",
+          "reasons": [
+            "ETA_TOO_LATE"
+          ]
+        }
+      ]
+    },
+    "created_at": "2026-08-10T06:05:00+05:30",
+    "summary_code": "NO_WINDOW",
+    "trigger_code": "E4",
+    "options_tried": []
+  }
+  total escalations for this run: 1
+After-run audit passed: no double claim, nothing said 'confirmed' without an ops-confirmed row, every order has a trace and cost summary.
+.
+============================== warnings summary ===============================
+.venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: 17 warnings
+1 passed, 17 warnings in 15.31s

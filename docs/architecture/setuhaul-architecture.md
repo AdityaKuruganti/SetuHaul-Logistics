@@ -499,6 +499,10 @@ flowchart TB
     S5 --> A1["Record gate-in · send to dock<br/>dock-in · unload start / end<br/>gate-out"]:::code
     S5 --> A3["Unexpected truck ·<br/>wrong dock → escalate"]:::alert
     S5 --> A2["Correct a step<br/>undo 2 min · late entry + reason"]:::code
+    S2 --> A4["Suggest best slot · Book<br/>Modify · Cancel (reason)<br/>suggest reserves nothing"]:::human
+    OC --> S7["Shipment page<br/>delivery and truck exit panel<br/>viewable handover code + tracking id"]:::human
+    S7 --> A5["Mark delivered · truck left<br/>catch-up records missed steps<br/>as late entries, with a reason"]:::code
+    S7 --> A6["Delete shipment (OPS, OPS_LEAD)<br/>typed id + reason · tombstone"]:::alert
     classDef ext fill:#f3f4f6,stroke:#6b7280,stroke-dasharray:4 3,color:#111827
     classDef llm fill:#ede9fe,stroke:#7c3aed,color:#111827
     classDef code fill:#dbeafe,stroke:#2563eb,color:#111827
@@ -562,6 +566,7 @@ flowchart LR
 | **Driver's reported times on the card**: "Driver: at gate 14:22 · at dock 14:51 · delivered 15:30" next to the staff times; alert if staff haven't recorded that step within 10 min; gap over 15 min flagged | Fair transparency: both sides' times are on record for detention and disputes; the stage still moves only from staff taps |
 | **Tablet and phone friendly**, large buttons; works in the normal console login | One app; gate and dock staff use the device they have |
 | **Every tap** writes `facility_events` (who, when, source `FACILITY_STAFF` or `OPS_MANUAL`) and updates `facility_checkins` | Full audit trail; the booking state moves only from these records |
+| **Only people move a stage**: the sweeper never writes one, driver reports never do, and a delivery catch-up (ops only) records each missed step as a late entry with a reason | The official record stays with gate and dock staff or ops |
 
 ---
 
@@ -627,11 +632,30 @@ flowchart LR
     G4["Idempotency key<br/>retries return same result"]:::code --> GOAL
     G5["Ops changes use<br/>the same locked path"]:::human --> GOAL
     G6["Integrity test<br/>N parallel holds = 1 HELD"]:::code --> GOAL
+    G7["Driver daily cap<br/>checked under a driver lock,<br/>inside the same transaction"]:::code --> GOAL
     GOAL(("No double<br/>booking")):::data
 
     classDef code fill:#dbeafe,stroke:#2563eb,color:#111827
     classDef data fill:#dcfce7,stroke:#16a34a,color:#111827
     classDef human fill:#fef3c7,stroke:#d97706,color:#111827
+```
+
+### 7c. Lock order inside one claim
+
+Every claim, hold, move or cancel takes its locks in this order, so two paths can never wait on each other in a loop.
+
+```mermaid
+flowchart TB
+    L1["1 Idempotency key lock<br/>same key, same answer"]:::code --> L2
+    L2[("2 Shipment row<br/>FOR UPDATE")]:::data --> L3
+    L3[("3 Booking rows<br/>moves only: reassign, cancel, swap")]:::data --> L4
+    L4["4 Driver lock<br/>daily slot cap, one per driver"]:::code --> L5
+    L5[("5 Slot rows<br/>ascending start, then slot id")]:::data --> L6
+    L6["Check again · insert or move the claim<br/>audit + outbox in the same transaction"]:::code --> L7
+    L7(("COMMIT, or ROLLBACK<br/>nothing half-written")):::data
+
+    classDef code fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef data fill:#dcfce7,stroke:#16a34a,color:#111827
 ```
 
 ---
@@ -789,9 +813,9 @@ stateDiagram-v2
     REQUESTED --> REJECTED: ops rejects
     REQUESTED --> REQUESTED: overdue, escalated
     REQUESTED --> CANCELLED: driver withdraws after YES
-    CONFIRMED --> CONFIRMED: ops reassigns, reroutes or reschedules
+    CONFIRMED --> CONFIRMED: ops modifies (same path as reassign), reroutes or reschedules
     CONFIRMED --> IN_PROGRESS: gate-in + dock-in
-    CONFIRMED --> CANCELLED: swap, cancel after YES, or order cancelled
+    CONFIRMED --> CANCELLED: swap, cancel after YES, ops cancel with reason, or order cancelled
     CONFIRMED --> NO_SHOW: grace passes
     IN_PROGRESS --> COMPLETED: unload finished
     REJECTED --> SHOWN: reason + new options
@@ -841,14 +865,18 @@ flowchart LR
         T9["Gate-out missing<br/>unload end + 30 min"]:::code
         T10["Driver report not recorded<br/>by staff 10 min"]:::code
         T11["Driver vs staff time gap<br/>flag over 15 min"]:::code
+        T12["No-show<br/>slot start + facility check-in grace<br/>(30 min in the supplied seed)"]:::code
+        T13["Sweeper health<br/>a sweep finished in the last 3 min"]:::code
     end
     subgraph LM["Limits"]
-        L1["Slot size 15 · 30 · 60 min per facility<br/>booking = consecutive slots that fit unload + 5 min"]:::code
-        L2["Options shown<br/>max 3"]:::code
+        L1["Slot size 15 · 30 · 60 min per facility<br/>booking = consecutive slots that fit unload + 5 min<br/>max 8 slots per booking"]:::code
+        L2["Options shown to the driver<br/>max 3 (ops suggestion list: up to 5)"]:::code
         L3["Driver cancel<br/>before slot start only"]:::code
         L4["Priority move<br/>at gate or within 60 min of slot<br/>only with written reason"]:::code
         L5["Moves per booking<br/>max 1 per day"]:::code
         L6["Pickup conflict<br/>times over 30 min apart"]:::code
+        L7["Driver daily cap<br/>max 8 slots per driver per local day<br/>0 or none = off · not applied to priority moves"]:::code
+        L8["Option ranking weights<br/>wait 1.0 per slot · idle 0.1 per slot<br/>misuse penalty: reefer 6 · heavy 8"]:::code
     end
 
     classDef code fill:#dbeafe,stroke:#2563eb,color:#111827

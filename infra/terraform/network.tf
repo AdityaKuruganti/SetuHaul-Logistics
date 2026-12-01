@@ -221,4 +221,10 @@ resource "aws_vpc_endpoint" "bedrock_runtime" {
   security_group_ids  = [aws_security_group.bedrock_endpoint[0].id]
   private_dns_enabled = true
   tags                = { Name = "${local.name}-bedrock-runtime" }
+  lifecycle {
+    precondition {
+      condition     = local.bedrock_region == var.region
+      error_message = "enable_bedrock_vpc_endpoint = true needs bedrock_region to equal region (an interface endpoint only serves its own region). Set it to false to call Bedrock in another region through the NAT gateway."
+    }
+  }
 }

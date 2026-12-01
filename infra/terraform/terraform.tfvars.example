@@ -1,13 +1,14 @@
 # Copy to terraform.tfvars (git-ignored) and edit. Full walk-through: docs/dev/deploy-runbook.md
 # Find model ids with scripts/bedrock-models.ps1 (or .sh); enable model access in the Bedrock console first.
 
-region      = "ap-southeast-2"   # Sydney. Bedrock model access must be enabled in THIS region.
+region      = "ap-south-1"       # Mumbai (closest to India). Stack region.
+# bedrock_region = "ap-southeast-2"   # set ONLY if your Bedrock models are enabled in another region than `region` (then keep enable_bedrock_vpc_endpoint = false)
 environment = "demo"
 image_tag   = "latest"           # scripts/aws-build-push.* push both a timestamp tag and latest
 
 # --- LLM (Amazon Bedrock Converse; credentials come from the ECS task role, no keys) ---
 llm_provider = "bedrock"
-# Exact id from scripts/bedrock-models (cross-region profiles in Sydney usually start with "apac."). Do not guess.
+# Exact id from scripts/bedrock-models (cross-region profiles in Sydney/Mumbai usually start with "apac."). Do not guess.
 llm_model_id = "REPLACE-WITH-BEDROCK-MODEL-OR-PROFILE-ID"
 # Everything the task role may invoke (llm_model_id is always added). Add eval models here.
 bedrock_model_ids = ["REPLACE-WITH-BEDROCK-MODEL-OR-PROFILE-ID"]

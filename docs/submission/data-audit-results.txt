@@ -1,0 +1,175 @@
+=== Q01 Slot straddles a dock outage but is still OPEN (SLOT-JAI-030 on D3: breakdown starts 09:15, slot 09:00-10:00)
+columns: ['slot_id', 'dock_id', 'slot_start_ts', 'slot_end_ts', 'slot_status', 'dock_event_id', 'event_type', 'event_start_ts', 'event_end_ts']
+   ('SLOT-JAI-030', 'DOCK-JAI-D3', '2026-08-04T09:00:00+05:30', '2026-08-04T10:00:00+05:30', 'OPEN', 'DEVT001', 'BREAKDOWN', '2026-08-04T09:15:00+05:30', '2026-08-04T13:00:00+05:30')
+rows: 1
+
+=== Q02 Active bookings that overlap a dock outage or capacity reduction (appointment held on a broken or slowed dock)
+columns: ['appointment_id', 'shipment_id', 'appointment_status', 'dock_event_id', 'event_type', 'slot_start_ts', 'slot_end_ts', 'event_start_ts', 'event_end_ts']
+   ('APT1005', 'SHP1005', 'CONFIRMED', 'DEVT001', 'BREAKDOWN', '2026-08-04T09:00:00+05:30', '2026-08-04T10:00:00+05:30', '2026-08-04T09:15:00+05:30', '2026-08-04T13:00:00+05:30')
+   ('APT1002', 'SHP1002', 'IN_PROGRESS', 'DEVT003', 'CAPACITY_REDUCTION', '2026-08-04T08:00:00+05:30', '2026-08-04T09:00:00+05:30', '2026-08-04T08:00:00+05:30', '2026-08-04T09:20:00+05:30')
+   ('APT1004', 'SHP1004', 'CONFIRMED', 'DEVT003', 'CAPACITY_REDUCTION', '2026-08-04T09:00:00+05:30', '2026-08-04T10:00:00+05:30', '2026-08-04T08:00:00+05:30', '2026-08-04T09:20:00+05:30')
+rows: 3
+
+=== Q03 Active bookings on a dock whose max weight is below the load (no constraint stops this)
+columns: ['appointment_id', 'shipment_id', 'appointment_status', 'dock_code', 'max_vehicle_weight_kg', 'load_weight_kg']
+   ('APT1014A', 'SHP1014', 'PENDING_CONFIRMATION', 'D1', 20000, 21000)
+   ('APT1005', 'SHP1005', 'CONFIRMED', 'D3', 20000, 20500)
+rows: 2
+
+=== Q04 Active bookings whose unload time is longer than the slot (slot minutes vs expected_unload_min)
+columns: ['appointment_id', 'shipment_id', 'expected_unload_min', 'slot_min']
+   ('APT1014A', 'SHP1014', 75, 60.0)
+   ('APT1002', 'SHP1002', 70, 60.0)
+   ('APT1005', 'SHP1005', 75, 60.0)
+   ('APT1009', 'SHP1009', 75, 60.0)
+rows: 4
+
+=== Q05 Same, but with the client rule "finish at least 5 min before slot end" (open question Q1): unload + 5 > slot
+columns: ['appointment_id', 'shipment_id', 'expected_unload_min', 'slot_min']
+   ('APT1007', 'SHP1007', 60, 60.0)
+   ('APT1014A', 'SHP1014', 75, 60.0)
+   ('APT1002', 'SHP1002', 70, 60.0)
+   ('APT1004', 'SHP1004', 60, 60.0)
+   ('APT1013A', 'SHP1013', 60, 60.0)
+   ('APT1020', 'SHP1020', 60, 60.0)
+   ('APT1005', 'SHP1005', 75, 60.0)
+   ('APT1009', 'SHP1009', 75, 60.0)
+   ('APT1015A', 'SHP1015', 60, 60.0)
+   ('APT1011', 'SHP1011', 90, 90.0)
+rows: 10
+
+=== Q06 Overrun collides with the next booking on the same dock (unload end passes the next slot start)
+columns: ['first_appt', 'appointment_status', 'next_appt', 'next_status', 'dock_id', 'slot_start_ts', 'expected_unload_min', 'next_slot_start', 'minutes_into_next_slot']
+   ('APT1014A', 'PENDING_CONFIRMATION', 'APT1017', 'CONFIRMED', 'DOCK-JAI-D1', '2026-08-04T11:00:00+05:30', 75, '2026-08-04T12:00:00+05:30', 15.0)
+   ('APT1002', 'IN_PROGRESS', 'APT1004', 'CONFIRMED', 'DOCK-JAI-D2', '2026-08-04T08:00:00+05:30', 70, '2026-08-04T09:00:00+05:30', 10.0)
+rows: 2
+
+=== Q07 Booked slot starts before the latest declared ETA (the booking cannot be met)
+columns: ['appointment_id', 'shipment_id', 'appointment_status', 'slot_start_ts', 'latest_eta', 'confidence_code']
+   ('APT1004', 'SHP1004', 'CONFIRMED', '2026-08-04T09:00:00+05:30', '2026-08-04T09:20:00+05:30', 'HIGH')
+   ('APT1005', 'SHP1005', 'CONFIRMED', '2026-08-04T09:00:00+05:30', '2026-08-04T09:05:00+05:30', 'HIGH')
+   ('APT1006', 'SHP1006', 'CONFIRMED', '2026-08-04T10:00:00+05:30', '2026-08-04T11:20:00+05:30', 'HIGH')
+   ('APT1014A', 'SHP1014', 'PENDING_CONFIRMATION', '2026-08-04T11:00:00+05:30', '2026-08-04T11:25:00+05:30', 'HIGH')
+   ('APT1015A', 'SHP1015', 'CONFIRMED', '2026-08-04T17:00:00+05:30', '2026-08-04T18:30:00+05:30', 'HIGH')
+   ('APT1017', 'SHP1017', 'CONFIRMED', '2026-08-04T12:00:00+05:30', '2026-08-04T12:45:00+05:30', 'LOW')
+rows: 6
+
+=== Q08 Shipments in flight with no active appointment (history only, cancelled or never booked)
+columns: ['shipment_id', 'current_status', 'priority_code', 'history']
+   ('SHP1012', 'IN_TRANSIT', 'NORMAL', 'APT1012A:CANCELLED')
+   ('SHP1016', 'IN_TRANSIT', 'HIGH', 'APT1016A:CANCELLED')
+   ('SHP1018', 'ASSIGNED', 'LOW', 'APT1018:NO_SHOW')
+   ('SHP1021', 'ASSIGNED', 'NORMAL', None)
+rows: 4
+
+=== Q09 Duplicate driver message: same text, two thread ids, different external ids (only the is_duplicate flag marks it)
+columns: ['chat_message_id', 'thread_id', 'message_text', 'message_ts', 'external_message_id', 'is_duplicate']
+   ('MSG001', 'THR001', 'Traffic after Shahpura. Reaching around 11:20. Any slot after 12?', '2026-08-04T09:34:00+05:30', 'wa-9001', 0)
+   ('MSG015', 'THR009', 'Traffic after Shahpura. Reaching around 11:20. Any slot after 12?', '2026-08-04T09:35:02+05:30', 'wa-9009', 1)
+rows: 2
+
+=== Q10 Drivers with two or more live shipments (a message with no shipment id is ambiguous; DRV004 thread THR010)
+columns: ['driver_id', 'live_shipments', 'shipments']
+   ('DRV003', 2, 'SHP1003,SHP1018')
+   ('DRV004', 2, 'SHP1004,SHP1020')
+   ('DRV006', 2, 'SHP1006,SHP1021')
+   ('DRV007', 2, 'SHP1007,SHP1016')
+rows: 4
+
+=== Q11 The ambiguous thread and exception row themselves (shipment_id NULL, review flag set)
+columns: ['thread_id', 'driver_id', 'shipment_id', 'thread_status', 'chat_message_id', 'message_text', 'requires_human_review', 'exception_id', 'exc_shipment']
+   ('THR010', 'DRV004', None, 'WAITING_FOR_DRIVER', 'MSG016', 'I will be late by 45 minutes.', 1, 'EXC010', None)
+rows: 1
+
+=== Q12 Missing contact data: CON005 has no email; OM004 was addressed to an address that is not in facility_contacts and FAILED
+columns: ['contact_id', 'facility_id', 'contact_role', 'contact_name', 'email', 'phone']
+   ('CON005', 'FAC-GGN-01', 'NIGHT_SHIFT_COORDINATOR', 'Vacant Position', None, '+91-124-5001209')
+rows: 1
+columns: ['operational_message_id', 'shipment_id', 'recipient_address', 'delivery_status']
+   ('OM004', 'SHP1015', 'night.shift@setuhaul.example', 'FAILED')
+rows: 1
+
+=== Q13 Uncertain ETAs: LOW confidence updates, and driver messages flagged for human review with no ETA
+columns: ['eta_update_id', 'shipment_id', 'declared_eta_ts', 'confidence_code', 'note']
+   ('ETA008', 'SHP1013', '2026-08-04T11:00:00+05:30', 'LOW', 'Driver said only: late by one hour.')
+   ('ETA012', 'SHP1017', '2026-08-04T12:45:00+05:30', 'LOW', 'Driver expects arrival between 12:30 and 13:00.')
+rows: 2
+columns: ['chat_message_id', 'thread_id', 'message_text', 'extracted_eta_ts', 'requires_human_review']
+   ('MSG005', 'THR003', 'I am late by one hour.', None, 1)
+   ('MSG016', 'THR010', 'I will be late by 45 minutes.', None, 1)
+rows: 2
+
+=== Q14 ETA changed on the shipment row with no eta_updates row behind it (no audit trail)
+columns: ['shipment_id', 'original_eta_ts', 'latest_eta_ts', 'eta_update_rows']
+   ('SHP1002', '2026-08-04T07:55:00+05:30', '2026-08-04T07:58:00+05:30', 0)
+   ('SHP1009', '2026-08-04T10:45:00+05:30', '2026-08-04T10:50:00+05:30', 0)
+   ('SHP1010', '2026-08-04T10:50:00+05:30', '2026-08-04T10:55:00+05:30', 0)
+   ('SHP1011', '2026-08-04T10:40:00+05:30', '2026-08-04T10:45:00+05:30', 0)
+rows: 4
+
+=== Q15 Truck shared by two drivers across shipments (VEH008, VEH012)
+columns: ['vehicle_id', 'drivers', 'detail']
+   ('VEH008', 2, 'SHP1007/DRV007/IN_TRANSIT,SHP1019/DRV008/CANCELLED')
+   ('VEH012', 2, 'SHP1008/DRV008/CANCELLED,SHP1012/DRV012/IN_TRANSIT')
+rows: 2
+
+=== Q16 Driver with overlapping appointment windows across two shipments (DRV007): no index covers a driver
+columns: ['driver_id', 'appointment_id', 'appointment_status', 'slot_start_ts', 'slot_end_ts', 'other_appt', 'other_status', 'other_start', 'other_end']
+   ('DRV007', 'APT1007', 'CONFIRMED', '2026-08-04T10:00:00+05:30', '2026-08-04T11:00:00+05:30', 'APT1016A', 'CANCELLED', '2026-08-04T09:30:00+05:30', '2026-08-04T11:00:00+05:30')
+rows: 1
+
+=== Q17 Gap the two partial unique indexes leave open: an active booking on a BLOCKED/CLOSED slot (0 rows today; nothing prevents it)
+columns: ['active_bookings_on_non_open_slots']
+   (0,)
+rows: 1
+
+=== Q18 Slot windows: each dock has one slot length (60 min, heavy dock 90), no overlaps on a dock, so a 75/90-min load needs a run of slots
+columns: ['dock_id', 'slot_min', 'slots']
+   ('DOCK-GGN-D1', 60.0, 9)
+   ('DOCK-GGN-D2', 60.0, 9)
+   ('DOCK-GGN-D3', 60.0, 9)
+   ('DOCK-JAI-D1', 60.0, 14)
+   ('DOCK-JAI-D2', 60.0, 14)
+   ('DOCK-JAI-D3', 60.0, 14)
+   ('DOCK-JAI-D4', 60.0, 14)
+   ('DOCK-JAI-D5', 60.0, 14)
+   ('DOCK-JAI-D6', 90.0, 9)
+rows: 9
+columns: ['slot_id', 'slot_id', 'dock_id']
+rows: 0
+
+=== Q19 No feasible slot: reefer dock D5 (the only Jaipur reefer dock, RULE003) has no OPEN slot at or after the 18:30 ETA of SHP1015
+columns: ['slot_id', 'slot_start_ts']
+rows: 0
+
+=== Q20 Timestamp hygiene: rows whose timestamp is not +05:30 (0 means text comparison is safe)
+columns: ['bad_ts']
+   (0,)
+rows: 1
+
+=== Q21 Facility rule gaps: Gurgaon has 1 rule vs 5 for Jaipur, one shipment goes to Gurgaon, and slots do not cover opening hours
+columns: ['facility_id', 'rules', 'rule_types']
+   ('FAC-GGN-01', 1, 'NO_SHOW_GRACE_MIN')
+   ('FAC-JAI-01', 5, 'CHECKIN_EARLY_LIMIT_MIN,NO_SHOW_GRACE_MIN,REEFER_DOCK_REQUIRED,HEAVY_DOCK_REQUIRED_KG,LAST_NEW_START_TIME')
+rows: 2
+columns: ['facility_id', 'open_time', 'close_time', 'first_slot', 'last_slot_end', 'shipments_to_facility']
+   ('FAC-GGN-01', '07:00', '21:00', '09:00', '18:00', 1)
+   ('FAC-JAI-01', '06:00', '22:00', '08:00', '22:00', 20)
+rows: 2
+columns: ['facility_id', 'dock_type', 'docks']
+   ('FAC-GGN-01', 'REEFER', 1)
+   ('FAC-GGN-01', 'STANDARD', 2)
+   ('FAC-JAI-01', 'HEAVY', 1)
+   ('FAC-JAI-01', 'REEFER', 1)
+   ('FAC-JAI-01', 'STANDARD', 4)
+rows: 5
+
+=== Q22 Boundary case (not a violation): RULE005 forbids starts AFTER 21:00; slots start exactly at 21:00 and end at close 22:00, so a 75-min load there overruns close
+columns: ['slot_id', 'dock_id', 'slot_start_ts', 'slot_end_ts', 'slot_status']
+   ('SLOT-JAI-014', 'DOCK-JAI-D1', '2026-08-04T21:00:00+05:30', '2026-08-04T22:00:00+05:30', 'OPEN')
+   ('SLOT-JAI-028', 'DOCK-JAI-D2', '2026-08-04T21:00:00+05:30', '2026-08-04T22:00:00+05:30', 'OPEN')
+   ('SLOT-JAI-042', 'DOCK-JAI-D3', '2026-08-04T21:00:00+05:30', '2026-08-04T22:00:00+05:30', 'OPEN')
+   ('SLOT-JAI-056', 'DOCK-JAI-D4', '2026-08-04T21:00:00+05:30', '2026-08-04T22:00:00+05:30', 'OPEN')
+   ('SLOT-JAI-070', 'DOCK-JAI-D5', '2026-08-04T21:00:00+05:30', '2026-08-04T22:00:00+05:30', 'BLOCKED')
+rows: 5
+

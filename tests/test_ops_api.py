@@ -154,6 +154,62 @@ def test_cli_create_user(test_url, ops_engine, capsys):
     assert main(["create-user", "--url", url, "--username", name + "x", "--role", "STAFF", "--password", PASSWORD]) == 2
 
 
+def _mk_user(ops_engine, clock, tag):
+    from setuhaul.auth import create_user
+    with ops_engine.begin() as c:
+        return create_user(c, clock, username=f"sp-{tag}-{key()}", password=PASSWORD, role="OPS")
+
+
+def test_set_password_changes_hash_revokes_sessions_clears_lockout_and_audits(ops_engine, clock):
+    from setuhaul.auth import (authenticate, create_session, record_login_attempt, session_user, set_password)
+    u, other = _mk_user(ops_engine, clock, "a"), _mk_user(ops_engine, clock, "b")
+    new = "brand-new-secret-9"
+    with ops_engine.begin() as c:
+        mine = create_session(c, clock, u.user_id, 60)
+        theirs = create_session(c, clock, other.user_id, 60)
+        for _ in range(3):
+            record_login_attempt(c, clock, u.username, "1.2.3.4", False)
+        record_login_attempt(c, clock, other.username, "1.2.3.4", False)
+        old_hash = c.execute(text("SELECT password_hash FROM ops_users WHERE user_id = :i"), {"i": u.user_id}).scalar_one()
+    with ops_engine.begin() as c:
+        got = set_password(c, clock, username=u.username.upper(), password=new)
+    assert got.user_id == u.user_id
+    with ops_engine.connect() as c:
+        assert authenticate(c, u.username, PASSWORD) is None
+        assert authenticate(c, u.username, new).user_id == u.user_id
+        assert session_user(c, clock, mine) is None
+        assert session_user(c, clock, theirs).user_id == other.user_id
+        n = lambda name: c.execute(text("SELECT count(*) FROM login_attempts WHERE username = :u"), {"u": name}).scalar_one()
+        assert n(u.username) == 0 and n(other.username) == 1
+        new_hash = c.execute(text("SELECT password_hash FROM ops_users WHERE user_id = :i"), {"i": u.user_id}).scalar_one()
+        audit = c.execute(text("SELECT * FROM audit_log WHERE action = 'PASSWORD_SET' AND entity_id = :e"),
+                          {"e": str(u.user_id)}).mappings().all()
+    assert new_hash != old_hash and len(audit) == 1
+    dump = str(dict(audit[0]))
+    assert new not in dump and new_hash not in dump and old_hash not in dump and PASSWORD not in dump
+
+
+def test_set_password_unknown_user_raises(ops_engine, clock):
+    from setuhaul.auth import set_password
+    with pytest.raises(ValueError, match="no such user"), ops_engine.begin() as c:
+        set_password(c, clock, username="nobody-here-xyz", password=PASSWORD)
+
+
+def test_cli_set_password(ops_engine, clock, monkeypatch, capsys):
+    from setuhaul.auth import authenticate
+    from setuhaul.cli import main
+    u = _mk_user(ops_engine, clock, "cli")
+    url = ops_engine.url.render_as_string(hide_password=False)
+    monkeypatch.setenv("SETUHAUL_USER_PASSWORD", "env-supplied-secret")
+    assert main(["set-password", "--url", url, "--username", u.username]) == 0
+    out = capsys.readouterr().out
+    assert f"password updated for {u.username} (OPS)" in out and "env-supplied-secret" not in out
+    with ops_engine.connect() as c:
+        assert authenticate(c, u.username, "env-supplied-secret") is not None
+    assert main(["set-password", "--url", url, "--username", "nobody-here-xyz"]) == 2
+    assert "error:" in capsys.readouterr().out
+
+
 # ------------------------------------------------------------------------------------------------ bookings
 
 def test_book_initial_happy_refusals_and_replay(ops, world, clock, settings):

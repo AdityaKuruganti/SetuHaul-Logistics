@@ -4,7 +4,7 @@
 # Model access must be enabled first (console > Bedrock > Model access). The list API does not say which models support
 # tool use: check the model card / Converse docs; the chatbot needs tool use. Ids differ per account and region: do not guess.
 set -euo pipefail
-R="${1:-ap-southeast-2}"; P="${2:-}"
+R="${1:-$(terraform -chdir="$(dirname "$0")/../infra/terraform" output -raw region 2>/dev/null || true)}"; R="${R:-ap-south-1}"; P="${2:-}"
 filter() { if [ -n "$P" ]; then grep -i "$P" || true; else cat; fi; }
 echo "== Foundation models in $R (text in/out, streaming): modelId, provider, inference types =="
 aws bedrock list-foundation-models --region "$R" --by-output-modality TEXT \
@@ -16,6 +16,6 @@ aws bedrock list-inference-profiles --region "$R" --max-results 1000 \
   --query "inferenceProfileSummaries[?status=='ACTIVE'].[inferenceProfileId,inferenceProfileName]" --output text | filter | sort
 echo
 echo "Paste your choice into infra/terraform/terraform.tfvars (an id from the lists above, exactly):"
-echo "  region            = \"$R\""
+echo "  bedrock_region    = \"$R\"   # only if the models live in a different region than the stack"
 echo "  llm_model_id      = \"<inferenceProfileId or modelId>\""
 echo "  bedrock_model_ids = [\"<same id>\"]"

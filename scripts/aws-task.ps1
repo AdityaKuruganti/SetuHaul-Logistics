@@ -6,11 +6,13 @@
 param(
   [Parameter(Mandatory)][ValidateSet('migrate','slots','price-book')][string]$Job,
   [int]$Days = 7,
-  [string]$Region = $(if ($env:AWS_REGION) { $env:AWS_REGION } elseif ($env:AWS_DEFAULT_REGION) { $env:AWS_DEFAULT_REGION } else { 'ap-southeast-2' })
+  [string]$Region = ''   # default: terraform output region, else AWS_REGION / AWS_DEFAULT_REGION
 )
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 function Get-TfOutput($n) { (terraform -chdir=infra/terraform output -raw $n).Trim() }
+if (-not $Region) { $Region = (terraform -chdir=infra/terraform output -raw region 2>$null); if ($LASTEXITCODE -ne 0 -or -not $Region) { $Region = if ($env:AWS_REGION) { $env:AWS_REGION } else { $env:AWS_DEFAULT_REGION } }; $Region = "$Region".Trim() }
+if (-not $Region) { throw 'No region: run terraform apply (output region), set AWS_REGION, or pass -Region' }
 $cl = Get-TfOutput ecs_cluster; $td = Get-TfOutput migrate_task_definition; $sg = Get-TfOutput app_security_group_id
 $sn = ((terraform -chdir=infra/terraform output -json private_subnet_ids | ConvertFrom-Json) -join ',')
 $cmd = switch ($Job) {

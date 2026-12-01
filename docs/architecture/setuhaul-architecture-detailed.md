@@ -29,9 +29,14 @@ Conversational delay-exception service for truck drivers, with a deterministic c
 | 16 | Gate, dock and unload tracking | No GPS and no yard system assumed. A **Gate and docks** section in the ops console (normal view, same login) where gate / dock staff or ops record gate-in, send to dock, dock-in, unload start / end and gate-out, one tap per step with server-time stamps. **Gate / dock staff own the official record.** Drivers can also report gate-in, dock-in and delivered via chat (`report_facility_status`): kept with their own timestamp beside the staff record for fair transparency, but never moving the official stage. A driver report alerts ops if staff haven't recorded that step in 10 min; a gap over 15 min between the two times is flagged. Every record keeps who and source | One console, no third app. Staff see every truck, so the official record doesn't depend on each driver's timing; drivers still get their own timestamped record for detention and disputes. Sweeper alerts flag any step that should have been recorded but wasn't |
 | 17 | Customer order tracking | A third interface, the **customer tracking portal**. This phase a customer enters a **tracking id** and sees that order's *Order journey*, which lists every milestone from order created to delivered. **Read-only**, one order per id. Every consignee message carries the id. Email sign-in and *My orders* come in the next phase (see #21) | Customers stop phoning ops for status. Built only from records the system already keeps, in customer wording; internal details (driver, truck, priority, escalations) never leave the system |
 | 18 | Cost and effectiveness tracing | **One trace id per order (`shipment_id`)** through every component. Every component emits spans and **usage events** (LLM tokens, messages sent, ops minutes, paid API calls); a versioned `price_book` turns usage into cost per order, component, facility, customer and day. A **Cost and effectiveness** screen in the ops console (ops leads only) with a per-order trace; budget alerts on daily LLM spend and cost per order | You can see what each order cost, which component spent it, and whether the spend worked (automation, escalations, on-time arrival). Built in from day one, not retro-fitted |
-| 19 | Driver sign-in | **Handover code + truck number.** At consignment handover ops generates a 6-digit code for that shipment on the shipment page (shown once; regenerating revokes the old code and open sessions). The driver enters the code and the truck registration; both must match the shipment's assigned truck. No phone number or one-time code for drivers | Decided by the user (open question Q10, 2026-11-26), replacing phone OTP. The code is tied to one shipment and valid until delivery, so it can't be reused for another load. Repeated failures lock the sign-in out for a while |
-| 20 | Slot size and multi-slot bookings | Slot size is set per facility (15, 30 or 60 min; default 15). A booking is one run of consecutive free slots on one dock that covers the unload time plus a 5-min turnover buffer. The seeded day keeps its supplied 60 / 90-min slots | Answer to Q1 (2026-11-26): unloading must finish inside the booked time, at least 5 min before the run ends. A load longer than one slot takes consecutive slots on the same dock. Each slot still has at most one active claim |
-| 21 | Customer access this phase | **Tracking id per order** (random, stored hashed, regenerable by ops). The customer enters it and sees one order's journey, read-only. Email + one-time code sign-in and *My orders* are the next phase | Decided by the user (open question Q13, 2026-11-26). Customers see status without setting up an account; the next phase adds sign-in in front of the same journey code |
+| 19 | Driver sign-in | **Handover code + truck number.** At consignment handover ops generates a 6-digit code for that shipment on the shipment page. The code is kept encrypted so ops can view it again (2026-11-27 amendment); Generate works only while none exists, and Regenerate (written reason) revokes the old code and open sessions. The driver enters the code and the truck registration; both must match the shipment's assigned truck. No phone number or one-time code for drivers | Decided by the user (open question Q10, 2026-11-26), replacing phone OTP. The code is tied to one shipment and valid until delivery, so it can't be reused for another load. Repeated failures lock the sign-in out for a while |
+| 20 | Slot size and multi-slot bookings | Slot size is set per facility (15, 30 or 60 min; default 15). A booking is one run of consecutive free slots on one dock that covers the unload time plus a 5-min turnover buffer. The seeded day keeps its supplied 60 / 90-min slots | Answer to Q1 (2026-11-26): unloading must finish inside the booked time, at least 5 min before the run ends. A load longer than one slot takes consecutive slots on the same dock. Each slot still has at most one active claim. Max 8 slots per booking (`max_run_slots`, 2026-11-29) |
+| 21 | Customer access this phase | **One tracking id per order, ever** (random, stored hashed, kept encrypted so ops can view it; no regenerate, a second Generate returns 409 `ALREADY_ISSUED`). The customer enters it and sees one order's journey, read-only. Email + one-time code sign-in and *My orders* are the next phase | Decided by the user (open question Q13, 2026-11-26). Customers see status without setting up an account; the next phase adds sign-in in front of the same journey code |
+| 22 | Ops slot choice (2026-11-29) | Ops gets **Suggest best slot** (ranked runs, reserves nothing), a manual slot picker, and on a booking **Modify** (atomic move to another run) and **Cancel** (written reason; refused once unloading has started or finished). Book is the ops confirmation. An ops cancel sends the driver no message | Ops decides the run length and the dock; the same locks and rules as the driver path apply. Open question Q15 covers the message |
+| 23 | One scoring engine for ops and chat (2026-11-29) | The driver's `search_window_options` and the ops Suggest button call the same function. An option id pins the exact dock. Order: fit tier, then weighted score (wait, scarce-dock misuse, idle time), then start, then priority | The chatbot and ops cannot disagree on what fits, and the same score explains both |
+| 24 | Driver daily slot cap (2026-11-29) | At most 8 slots per driver per facility-local day (`driver_daily_slot_cap`; 0 or none = off), enforced in code inside the locked claim path. Refused with `DRIVER_DAILY_SLOTS_EXCEEDED` | One driver cannot take a whole day's capacity. Priority moves do not apply it (open question Q17) |
+| 25 | Hard delete of a shipment (2026-11-29) | OPS and OPS_LEAD can permanently delete a shipment at any stage: typed id and written reason, one transaction, its slots freed, and a tombstone so the seed job does not bring it back. Audit, usage and trace history is kept | Ops needs to clear test and wrong orders without leaving ghost rows. Open question Q16 covers who may delete |
+| 26 | Delivery and truck exit (2026-11-29) | Gate and dock staff or ops record the six official steps, with one next-step button and undo. Ops can catch up missed steps as late entries with a reason, in one transaction. Driver reports stay labelled "not official" and never move a stage | Official times stay honest and a driver message cannot change the dock record. Open question Q18 covers the catch-up message |
 
 ---
 
@@ -448,6 +453,7 @@ sequenceDiagram
 4. **Retries are safe.** Every write tool takes an idempotency key, so a repeated chat message or network retry returns the original result instead of a second claim.
 5. **Ops changes go through the same path.** Assigning a different dock, or rerouting to another facility, is a lock-target-then-move transaction in the capacity service. It never edits rows directly.
 6. **Proof.** An integrity test fires N concurrent `hold_window` calls at one window holding one slot. Pass = exactly one `HELD`, N−1 `WINDOW_TAKEN`, zero rows from the invariant queries.
+7. **One lock order (2026-11-29).** Idempotency key, then the shipment row, then booking rows (moves only), then a per-driver lock for the daily slot cap, then slot rows in time order (architecture §7c). The cap is checked under the driver lock, so two parallel bookings for one driver cannot both pass it.
 
 ---
 
@@ -756,7 +762,13 @@ Prices live in a versioned `price_book` (unit, price, effective from). A price c
 | Handover code validity | Until gate-out + 120 min (`handover_code_grace_min`) | Proposed; confirm with the client |
 | Handover sign-in lockout | 5 failed attempts within 15 min (`handover_code_max_attempts`, `handover_code_lockout_window_min`), per code and per client and truck | Stops guessing of the 6-digit code |
 | Driver message rate | 10 messages per minute (`driver_msg_rate_per_min`) | Limits runaway chat loops and their cost |
-| Max options shown | 3 | Ranked by the scheduling tool's score: fit → earliest feasible → priority |
+| Max options shown | 3 to the driver (`max_options_shown`); ops suggestion list 5 by default, up to 10 | Ranked by fit tier, then weighted score, then earliest start, then priority (2026-11-29 merge) |
+| Max slots per booking | 8 (`max_run_slots`) | Longer loads are refused with `RUN_EXCEEDS_MAX_SLOTS`, for drivers and ops alike |
+| Driver daily slot cap | 8 slots per driver per facility-local day (`driver_daily_slot_cap`; 0 or none = off) | Refused with `DRIVER_DAILY_SLOTS_EXCEEDED`. Priority moves do not apply it (Q17) |
+| Option ranking weights | Wait 1.0 per slot (`rank_w_wait`); idle 0.1 per slot (`rank_w_idle`); reefer misuse 6 (`rank_reefer_misuse_penalty`); heavy misuse 8 (`rank_heavy_misuse_penalty`) | Keeps scarce reefer and heavy docks free for loads that need them. Idle time separates equal options but never beats an earlier start |
+| No-show grace | Facility check-in grace after slot start (`checkin_grace_min`, 30 in the supplied seed); a `NO_SHOW_GRACE_MIN` rule can override it on its date | Confirm with the client per facility |
+| Sweeper health | Heartbeat file written after each finished sweep; unhealthy after 3 min without one | Container check only; the sweeper has no HTTP port |
+| Load balancer idle timeout | 300 s (`alb_idle_timeout_s`) | Gradio streams over SSE and websockets |
 | Cancel confirmation prompt | Expires after 5 min | No reply means no change |
 | Driver cancel cut-off | Before slot start | After that, cancellation goes to ops (penalty and detention questions) |
 | Pickup overdue alert | 30 min after planned departure with no pickup record | Gives the origin some slack before ops is alerted |
@@ -795,6 +807,8 @@ Open question Q1 was answered by the user. Unloading must finish inside the book
 
 Phone OTP is gone for drivers (Q10).
 
+> **Updated 2026-11-27 and 2026-11-29:** the code is now kept encrypted so ops can view it. Where the bullets below say the code is shown once, or that regenerating is the only way to see a new one, the 2026-11-29 section governs.
+
 - At handover, ops opens the shipment page and generates a 6-digit handover code. It is shown once. Only a salted hash is stored (`shipment_access_codes`).
 - The driver signs in with that code and the truck registration. Both must match the shipment's assigned truck.
 - The code is valid until gate-out plus a grace period (120 min, proposed).
@@ -806,6 +820,8 @@ Phone OTP is gone for drivers (Q10).
 ### Customer access this phase: tracking id
 
 Phone and email sign-in for customers is deferred (Q13).
+
+> **Updated 2026-11-27 and 2026-11-29:** a shipment gets exactly one tracking id, ever, and there is no regenerate. Ops can view the id. Where the bullets below say otherwise, the 2026-11-29 section governs.
 
 - Each order gets a tracking id, `TRK-XXXX-XXXX`: 8 characters from a 32-symbol alphabet, drawn from a cryptographic random source. It is never derived from the shipment id or the order reference. Only a keyed hash is stored (`order_tracking_ids`), and there is one active id per order.
 - Ops sees a masked id on the shipment page and can regenerate it. Regenerating revokes the old id.
@@ -826,6 +842,102 @@ Phone and email sign-in for customers is deferred (Q13).
 
 - **B12 is split.** B12a is the replay and spike harness. It drives each message through one seam that calls the conversation graph directly. B12b sends the same scenario files through the real message intake (B10) and the notification relay (B11), and checks that every outbox row reached a terminal state.
 - **B15 (packaging and AWS deploy)** adds: one Dockerfile (Python 3.14 slim, non-root user, `/healthz` health check); a `docker-compose.yml` for local runs (postgres, one-off migrate and seed, web, sweeper, with relay and OTLP collector as optional profiles); Terraform under `infra/terraform/` for AWS (VPC, private RDS PostgreSQL 16, ECS Fargate web behind an ALB, sweeper, optional relay, ECR, Secrets Manager, least-privilege Bedrock IAM, CloudWatch logs, optional ADOT sidecar). The user runs `terraform apply` with their own credentials. The steps are in `docs/dev/deploy-runbook.md`.
+
+## Design changes made during the build (2026-11-29)
+
+This round covers viewable codes, ops slot choice, one scoring engine, the driver daily cap, hard delete, delivery catch-up and the AWS deploy files. The rules below are the ones the code follows. Open questions Q15 to Q18 (in `dev-artifacts/handoff/open-questions.md`) hold the points the user still has to decide.
+
+### Viewable handover code and one tracking id (migrations 0015 and 0016)
+
+- Ops asked to see the current code and tracking id again (Q14, answered 2026-11-27). Both are stored encrypted (Fernet, authenticated) next to the hash. Sign-in, lockout and the customer lookup still use the hash only.
+- The key is `SECRET_BOX_KEY`; when it is unset, the key is derived from the session secret. Trade-off: a database dump plus the key now yields live codes and ids (before, a dump gave hashes only). Keep the key out of the database and backups. A changed key makes old ciphertexts unreadable, never wrong.
+- Reads: `GET /api/v1/ops/shipments/{id}/handover-code` and `.../tracking-id`, for OPS and OPS_LEAD only, sent with `Cache-Control: no-store`. Each read is audited without the value.
+- Handover code: Generate works only while no code is active (409 `ALREADY_ACTIVE`). Regenerate needs a written reason and revokes the old code and the shipment's open driver sessions.
+- Tracking id: one per shipment, ever. There is no regenerate route. A second Generate returns 409 `ALREADY_ISSUED`. Migration 0016 makes the unique index cover the whole shipment and keeps the active row where old regenerates left several.
+- Rows issued before 0015 have no ciphertext. The code shows "regenerate to view"; a tracking id shows "issued (not viewable)" and cannot be re-issued.
+- Plaintext never goes to logs, spans, usage events, audit payloads or error bodies.
+
+### Ops slot choice: Suggest, manual slots, Modify and Cancel
+
+- **Suggest best slot** sits on the Booking row of the shipment card, with the results opening below it. The book-first cards in the approval queue have it too. It shows a ranked list of runs and reserves nothing. **Book** is the ops confirmation and takes a start slot and a run length (`book_initial` with `slot_count`).
+- **Manual picker**: `GET .../slot-picker?day=` lists the free OPEN slots per dock for one local day. Ops can pick any run from 1 to 8 slots. A taken slot returns 409 `SLOT_NOT_FREE` and the list refreshes.
+- **Modify** is `assign-dock` with `slot_count`: one locked transaction moves the booking to the new run and releases the old one. Confirm takes only a start slot, so it cannot change the length.
+- **Cancel** needs a written reason and is refused (409 `INVALID_STATE`) once unloading has started or finished. It frees every slot of the run. It sends the driver no message (Q15).
+- The Board's Booking column shows the booking date, dock, window and run length.
+- Read-only suggestion endpoints: `GET .../shipments/{id}/slot-suggestions` and `GET /api/v1/ops/orders/{order_reference}/slot-suggestions`. The second returns 404 `ORDER_NOT_FOUND` or 409 `ORDER_REFERENCE_AMBIGUOUS`.
+
+### One scoring engine for ops and the driver bot
+
+- The driver's `search_window_options` calls the same `suggest_slots` function as the ops button, so the two cannot disagree.
+- An option id is `OPT-` plus base64url of `[facility, start UTC, dock]`. It pins the exact dock. Old two-part ids still decode, to the first free dock.
+- Each option carries its rank, dock, date, slot count, slot length, run length and reasons. `best_option_id` names the first one.
+- Priority-related reasons are hidden from the driver. With no options, the driver gets the real feasibility codes.
+- The bot cannot stretch or shorten a booking's end. It offers another listed option or escalates. A held or requested window is not confirmed; ops can change the dock when they confirm.
+
+### Scheduler merge and the driver daily cap
+
+- Every free dock is compared at each start time. The score comes after the fit tier: wait slots × `rank_w_wait` (1.0), plus the reefer misuse penalty (6) or the heavy misuse penalty (8) when a load takes a scarce dock it does not need, plus idle slots × `rank_w_idle` (0.1). Ties fall back to the earlier start, then priority, then dock code. All weights are settings.
+- Driver cap: at most `driver_daily_slot_cap` slots (8; 0 or none = off) per driver per facility-local day. It is enforced in code in the locked claim path, in this order: shipment row, then a per-driver advisory lock, then slot rows. The shipment's own booking is not counted. A refusal is `NOT_FEASIBLE` with `DRIVER_DAILY_SLOTS_EXCEEDED`.
+- The cap covers holds, ops first bookings, ops changes of slot (confirm with another start, and assign-dock / Modify) and the suggestions. Priority moves do not apply it (Q17), so the moved driver always gets a confirmed alternative.
+
+### Hard delete of a shipment (migration 0017)
+
+- Who: OPS and OPS_LEAD (the user's call; Q16). Any stage, including while the truck is at the gate or unloading.
+- Body: `{reason, confirm_shipment_id}`. The id must repeat the path id (422 `CONFIRMATION_MISMATCH` otherwise). The console compares the typed id case-insensitively, then sends the canonical id.
+- One transaction. The shipment row is locked first. Then every row that belongs to the shipment goes: claims, appointments, gate and dock events, alerts, escalations, chat threads and messages, LangGraph checkpoints, idempotency answers, access codes, tracking ids, pickups and facility reports. Its slots become free.
+- Kept: `audit_log`, `usage_events` and `trace_spans`. One `SHIPMENT_DELETED` audit row records the stage at delete, the actor role and row counts. It holds no message text or personal data.
+- A tombstone row in `deleted_shipments` makes the seed loader skip that id on every run. A deliberate planning import of the same id clears the tombstone and re-creates the order.
+- A claim command that races a delete returns `CLAIM_NOT_FOUND` rather than an exception.
+
+### Delivery and truck exit
+
+- Shipment page panel (`GET /api/v1/ops/views/facility-panel/{id}`): the six official steps with time and who recorded them, the driver's reports beneath them labelled "not official", one next-step button (**Mark delivered** = `UNLOAD_END`, **Truck left the facility** = `GATE_OUT`) and Undo.
+- Catch-up, ops only: `POST /api/v1/ops/facility/steps/catch-up` records every missing step up to the target, in order, as late entries with the written reason, in one transaction, audited as `FACILITY_CATCH_UP`. Refused with nothing recorded: `NO_BOOKING`, `TARGET_ALREADY_DONE`, `LATE_TIME_INVALID`, `REASON_REQUIRED`, `SHIPMENT_CANCELLED`. STAFF get 403.
+- The Board row has a **Delivery…** link that opens the panel.
+- Only gate and dock staff or ops move a stage. The sweeper never writes one, and a driver report never moves one. A catch-up sends the driver the normal "Unloading is finished" message (Q18).
+
+### How a booking's slots are released
+
+| Release | Who or what | Result |
+|---|---|---|
+| Hold passes 10 min (`hold_ttl_min`) | Sweeper | HELD → EXPIRED; slots free |
+| Driver lets go of a hold | Driver | HELD → RELEASED |
+| Ops rejects a request | Ops | REQUESTED → REJECTED |
+| Ops cancels (written reason) | Ops | CANCELLED; whole run freed; no driver message |
+| Driver cancels after a YES | Driver (cancel token, 5 min) | CONFIRMED → CANCELLED |
+| Swap to a new window | Confirm of the new run, same transaction | Old run CANCELLED (`REBOOK_SWAP`) |
+| Priority move | Ops (priority reschedule) | Moved booking CANCELLED (`PRIORITY_RESCHEDULE`); moved driver gets a new confirmed run |
+| Dock-in, then unload end | Staff or ops (Gate and docks) | IN_PROGRESS on dock-in; COMPLETED on unload end |
+| No-show | Sweeper, after the facility check-in grace | CONFIRMED → NO_SHOW |
+| Order cancelled | Cancel for the shipment | CANCELLED (`SHIPMENT_CANCELLED`) |
+| Shipment deleted | Ops (hard delete) | Rows removed; slots free |
+
+### Console (2026-11-29)
+
+- The alert label "Booking needed" is shown for `VALID_NOT_BOOKED`; the code is unchanged.
+- Flash messages are a fixed banner at the top of the window; click to dismiss.
+- Date and time pickers follow the light or dark theme.
+- The delete form and the Board Actions column adapt to narrow screens. The Keep button is light green.
+- Slot display on the Board, the approval queue, the shipment page and the timeline: `09:00–10:15 · 5 slots (5×15 min)`. The Gate and docks page still shows start and end only (no slot count); the priority-move proposal cards show the start time only.
+- Caddy sends `Cache-Control: no-cache` under `/app/`. The sweeper health check reads a heartbeat file.
+
+### Repo layout and AWS deploy (B17)
+
+- Non-build material moved to `dev-artifacts/` (briefs, handoff, sample orders, reference, scratch). `docs/` keeps the architecture, the runbooks and the submission pack.
+- Terraform in `infra/terraform`, for AWS region `ap-southeast-2` in the examples. ECS Fargate services: `api`, `web` (Caddy serving the static UI), `driver` (Gradio chat under `/driver`) and `sweeper`, plus an optional `relay` (off by default). A one-off `migrate` task runs migrate, seed and slot generation. ALB: `/api/*`, `/healthz` and `/readyz` go to api, and `/driver/*` to driver. Unmatched paths go to the default route: `api` by default (it serves the legacy pages), or `web` when `default_route` is set to `web`. RDS PostgreSQL 16, ECR, and Secrets Manager for the database URL, session secret, `SECRET_BOX_KEY`, tracking-id secret and the OpenRouter key. Bedrock IAM is least privilege (the cross-region `apac.`, `us.`, `eu.` and `global.` model ids are handled). An optional bedrock-runtime VPC endpoint. `web` and `driver` get no secrets and no database access. `api`, `sweeper`, `relay` and `migrate` get the database URL. The driver service calls the API over internal service discovery.
+- Helper scripts: `scripts/bedrock-models`, `scripts/aws-build-push` and `scripts/aws-task` (PowerShell and bash).
+- Status: `tests/test_b16_terraform.py` checks the structure (no database access from web or driver, ALB rules, api environment). `terraform plan` and `terraform apply` are run by the user with their own credentials. tflint has not been run.
+
+### Known limits (2026-11-29)
+
+- The priority move does not apply the daily cap (Q17).
+- The waiting-list join ignores the dock. Alternatives after a failed hold carry no dock, so the next hold takes the first free dock.
+- The booking line on the shipment page is blank once the booking is completed.
+- STAFF cannot open the shipment page.
+- A delivery catch-up sends the driver the normal unloading-finished message (Q18).
+- Old seed shipments SHP1001 to SHP1021 are still in the live database, and the seed job re-adds any that are not deleted. Test shipments SHP3001 to SHP3005 and SHP4001 to SHP4007 are in `dev-artifacts/sample-orders`.
+- The legacy server-rendered UI (`src/setuhaul/web`) is still in the repo. It is removed only after the user confirms.
+- The sweeper test teardown logs a trace export error (tests only).
 
 ## Data model as built (B1)
 
@@ -896,7 +1008,7 @@ Source: `src/setuhaul/feasibility/rules.py` and `engine.py`. Hard codes go to `r
 
 ## Data model additions after B2
 
-Migrations `0004` to `0014`, in order. Source: `migrations/versions/`.
+Migrations `0004` to `0017`, in order. Source: `migrations/versions/`.
 
 | Migration | Change | Block |
 |---|---|---|
@@ -911,3 +1023,6 @@ Migrations `0004` to `0014`, in order. Source: `migrations/versions/`.
 | 0012 | `handover_attempts.truck_key` (hashed truck, no plain number); `portal_sessions.vehicle_id` | B10 review |
 | 0013 | `notifications` (one row per outbox event, channel and recipient) | B11 |
 | 0014 | `order_tracking_ids` (hashed, one active per order); `tracking_lookup_attempts` | B13 |
+| 0015 | `shipment_access_codes.code_cipher` and `order_tracking_ids.id_cipher` (encrypted copies, so ops can view them) | B17 (2026-11-27) |
+| 0016 | One tracking id per shipment: full unique index on `order_tracking_ids(shipment_id)`; older duplicate rows removed | B17 (2026-11-27) |
+| 0017 | `deleted_shipments` (tombstones for hard-deleted shipments) | B17 (2026-11-29) |

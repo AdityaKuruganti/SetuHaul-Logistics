@@ -21,7 +21,7 @@ locals {
     APP_ENV                   = var.app_env
     LLM_PROVIDER              = var.llm_provider
     LLM_MODEL_ID              = var.llm_model_id
-    BEDROCK_REGION            = var.region
+    BEDROCK_REGION            = local.bedrock_region
     BEDROCK_GUARDRAIL_ID      = var.bedrock_guardrail_id
     BEDROCK_GUARDRAIL_VERSION = var.bedrock_guardrail_version
     AWS_REGION                = var.region
@@ -36,7 +36,7 @@ locals {
     FORWARDED_ALLOW_IPS  = var.vpc_cidr
     API_DOCS_ENABLED     = tostring(var.api_docs_enabled)
     COOKIE_CROSS_SITE    = tostring(var.cookie_cross_site)
-    CORS_ALLOWED_ORIGINS = jsonencode(var.cors_allowed_origins)
+    CORS_ALLOWED_ORIGINS = jsonencode(local.allowed_origins)
     }, var.enable_adot ? {
     TRACE_EXPORTERS             = "[\"db\",\"otlp\"]"
     OTEL_EXPORTER_OTLP_ENDPOINT = "http://localhost:4318"
@@ -58,7 +58,9 @@ locals {
     retries     = 3
   }
   internal_api_url = "http://api.${local.name}.internal:8000"
-  public_url       = "${var.certificate_arn == "" ? "http" : "https"}://${var.domain_name != "" ? var.domain_name : aws_lb.main.dns_name}"
+  public_url       = var.enable_cloudfront ? "https://${aws_cloudfront_distribution.main[0].domain_name}" : "${var.certificate_arn == "" ? "http" : "https"}://${var.domain_name != "" ? var.domain_name : aws_lb.main.dns_name}"
+  # Behind CloudFront the app sees http from the ALB, so its own origin is never "https": list the public origin explicitly.
+  allowed_origins = distinct(concat(var.cors_allowed_origins, var.enable_cloudfront ? ["https://${aws_cloudfront_distribution.main[0].domain_name}"] : []))
 
   secrets = concat([
     { name = "DATABASE_URL", valueFrom = aws_secretsmanager_secret.database_url.arn },

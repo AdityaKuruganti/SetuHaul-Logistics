@@ -94,7 +94,7 @@ def reset_db(url: str, clock: Clock | None = None, yes: bool = False) -> dict[st
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="setuhaul.cli")
-    parser.add_argument("command", choices=["reset-db", "migrate", "seed", "run-checks", "generate-slots", "check-bookings", "sweeper", "relay", "create-user", "serve", "price-book", "prune-traces", "check-invariants", "openapi"])
+    parser.add_argument("command", choices=["reset-db", "migrate", "seed", "run-checks", "generate-slots", "check-bookings", "sweeper", "relay", "create-user", "set-password", "serve", "price-book", "prune-traces", "check-invariants", "openapi"])
     parser.add_argument("rest", nargs="*", help="price-book: `load <csv>` or `list`")
     parser.add_argument("--facility", default="all", help="generate-slots: facility id or 'all'")
     parser.add_argument("--from", dest="from_date", default=None, help="generate-slots: first local date (YYYY-MM-DD) or 'today' (each facility's local date)")
@@ -102,11 +102,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--interval", type=float, default=None,
                         help="sweeper / relay: seconds between passes (default: SWEEPER_INTERVAL_S / RELAY_INTERVAL_S setting)")
     parser.add_argument("--once", action="store_true", help="sweeper / relay: run one pass and exit")
-    parser.add_argument("--username", default=None, help="create-user: login name")
+    parser.add_argument("--username", default=None, help="create-user / set-password: login name")
     parser.add_argument("--role", default=None, choices=["OPS", "OPS_LEAD", "STAFF"], help="create-user: role")
     parser.add_argument("--display-name", default=None, help="create-user: name shown in the console")
     parser.add_argument("--password", default=None,
-                        help="create-user: password (default: SETUHAUL_USER_PASSWORD env var, else prompted)")
+                        help="create-user / set-password: password (default: SETUHAUL_USER_PASSWORD env var, else prompted; "
+                             "set-password asks twice)")
     parser.add_argument("--host", default="127.0.0.1", help="serve: bind address")
     parser.add_argument("--port", type=int, default=8000, help="serve: port")
     parser.add_argument("--url", default=None, help="database URL (default: DATABASE_URL setting)")
@@ -212,6 +213,29 @@ def main(argv: list[str] | None = None) -> int:
         finally:
             engine.dispose()
         print(f"created user {user.username} ({user.role}) id={user.user_id}")
+    elif args.command == "set-password":  # set / reset the password of an existing console user
+        import getpass
+        import os
+        from setuhaul.auth import set_password
+        if not args.username:
+            print("error: set-password needs --username")
+            return 2
+        password = args.password or os.environ.get("SETUHAUL_USER_PASSWORD")
+        if not password:
+            password = getpass.getpass("New password: ")
+            if getpass.getpass("Repeat new password: ") != password:
+                print("error: passwords do not match")
+                return 2
+        engine = create_engine(url)
+        try:
+            with engine.begin() as conn:
+                user = set_password(conn, SystemClock(), username=args.username, password=password)
+        except (ValueError, Exception) as exc:  # noqa: BLE001 - clean message (unknown user, empty/short password)
+            print(f"error: {str(exc).splitlines()[0]}")
+            return 2
+        finally:
+            engine.dispose()
+        print(f"password updated for {user.username} ({user.role})")
     elif args.command == "serve":  # B7: the ops console + API
         import uvicorn
         from setuhaul.api import create_app

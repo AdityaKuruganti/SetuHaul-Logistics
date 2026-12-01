@@ -1,6 +1,6 @@
 # SetuHaul — Phase-wise Development Plan
 
-How to build the architecture in [setuhaul-architecture.md](setuhaul-architecture.md) as **14 blocks**, each one verifiable on its own, delivered in **6 phases**. B15 (packaging and AWS deploy) was added at the end. While building, B4.1 (multi-slot bookings) was added, and B7, B12 and B14 were split into a and b. The chatbot is a **LangGraph** graph; everything that decides capacity is plain code underneath it.
+How to build the architecture in [setuhaul-architecture.md](setuhaul-architecture.md) as **14 blocks**, each one verifiable on its own, delivered in **6 phases**. B15 (packaging and AWS deploy) was added at the end, then B16 (API split and static UI) and the B17 work items (§4b). While building, B4.1 (multi-slot bookings) was added, and B7, B12 and B14 were split into a and b. The chatbot is a **LangGraph** graph; everything that decides capacity is plain code underneath it.
 
 **Ground rules**
 - **Build bottom-up.** The deterministic core (orders, feasibility, capacity) is finished and proven *before* any LLM is involved. The graph only calls it.
@@ -208,6 +208,21 @@ flowchart LR
 | **B14 Cost and effectiveness** | Cost roll-ups (per order, component, facility, customer, day) from `usage_events` + `price_book` + allocated infra; effectiveness metrics (architecture §13c); budget alerts; **Cost and effectiveness** screen (ops leads) with per-order trace | **Trace completeness test**: replay one order end to end; every expected component appears in its trace with `shipment_id`. **Cost test**: known usage × known prices → exact roll-up; a price change applies only from its effective date. Metric tests on fixture data | Every order has a complete trace and cost summary; budget alert fires in a test |
 | **B15 Packaging + AWS deploy** (added) | Multi-stage `Dockerfile` (non-root user, `/healthz`); `docker-compose.yml` (postgres, one-off migrate + seed, web, sweeper; relay and otel as profiles); `scripts/local-up` (sh and ps1); Terraform under `infra/terraform/` (VPC, private RDS PostgreSQL 16, ECS Fargate web behind an ALB, sweeper, optional relay, ECR, Secrets Manager, least-privilege Bedrock IAM, CloudWatch, optional ADOT); Bedrock adapter with `guardrailConfig`; `docs/dev/deploy-runbook.md` | Bedrock Converse request unit test (tools, usage, guardrail; botocore stub, no network); `terraform validate`; image build; compose smoke run (`/readyz`, main pages) | **Built, not deployed.** Image build and `terraform validate` pass. Not yet run: compose smoke run, `terraform plan`, `terraform apply` |
 
+### 4b. Work after B16 (B16 and B17)
+
+Added after the first build. Each item is one unit with its own tests. The "Done when" column names the test files; the files exist, but the full-suite run (alone) and the 100× integrity gate are still to do (see the handoff).
+
+| Item | What it does | Done when (tests) |
+|---|---|---|
+| **B16 API split + static UI** (added) | `api` service (`/api/v1`, typed contract `contracts/openapi-v1.json`); static ops, track and traces pages under `/app/*`; Caddy `web` service; Gradio driver chat under `/driver/*`; cookie, CORS and security settings | `tests/test_b16_api_v1.py`, `test_b16_cookies_cors.py`, `test_b16_openapi_snapshot.py`, `test_b16_packaging.py`, `test_b16_security.py`; browser tests `tests/frontend/test_security_proxy.py`, `test_security_static.py`, `test_ops_screens.py` |
+| **B17a Viewable codes, one tracking id** (migrations 0015, 0016) | Handover code and tracking id stored encrypted beside the hash; OPS and OPS_LEAD can view them (audited, `no-store`); one tracking id per shipment, no regenerate; handover code regenerate needs a reason and revokes the old code | `tests/test_viewable_secrets.py`: roles, round trip, regenerate revokes, no plaintext in audit, logs or errors, sign-in still uses the hash, one tracking id |
+| **B17b Suggest best slot, manual slots, Modify, Cancel** | `slot-suggestions`, `slot-picker` and `orders/{ref}/slot-suggestions`; `book_initial` takes `slot_count`; Modify = assign-dock with `slot_count`; ops cancel needs a reason and is refused once unloading | `tests/test_slot_suggestions.py`, `tests/frontend/test_suggest_slot.py` |
+| **B17c Scheduler merge + daily cap** | Every free dock compared at each start; weighted score after the fit tier; `driver_daily_slot_cap` enforced under a per-driver lock inside the claim path (`DRIVER_DAILY_SLOTS_EXCEEDED`) | `tests/test_scheduling_merge.py`: every dock compared, weights from settings, cap refused for suggestions, hold, book and reassign, parallel bookings for one driver: one wins |
+| **B17d LLM tool upgrade** | `search_window_options` calls the ops engine; option id pins the dock; best option id; real reason codes when empty; priority reasons hidden from the driver; prompt says runs of 15-min slots; a hold names the option's dock | `tests/test_agent_option_dock.py` |
+| **B17e Hard delete of a shipment** (migration 0017) | `POST /ops/shipments/{id}/delete` (OPS and OPS_LEAD), one transaction, tombstone, `SHIPMENT_DELETED` audit; Delete on the shipment page and as a Board column | `tests/test_delete_shipment.py`, `tests/frontend/test_delete_shipment_ui.py`, `tests/frontend/test_board_delete_ui.py` |
+| **B17f Delivery and truck exit** | Shipment-page panel: six official steps, driver reports labelled "not official", one next-step button, Undo; ops-only catch-up that records missed steps as late entries in one transaction (`FACILITY_CATCH_UP`) | `tests/test_facility_catch_up.py`, `tests/frontend/test_facility_panel_ui.py` |
+| **B17g AWS deploy files** | Terraform in `infra/terraform` (ECS Fargate api, web, driver, sweeper; ALB; RDS; ECR; Secrets Manager; Bedrock IAM); `scripts/bedrock-models`, `aws-build-push`, `aws-task` | `tests/test_b16_terraform.py`. Not yet run: `terraform plan` and `apply` (the user runs them), tflint |
+
 ---
 
 ## 5. The LangGraph conversation graph (B9)
@@ -334,7 +349,7 @@ flowchart BT
 
 ## 8. Screens and build order
 
-**12 numbered screens across 3 interfaces.** This phase builds **11**: screen 10 (My orders) and the customer email sign-in are deferred to the next phase. Screen 9 is "Track your order" (tracking id), so the customer has no sign-in screen this phase. Two screens are sign-in (ops 1, driver 7). The shipment page panels (handover code, tracking id) are part of the ops console and are not numbered.
+**12 numbered screens across 3 interfaces.** This phase builds **11**: screen 10 (My orders) and the customer email sign-in are deferred to the next phase. Screen 9 is "Track your order" (tracking id), so the customer has no sign-in screen this phase. Two screens are sign-in (ops 1, driver 7). The shipment page panels (handover code, tracking id, delivery and truck exit, slot suggestions, delete) are part of the ops console and are not numbered (B17, §4b).
 
 | # | Interface | Screen | What's on it | Phase · block |
 |---|---|---|---|---|

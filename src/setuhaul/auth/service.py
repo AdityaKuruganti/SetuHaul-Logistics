@@ -89,6 +89,25 @@ def create_user(conn: Connection, clock: Clock, *, username: str, password: str,
     return _user(row)
 
 
+def set_password(conn: Connection, clock: Clock, *, username: str, password: str) -> User:
+    """Set or reset the password of an existing console user: revokes that user's open sessions, clears the sign-in
+    failure counters and writes an audit row (never the password or hash), all in the caller's transaction."""
+    from setuhaul.ledger import write_audit
+    h = hash_password(password)
+    row = conn.execute(
+        text("SELECT user_id, username, display_name, role, facility_id, active_flag FROM ops_users "
+             "WHERE lower(username) = lower(:u) FOR UPDATE"), {"u": (username or "").strip()}).mappings().first()
+    if not row:
+        raise ValueError("no such user")
+    conn.execute(text("UPDATE ops_users SET password_hash = :h WHERE user_id = :i"), {"h": h, "i": row["user_id"]})
+    conn.execute(text("UPDATE ops_sessions SET revoked_at = :now WHERE user_id = :i AND revoked_at IS NULL"),
+                 {"now": clock.now(), "i": row["user_id"]})
+    conn.execute(text("DELETE FROM login_attempts WHERE lower(username) = lower(:u)"), {"u": row["username"]})
+    write_audit(conn, clock, action="PASSWORD_SET", entity_type="ops_user", entity_id=str(row["user_id"]),
+                shipment_id=None, actor_type="SYSTEM", actor_ref="cli")
+    return _user(row)
+
+
 def get_user(conn: Connection, user_id: int) -> User | None:
     row = conn.execute(
         text("SELECT user_id, username, display_name, role, facility_id, active_flag FROM ops_users "

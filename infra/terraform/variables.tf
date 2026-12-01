@@ -1,6 +1,12 @@
 variable "region" {
   type        = string
-  description = "AWS region for everything (must have Bedrock model access for your models)."
+  description = "AWS region for everything (e.g. ap-south-1 Mumbai). Bedrock is called in bedrock_region, which defaults to this."
+}
+
+variable "bedrock_region" {
+  type        = string
+  description = "Region where Bedrock model access / inference profiles exist. Empty = same as region. Set it (e.g. ap-southeast-2) only when your models are enabled in a different region than the stack."
+  default     = ""
 }
 
 variable "environment" {
@@ -296,5 +302,11 @@ variable "enable_bedrock_vpc_endpoint" {
 variable "cookie_cross_site" {
   type        = bool
   description = "COOKIE_CROSS_SITE: SameSite=None cookies, only if the UI is served from another site than the api. Normally false (one origin through the ALB)."
+  default     = false
+}
+
+variable "enable_cloudfront" {
+  type        = bool
+  description = "Put CloudFront in front of the ALB: free HTTPS on the default *.cloudfront.net domain (no own domain needed). The ALB then only serves requests carrying a secret origin header."
   default     = false
 }

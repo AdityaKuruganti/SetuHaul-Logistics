@@ -1,0 +1,48 @@
+Integrity proof run (item 5)
+Command : INTEGRITY_TEST_REPETITIONS=20 .venv/Scripts/python -m pytest -p no:cacheprovider -m integrity_gate -v
+DB      : real PostgreSQL 16 (docker compose), TEST_DATABASE_URL=...localhost:5433/setuhaul_b41sub_test
+Result  : 64 passed, 1519 deselected in 286.09s (every integrity_gate test passed; no failure)
+Breakdown: 20x 50 parallel holds on one free slot (exactly 1 HELD, 49 WINDOW_TAKEN) + 20x 50 parallel overlapping runs on one dock
+           + 20x ops moves/reschedules racing holds + 2x stale-snapshot safety net (unique index) + 2x rival on the middle slot of a run
+Only the last 40 lines of pytest output are kept below (pytest -v output, tail).
+-----------------------------------------------------------------------------
+tests/test_capacity_concurrency.py::test_integrity_50_parallel_overlapping_runs_on_one_dock[10] PASSED [ 51%]
+tests/test_capacity_concurrency.py::test_integrity_50_parallel_overlapping_runs_on_one_dock[11] PASSED [ 53%]
+tests/test_capacity_concurrency.py::test_integrity_50_parallel_overlapping_runs_on_one_dock[12] PASSED [ 54%]
+tests/test_capacity_concurrency.py::test_integrity_50_parallel_overlapping_runs_on_one_dock[13] PASSED [ 56%]
+tests/test_capacity_concurrency.py::test_integrity_50_parallel_overlapping_runs_on_one_dock[14] PASSED [ 57%]
+tests/test_capacity_concurrency.py::test_integrity_50_parallel_overlapping_runs_on_one_dock[15] PASSED [ 59%]
+tests/test_capacity_concurrency.py::test_integrity_50_parallel_overlapping_runs_on_one_dock[16] PASSED [ 60%]
+tests/test_capacity_concurrency.py::test_integrity_50_parallel_overlapping_runs_on_one_dock[17] PASSED [ 62%]
+tests/test_capacity_concurrency.py::test_integrity_50_parallel_overlapping_runs_on_one_dock[18] PASSED [ 64%]
+tests/test_capacity_concurrency.py::test_integrity_50_parallel_overlapping_runs_on_one_dock[19] PASSED [ 65%]
+tests/test_capacity_concurrency.py::test_unique_index_catches_a_rival_on_the_middle_slot_of_a_run[2-HELD] PASSED [ 67%]
+tests/test_capacity_concurrency.py::test_unique_index_catches_a_rival_on_the_middle_slot_of_a_run[1-WINDOW_TAKEN] PASSED [ 68%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[0] PASSED [ 70%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[1] PASSED [ 71%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[2] PASSED [ 73%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[3] PASSED [ 75%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[4] PASSED [ 76%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[5] PASSED [ 78%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[6] PASSED [ 79%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[7] PASSED [ 81%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[8] PASSED [ 82%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[9] PASSED [ 84%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[10] PASSED [ 85%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[11] PASSED [ 87%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[12] PASSED [ 89%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[13] PASSED [ 90%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[14] PASSED [ 92%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[15] PASSED [ 93%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[16] PASSED [ 95%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[17] PASSED [ 96%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[18] PASSED [ 98%]
+tests/test_capacity_concurrency.py::test_integrity_ops_moves_reschedules_and_holds_race_for_overlapping_runs[19] PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: 17 warnings
+  D:\AI-FDE Material\Projects\Mini Project\SetuHaul-Logistics\.venv\Lib\site-packages\langsmith\_internal\_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======== 64 passed, 1519 deselected, 17 warnings in 286.09s (0:04:46) =========

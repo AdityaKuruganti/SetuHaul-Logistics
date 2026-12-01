@@ -41,8 +41,19 @@ Nothing is confirmed to a driver or customer until ops confirms. A held window e
 4. The same trace id is in X-Ray when OTLP export is on (the root span carries the W3C `traceparent`).
 
 ## Known limits (found by the B12a replay and spike)
-- Internal outbox rows: `BOOKING_RELEASED_FOR_MOVE` is still written to the outbox as PENDING today. The B11 relay must filter it (open question Q12: not enqueued at all). `check-invariants` only fails if one is DELIVERED. B12b: when B11 lands, tighten the check to "no such row at all".
+- Internal outbox rows: none are written any more. `BOOKING_RELEASED_FOR_MOVE` and the other internal types are not enqueued (Q12; `ledger.INTERNAL_EVENTS` and the routing table). `check-invariants` reports any outbox row of an internal type.
 - Ops-only flows (direct service calls) write audit rows but no trace span of their own; HTTP calls and chat runs carry full traces.
 - The seeded bookings predate the audit log, so the "confirmed by an ops actor" audit is run on bookings made in a replay only.
 - The spike runs the fake LLM; real-model pass rates come from the `llm_eval` suite (skipped without `OPENROUTER_API_KEY`).
-- B12b (after B10 / B11): re-run the same scenario files through `intake.submit` and the relay, and add the outbox-terminal check (`system_invariants(..., relay_ran=True)`).
+- The B12b re-run through the intake and the relay is done (see `dev-artifacts/handoff/progress.md`).
+
+## Known limits (2026-11-29)
+
+- **Priority move and the daily cap.** A priority reschedule does not apply `driver_daily_slot_cap`, so the moved driver always gets a confirmed alternative (Q17).
+- **Waiting list and alternatives.** Joining the waiting list ignores the dock. Alternatives offered after a failed hold carry no dock; the next hold takes the first free dock.
+- **Shipment page.** The booking line is blank once the booking is completed. STAFF cannot open the shipment page (the Board gives STAFF no link).
+- **Delivery catch-up.** A catch-up sends the driver the normal "Unloading is finished" message (Q18).
+- **Seed data.** Old seed shipments SHP1001 to SHP1021 stay in the live database; the seed job re-adds any that are not deleted (use Delete on the shipment page, which leaves a tombstone). Test shipments SHP3001 to SHP3005 and SHP4001 to SHP4007 are in `dev-artifacts/sample-orders`.
+- **Gate and priority cards.** The Gate and docks page shows the start and end time but not the slot count. The priority-move proposal cards show the start time only.
+- **Tests.** The sweeper test teardown logs a trace export error (tests only).
+- **Legacy UI.** The server-rendered UI in `src/setuhaul/web` is still in the repo; it is removed only after the user confirms.

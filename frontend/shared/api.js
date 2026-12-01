@@ -39,8 +39,18 @@ export function newTraceparent() {
   return `00-${hex(trace)}-${hex(span)}-01`;
 }
 
+// crypto.randomUUID exists only in secure contexts (HTTPS or localhost); getRandomValues works everywhere.
+export function uuid() {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const s = hex(b);
+  return `${s.slice(0, 8)}-${s.slice(8, 12)}-${s.slice(12, 16)}-${s.slice(16, 20)}-${s.slice(20)}`;
+}
+
 export function newIdempotencyKey() {
-  return crypto.randomUUID();
+  return uuid();
 }
 
 export function redirectToLogin() {
@@ -52,7 +62,7 @@ function buildHeaders(unsafe, idempotencyKey) {
   const out = {
     Accept: "application/json, application/problem+json",
     traceparent: newTraceparent(),
-    "X-Request-ID": crypto.randomUUID(),
+    "X-Request-ID": uuid(),
   };
   if (unsafe) {
     out["Content-Type"] = "application/json";

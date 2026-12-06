@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 
 from tests.ops_fixtures import *  # noqa: F401,F403
-from tests.ops_fixtures import ist, key
+from tests.ops_fixtures import NOW, ist, key
 
 URL = "/api/ops/shipments/{}/slot-suggestions"
 
@@ -210,3 +210,17 @@ def test_by_order_reference_404_409_403(ops, make_api, world):
         run("UPDATE shipments SET order_reference = 'DUP-' || shipment_id WHERE shipment_id = :s", s=other)
         run("ALTER TABLE shipments ADD CONSTRAINT shipments_order_reference_key UNIQUE (order_reference)")
         run("CREATE UNIQUE INDEX ux_shipments_order_reference_norm ON shipments (upper(btrim(order_reference)))")
+
+
+def test_distinct_starts_lists_different_times_not_one_time_on_every_dock(ops_engine, make_world, settings):
+    """Driver tool view: one option per start time (best dock kept); the ops view still compares every dock."""
+    from setuhaul.scheduling.suggest import suggest_slots
+    w = make_world(docks=3)
+    sid = w.shipments(1)[0]
+    with ops_engine.connect() as conn:
+        every = suggest_slots(conn, sid, NOW, settings, limit=6)["options"]
+        distinct = suggest_slots(conn, sid, NOW, settings, limit=3, distinct_starts=True)["options"]
+    assert len({o["window_start"] for o in every[:3]}) < 3  # the same earliest time on several docks
+    starts = [o["window_start"] for o in distinct]
+    assert len(distinct) == 3 and len(set(starts)) == 3
+    assert distinct[0]["window_start"] == every[0]["window_start"] and distinct[0]["dock_id"] == every[0]["dock_id"]

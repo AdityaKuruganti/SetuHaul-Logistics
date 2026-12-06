@@ -37,6 +37,9 @@ Conversational delay-exception service for truck drivers, with a deterministic c
 | 24 | Driver daily slot cap (2026-11-29) | At most 8 slots per driver per facility-local day (`driver_daily_slot_cap`; 0 or none = off), enforced in code inside the locked claim path. Refused with `DRIVER_DAILY_SLOTS_EXCEEDED` | One driver cannot take a whole day's capacity. Priority moves do not apply it (open question Q17) |
 | 25 | Hard delete of a shipment (2026-11-29) | OPS and OPS_LEAD can permanently delete a shipment at any stage: typed id and written reason, one transaction, its slots freed, and a tombstone so the seed job does not bring it back. Audit, usage and trace history is kept | Ops needs to clear test and wrong orders without leaving ghost rows. Open question Q16 covers who may delete |
 | 26 | Delivery and truck exit (2026-11-29) | Gate and dock staff or ops record the six official steps, with one next-step button and undo. Ops can catch up missed steps as late entries with a reason, in one transaction. Driver reports stay labelled "not official" and never move a stage | Official times stay honest and a driver message cannot change the dock record. Open question Q18 covers the catch-up message |
+| 27 | AWS region and HTTPS (2026-12-06) | Sydney (`ap-southeast-2`) for the stack and Bedrock. HTTPS through CloudFront on the default `*.cloudfront.net` certificate. The ALB accepts only requests carrying CloudFront's secret `X-Origin-Verify` header | `ap-south-1` is blocked for this account. No own domain is needed. The ALB DNS name no longer works on its own |
+| 28 | LLM on AWS (2026-12-06) | Amazon Bedrock (Converse API) with `amazon.nova-pro-v1:0`, set by `llm_model_id`. OpenRouter stays the option for local and dev. The adapter is unchanged | Nova Micro got the ETA arithmetic wrong and ignored "after" times. Nova Lite left held slots unasked |
+| 29 | Chatbot guards in code (2026-12-06) | A driver's request for a person goes to ops in code (E10). A false "passed to ops" claim is checked and trimmed. Earlier hand-offs are removed from the history sent to the model | The model copied earlier escalations into later replies. Code decides what counts as a hand-off |
 
 ---
 
@@ -106,9 +109,9 @@ flowchart TB
     %% ================= Conversation =================
     subgraph CONV["Conversation layer — the only place an LLM runs"]
         ORCH["Conversation orchestrator<br/>binds thread → driver → shipment<br/>asks 'which load?' when driver has two<br/>turn loop · timeouts · retries"]
-        AGENT["Tool-calling agent<br/>LLM via provider-agnostic adapter<br/>reads free text · asks questions · explains"]
+        AGENT["Tool-calling agent<br/>LLM via provider-agnostic adapter (Bedrock Nova Pro on AWS)<br/>reads free text · asks questions · explains"]
         MEM[("Conversation state<br/>collected facts · open option set<br/>pending clarifications")]
-        GR["Guardrails<br/>input: injection / abuse / PII<br/>tool: typed schema + permission check<br/>cancel needs a redeemed confirmation<br/>output: no slot, hold, 'confirmed' or 'cancelled'<br/>claim without a matching tool result"]
+        GR["Guardrails<br/>input: injection / abuse / PII<br/>person request → E10, in code<br/>tool: typed schema + permission check<br/>cancel needs a redeemed confirmation<br/>output: no slot, hold, 'confirmed' or 'cancelled'<br/>claim without a matching tool result"]
     end
 
     %% ================= Tools =================
@@ -207,7 +210,7 @@ flowchart TB
 | **Carrier dispatch** (upstream) | Assigns driver and truck to each order, sends departure status | — (not built here; we read it) |
 | **Order import and checks** | Validates every new order, shows it to ops, blocks booking until it passes, re-checks when driver or truck changes | Edit order data itself. Fixes go back to planning |
 | **Agent (LLM)** | Reads free text, asks for missing facts, chooses which tool to call, explains results in plain words | Invents availability, decides feasibility, ranks scarce capacity, says "confirmed", cancels without the driver's explicit "yes" |
-| **Guardrails** | Validates every tool call (schema, the driver owns that shipment), blocks replies that claim something no tool returned | Change business outcomes |
+| **Guardrails** | Validates every tool call (schema, the driver owns that shipment), blocks replies that claim something no tool returned; sends a driver's request for a person to ops in code (E10) | Change business outcomes |
 | **Business tools** | Typed, idempotent entry points that return structured results (`HELD`, `WINDOW_TAKEN`, `NO_FEASIBLE_WINDOW`…) | Interpret vague language |
 | **Feasibility + capacity** | Compatibility, timing, rules and the atomic claim, all in code | Use an LLM output as truth |
 | **Scheduling tool** | Facility-wide ranking/sequence from structured data only | Read free text, or commit bookings itself |
@@ -762,7 +765,11 @@ Prices live in a versioned `price_book` (unit, price, effective from). A price c
 | Handover code validity | Until gate-out + 120 min (`handover_code_grace_min`) | Proposed; confirm with the client |
 | Handover sign-in lockout | 5 failed attempts within 15 min (`handover_code_max_attempts`, `handover_code_lockout_window_min`), per code and per client and truck | Stops guessing of the 6-digit code |
 | Driver message rate | 10 messages per minute (`driver_msg_rate_per_min`) | Limits runaway chat loops and their cost |
-| Max options shown | 3 to the driver (`max_options_shown`); ops suggestion list 5 by default, up to 10 | Ranked by fit tier, then weighted score, then earliest start, then priority (2026-11-29 merge) |
+| LLM model (AWS) | `amazon.nova-pro-v1:0` (`llm_model_id`) | Chosen 2026-12-06; see the section below. Changing it is configuration |
+| Agent history sent per call | 40 messages (`agent_history_messages`), after history cleaning | Earlier hand-offs and escalation calls are removed first |
+| LLM calls per driver message | 8 (`agent_max_iterations`) | Past this the turn escalates as AGENT_UNRESOLVED |
+| Person-request phrases | "talk to ops", "call me", "human agent" and similar (`agent_human_request_phrases`) | Matched in code; the LLM is not asked |
+| Max options shown | 3 to the driver (`max_options_shown`); ops suggestion list 5 by default, up to 10 | Ranked by fit tier, then weighted score, then earliest start, then priority (2026-11-29 merge). One option per start time (2026-12-06) |
 | Max slots per booking | 8 (`max_run_slots`) | Longer loads are refused with `RUN_EXCEEDS_MAX_SLOTS`, for drivers and ops alike |
 | Driver daily slot cap | 8 slots per driver per facility-local day (`driver_daily_slot_cap`; 0 or none = off) | Refused with `DRIVER_DAILY_SLOTS_EXCEEDED`. Priority moves do not apply it (Q17) |
 | Option ranking weights | Wait 1.0 per slot (`rank_w_wait`); idle 0.1 per slot (`rank_w_idle`); reefer misuse 6 (`rank_reefer_misuse_penalty`); heavy misuse 8 (`rank_heavy_misuse_penalty`) | Keeps scarce reefer and heavy docks free for loads that need them. Idle time separates equal options but never beats an earlier start |
@@ -923,6 +930,8 @@ This round covers viewable codes, ops slot choice, one scoring engine, the drive
 
 ### Repo layout and AWS deploy (B17)
 
+> **Updated 2026-12-06:** the region, the LLM, the CloudFront front door and the image pins changed. The 2026-12-06 section governs where this one differs.
+
 - Non-build material moved to `dev-artifacts/` (briefs, handoff, sample orders, reference, scratch). `docs/` keeps the architecture, the runbooks and the submission pack.
 - Terraform in `infra/terraform`, for AWS region `ap-southeast-2` in the examples. ECS Fargate services: `api`, `web` (Caddy serving the static UI), `driver` (Gradio chat under `/driver`) and `sweeper`, plus an optional `relay` (off by default). A one-off `migrate` task runs migrate, seed and slot generation. ALB: `/api/*`, `/healthz` and `/readyz` go to api, and `/driver/*` to driver. Unmatched paths go to the default route: `api` by default (it serves the legacy pages), or `web` when `default_route` is set to `web`. RDS PostgreSQL 16, ECR, and Secrets Manager for the database URL, session secret, `SECRET_BOX_KEY`, tracking-id secret and the OpenRouter key. Bedrock IAM is least privilege (the cross-region `apac.`, `us.`, `eu.` and `global.` model ids are handled). An optional bedrock-runtime VPC endpoint. `web` and `driver` get no secrets and no database access. `api`, `sweeper`, `relay` and `migrate` get the database URL. The driver service calls the API over internal service discovery.
 - Helper scripts: `scripts/bedrock-models`, `scripts/aws-build-push` and `scripts/aws-task` (PowerShell and bash).
@@ -938,6 +947,116 @@ This round covers viewable codes, ops slot choice, one scoring engine, the drive
 - Old seed shipments SHP1001 to SHP1021 are still in the live database, and the seed job re-adds any that are not deleted. Test shipments SHP3001 to SHP3005 and SHP4001 to SHP4007 are in `dev-artifacts/sample-orders`.
 - The legacy server-rendered UI (`src/setuhaul/web`) is still in the repo. It is removed only after the user confirms.
 - The sweeper test teardown logs a trace export error (tests only).
+
+## Design changes made during the build (2026-12-06)
+
+This round covers the AWS deploy (region, HTTPS, the LLM model, image pins), the chatbot guards and history cleaning, one slot suggestion per start time, driver chat labels, the completed state on the dock timeline and the seed job. The rules below are the ones the code follows. The AWS page (`setuhaul-aws-deployment-architecture.html`) shows the same deploy as diagrams.
+
+### AWS deploy: region, HTTPS and the origin lock
+
+| Part | What is set | Why |
+|---|---|---|
+| Region | `ap-southeast-2` (Sydney) for the stack and for Bedrock | `ap-south-1` (Mumbai) is blocked for this account |
+| HTTPS | CloudFront in front of the ALB, on the default `*.cloudfront.net` certificate. Switched on by `enable_cloudfront` | HTTPS without an own domain. An own domain would need an ACM certificate on the ALB instead |
+| Caching | Off (managed CachingDisabled policy). All viewer headers are forwarded, Host included | The app is dynamic. Redirects and absolute links use the CloudFront name |
+| Origin lock | CloudFront adds a secret `X-Origin-Verify` header (random 40 characters, kept in Terraform state). Every ALB rule needs it; without it the ALB answers 403 | The ALB DNS name no longer works directly. Only CloudFront traffic reaches the app |
+| CORS | The CloudFront origin is added to the allowed origins automatically | Console sign-in and form posts pass the origin check |
+| Compute | ECS Fargate services `api`, `web`, `driver`, `sweeper`, plus a one-off `migrate` task. No EC2 instances | Containers only; no servers to patch |
+| Data and secrets | RDS PostgreSQL 16 (private), ECR images, Secrets Manager | Keys and the database URL stay out of images and code |
+| Service discovery | Cloud Map name `api.setuhaul-demo.internal:8000`, used by the driver service | Driver-to-api calls stay inside the VPC |
+
+- Secrets Manager holds the database URL, the session secret, `SECRET_BOX_KEY` and the tracking-id secret. The OpenRouter key is read only when that provider is set up.
+- Source: `infra/terraform/cloudfront.tf`, `alb.tf` and `docs/dev/deploy-runbook.md`.
+
+### LLM on AWS: Bedrock with Nova Pro
+
+On AWS the LLM adapter calls Amazon Bedrock through the Converse API, and the model is set by `llm_model_id`. The adapter is still provider-agnostic. OpenRouter remains the option for local and dev runs. Tools, guardrails and prompts do not change between providers.
+
+| Model | Result | Reason |
+|---|---|---|
+| `amazon.nova-micro-v1:0` (Nova Micro) | Rejected | Wrong ETA arithmetic, and it ignored "after" times the driver gave |
+| Nova Lite | Rejected | Left held slots unasked |
+| `amazon.nova-pro-v1:0` (Nova Pro) | Chosen, used on AWS | Set as `llm_model_id` |
+
+Changing the model is a configuration change, not a code change. `scripts/bedrock-models` lists the model ids the account can use.
+
+### Dependency pins for the image
+
+- `constraints.txt` pins the exact version of every Python package the image installs. The Dockerfile runs `pip install -c constraints.txt .`.
+- Reason: an unpinned FastAPI upgrade broke `/readyz`.
+- Regenerate the file only from a tested environment, as its header says. Do not edit it by hand.
+
+### Chatbot guards and history cleaning (code, not the LLM)
+
+The graph's guards are plain code. The prompt asks for the right behaviour, but the guards enforce it.
+
+| Guard | When it fires | What happens |
+|---|---|---|
+| `input_guard`: person request | The message contains a phrase from `agent_human_request_phrases` (for example "talk to ops" or "call me"). The "Talk to ops" quick action is the same | Escalates E10 in code. The LLM is not asked |
+| `output_guard`: false hand-off | The reply says the request was passed to ops, but `escalate_to_ops` did not return ESCALATED in this turn | The false sentence is trimmed (`drop_false_escalation`) so the rest goes out. If nothing else is left, the reply is blocked |
+| `output_guard`: promised call | The reply promises a call or contact from ops with no escalation this turn (`PROMISES_ESCALATION_WITHOUT_CALL`) | Blocked. The agent is asked to escalate, or to ask instead |
+| `output_guard`: internal codes | The reply shows a trigger code (E4, E10, AGENT_UNRESOLVED) or a tool name (`SHOWS_INTERNAL_CODES`) | Blocked |
+| `output_guard`: other drivers | The reply mentions or promises anything about another driver or truck (`MENTIONS_ANOTHER_DRIVER`) | Blocked |
+| `output_guard`: existing checks | Confirmed, cancelled or held claims with no matching result; times or docks not in the tool results; an empty reply | Blocked, as before |
+
+- A blocked draft gets a [CHECK] note and the agent writes again (`agent_output_guard_retries`). After the last retry the turn escalates as AGENT_UNRESOLVED with reason OUTPUT_GUARD.
+- Reasoning blocks (`<thinking>` and similar) are stripped before any check, and never shown.
+- A hand-off is claimed only by a turn that really called `escalate_to_ops`. Earlier turns do not count.
+
+**History cleaning before each LLM call.** The model copied earlier escalations into every later reply. So, before each call:
+
+- Earlier turns that ended in the fixed hand-off reply are dropped whole (driver message, tool calls and drafts).
+- Earlier `escalate_to_ops` calls and their results are removed.
+- Blocked drafts and their [CHECK] notes are removed.
+- The current turn is not changed.
+
+**`escalate_to_ops` never refuses the hand-off.** A fact or option that is not on the allow-list, or is free text, is dropped. The hand-off goes ahead with the rest of the record.
+
+**Prompt rules** (`agent/prompts/system.md`):
+
+- A declared arrival time ("after 7:30 pm") is recorded with `record_eta_update` (declared time), then `search_window_options` runs with `after` set to that time.
+- An order not cleared for booking (ORDER_CHECK_MISSING, ORDER_CHECK_FAILED, ORDER_NOT_BOOKABLE) goes to ops with trigger E7.
+- An ETA refused as ETA_IN_PAST: ask for today's arrival time.
+- Trigger codes and tool names are never shown to the driver.
+- Only a turn that called `escalate_to_ops` may say the request was passed to ops.
+
+### Driver chat sender labels
+
+Each message is labelled by who wrote it. The labels are set in one place, `src/setuhaul/channel/view.py`.
+
+| Label | Who wrote it |
+|---|---|
+| You | The driver |
+| SetuHaul assistant (AI) | The LLM's reply |
+| SetuHaul assistant (automatic) | A configured fixed reply (hand-off, hand-off failed, too long, takeover, failed, busy), matched by its text |
+| SetuHaul ops (person) | An ops user, after Take over |
+| SetuHaul (automatic) | A system notification |
+| Facility staff (person) | Gate or dock staff |
+
+### One slot suggestion per start time
+
+- `suggest_slots(..., distinct_starts=True)` keeps only the best-ranked dock for each start time. Each option is therefore a different time, and the dock shown is the one ranked first for that time.
+- It is used by the driver tool `search_window_options` and by the ops "Suggested slots" list (`.../shipments/{id}/slot-suggestions` and `.../orders/{order_reference}/slot-suggestions`).
+- Ops can still pick any dock with "Choose slots manually".
+- Reason: the driver picks a time and ops assigns the dock, so one time shown on several docks was confusing.
+- Source: `src/setuhaul/scheduling/suggest.py`, `src/setuhaul/api/ops.py`.
+
+### Dock timeline: completed bookings
+
+- The dock timeline also shows COMPLETED (unloaded) bookings, as a purple "completed (unloaded)" bar, for past reference. It is read-only.
+- Each slot shows its active claim. If there is none, it shows the latest COMPLETED one, so a slot that was re-booked shows the new booking.
+- One facility is shown per day. Any past, present or future day can be chosen.
+- Source: `src/setuhaul/ops_views/timeline.py`, `frontend/ops/timeline.js`.
+
+### Seed runs order checks
+
+- `setuhaul.cli seed` (also run by the AWS migrate task) now runs the order checks for every shipment. It is idempotent: a check row is written only when the outcome changes.
+- Before this, seeded orders had no order check on AWS, so every booking was refused with ORDER_CHECK_MISSING.
+
+### Known limits (2026-12-06)
+
+- `price_book` has no prices seeded. Cost screens show no money for LLM calls until a Nova Pro price is entered as a versioned row.
+- The OpenRouter key is optional on AWS. It is needed only if `llm_provider` is set to `openrouter`.
 
 ## Data model as built (B1)
 

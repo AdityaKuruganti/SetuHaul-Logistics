@@ -10,12 +10,13 @@
   <button type="submit">Filter</button> <a href="/costs/prices">Price book</a>
 </form>
 <p class="muted">Window {{ s.window.start[:10] }} to {{ s.window.end[:10] }} · currency {{ s.currencies|join(', ') if s.currencies else 'none yet' }}</p>
+<p class="muted">Cost = LLM tokens (Amazon Bedrock list price) + AWS bill (Cost Explorer, excl. credits and Bedrock). ≈ / estimated = current month projected from month-to-date spend.</p>
 {% if s.data_quality and s.data_quality.unpriced_rows %}<div class="banner">Data quality: {{ s.data_quality.unpriced_rows }} usage row(s) have no price and are shown as unpriced, not zero.</div>{% endif %}
 {% set k = s.kpis %}
 <div class="cols" id="kpis">
-  <div class="card"><div class="muted">Cost per order</div><b>{{ k.cost_per_order|money }}</b><div class="muted">{{ k.orders }} order(s), metered {{ k.metered_cost|money }}</div></div>
+  <div class="card"><div class="muted">Cost per order</div><b>{{ '≈ ' if k.aws_estimated }}{{ k.cost_per_order|money }}</b><div class="muted">LLM {{ k.cost_per_order_llm|money }} + AWS {{ '≈ ' if k.aws_estimated }}{{ k.cost_per_order_aws|money }}{% if k.aws_estimated %} <span class="pill warn">estimated</span>{% endif %}</div></div>
+  <div class="card"><div class="muted">Total cost</div><b>{{ k.total_cost|money }}</b><div class="muted">{{ k.orders }} order(s) active{% if k.total_cost_estimated|float > 0 %} · incl. ≈{{ k.total_cost_estimated|money }} estimated{% endif %}</div></div>
   <div class="card"><div class="muted">LLM share of cost</div><b>{{ k.llm_share|pct }}</b></div>
-  <div class="card"><div class="muted">Ops minutes per order</div><b>{{ k.ops_minutes_per_order|num }}</b></div>
   <div class="card"><div class="muted">Automation rate</div><b>{{ k.automation_rate|pct }}</b></div>
   <div class="card"><div class="muted">Escalations per 100 orders</div><b>{{ k.escalations_per_100_orders|num }}</b></div>
   <div class="card"><div class="muted">On-time arrival</div><b>{{ k.on_time_rate|pct }}</b></div>
@@ -23,7 +24,7 @@
 <div class="split">
 <section class="card" id="by-component"><h2>Cost by component</h2>
   {% for name, c in s.cost_by_component.items() %}
-  <div class="hbar"><span class="lbl">{{ name }}</span><span class="track2"><span class="fill" style="width: {{ c.pct }}%"></span></span><span class="val">{{ c.cost|money }}{% if c.unpriced_rows %} <span class="pill warn">{{ c.unpriced_rows }} unpriced</span>{% endif %}</span></div>
+  <div class="hbar"><span class="lbl">{{ c.label }}</span><span class="track2"><span class="fill" style="width: {{ c.pct }}%"></span></span><span class="val">{{ '≈ ' if c.estimated_cost|float > 0 }}{{ c.cost|money }}{% if c.estimated_cost|float > 0 %} <span class="pill warn">estimated</span>{% endif %}{% if c.unpriced_rows %} <span class="pill warn">{{ c.unpriced_rows }} unpriced</span>{% endif %}</span></div>
   {% else %}<p class="muted">No usage recorded in this window.</p>{% endfor %}
   <h3>Infrastructure (allocated, kept apart)</h3>
   {% set i = s.infra_allocated %}
@@ -31,7 +32,7 @@
 </section>
 <section class="card" id="expensive"><h2>Most expensive orders</h2>
   <table><thead><tr><th>Order</th><th>Cost</th><th>Trace</th></tr></thead><tbody>
-  {% for o in s.most_expensive_orders %}<tr><td><a href="/costs/orders/{{ o.shipment_id|urlencode }}">{{ o.shipment_id }}</a></td><td>{{ o.cost|money }}{% if o.unpriced_rows %} <span class="pill warn">unpriced rows</span>{% endif %}</td>
+  {% for o in s.most_expensive_orders %}<tr><td><a href="/costs/orders/{{ o.shipment_id|urlencode }}">{{ o.shipment_id }}</a></td><td>{{ o.cost|money }}<div class="muted">LLM {{ o.llm_cost|money }} + AWS {{ '≈ ' if o.aws_estimated }}{{ o.aws_cost|money }}</div>{% if o.unpriced_rows %} <span class="pill warn">unpriced rows</span>{% endif %}</td>
   <td><a href="/traces/orders/{{ o.shipment_id|urlencode }}">requests</a></td></tr>
   {% else %}<tr><td colspan="3" class="muted">No orders with usage in this window.</td></tr>{% endfor %}</tbody></table>
 </section>

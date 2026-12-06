@@ -183,9 +183,11 @@ def cost_screen(request: Request, user: User = Depends(lead_user), facility_id: 
         raise HTTPException(422, "The start must be before the end.")
     fac, cust = ident(facility_id), ident(customer_account_id)
     summary = _json(api.cost_summary(request, s_dt, e_dt, fac, cust))
-    mx = max([float(v["cost"]) for v in summary["cost_by_component"].values()] or [0]) or 1.0
-    for v in summary["cost_by_component"].values():
-        v["pct"] = round(float(v["cost"]) / mx * 100, 1)
+    comps = summary["cost_by_component"]
+    mx = max([float(v["cost"]) for v in comps.values() if v["cost"] is not None] or [0]) or 1.0
+    for v in comps.values():
+        v["pct"] = round(float(v["cost"] or 0) / mx * 100, 1)
+    comps["llm"]["label"], comps["aws"]["label"] = "LLM (Amazon Bedrock)", "AWS infrastructure"
     with engine_of(request).connect() as conn:
         facilities = [dict(r) for r in conn.execute(text(
             "SELECT facility_id, facility_name FROM facilities WHERE active_flag ORDER BY facility_name")).mappings()]

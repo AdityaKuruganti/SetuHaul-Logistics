@@ -1,0 +1,11 @@
+unit,provider,model,channel,unit_price,per_quantity,currency,effective_from,effective_to,is_estimate,note
+LLM_INPUT_TOKENS,bedrock,amazon.nova-pro-v1:0,,0.84,1000000,USD,2026-01-01T00:00:00+00:00,,false,"AWS Bedrock on-demand list price, ap-southeast-2 (AWS Price List API, 2026-12-06)"
+LLM_OUTPUT_TOKENS,bedrock,amazon.nova-pro-v1:0,,3.36,1000000,USD,2026-01-01T00:00:00+00:00,,false,"AWS Bedrock on-demand list price, ap-southeast-2 (AWS Price List API, 2026-12-06)"
+LLM_INPUT_TOKENS,bedrock,amazon.nova-micro-v1:0,,0.037,1000000,USD,2026-01-01T00:00:00+00:00,,false,"AWS Bedrock on-demand list price, ap-southeast-2 (AWS Price List API, 2026-12-06)"
+LLM_OUTPUT_TOKENS,bedrock,amazon.nova-micro-v1:0,,0.148,1000000,USD,2026-01-01T00:00:00+00:00,,false,"AWS Bedrock on-demand list price, ap-southeast-2 (AWS Price List API, 2026-12-06)"
+LLM_INPUT_TOKENS,bedrock,amazon.nova-lite-v1:0,,0.063,1000000,USD,2026-01-01T00:00:00+00:00,,false,"AWS Bedrock on-demand list price, ap-southeast-2 (AWS Price List API, 2026-12-06)"
+LLM_OUTPUT_TOKENS,bedrock,amazon.nova-lite-v1:0,,0.252,1000000,USD,2026-01-01T00:00:00+00:00,,false,"AWS Bedrock on-demand list price, ap-southeast-2 (AWS Price List API, 2026-12-06)"
+API_CALL,,,,0,1,USD,2026-01-01T00:00:00+00:00,,false,"no per-call charge; covered by the AWS infrastructure bill"
+API_CALL,,,driver_app,0,1,USD,2026-01-01T00:00:00+00:00,,false,"no per-call charge; covered by the AWS infrastructure bill"
+NOTIFICATION_MESSAGE,,,driver_chat,0,1,USD,2026-01-01T00:00:00+00:00,,false,"in-app message, no third-party charge"
+NOTIFICATION_MESSAGE,,,consignee_email,0,1,USD,2026-01-01T00:00:00+00:00,,true,"email is a fake in-memory channel today (nothing sent, no charge); set the real rate when an email service is wired"

@@ -188,9 +188,6 @@ BAD_ARGS = [
     ("escalate_to_ops", {"trigger_code": "E1", "summary_code": "X_Y_Z"}),    # not an agent trigger
     ("escalate_to_ops", {"trigger_code": "E4", "summary_code": "has spaces"}),
     ("escalate_to_ops", {"trigger_code": "E4", "summary_code": "NO_WINDOW", "facts": {"k": {"nested": 1}}}),
-    ("escalate_to_ops", {"trigger_code": "E4", "summary_code": "NO_WINDOW", "facts": {"free_text": "my truck broke"}}),
-    ("escalate_to_ops", {"trigger_code": "E4", "summary_code": "NO_WINDOW", "facts": {"reason_code": "has spaces and text"}}),
-    ("escalate_to_ops", {"trigger_code": "E4", "summary_code": "NO_WINDOW", "options_tried": ["two words"]}),
 ]
 
 
@@ -204,10 +201,12 @@ def test_malformed_args_are_schema_errors_and_write_nothing(kit, two, name, raw)
     assert "x" * 20 not in out.model_dump_json()  # supplied values are never echoed
 
 
-def test_escalate_does_not_echo_text_even_in_a_schema_error(kit, two):
+def test_escalate_never_stores_or_echoes_free_text(kit, two):
     out = kit.call("escalate_to_ops", two[0], {"trigger_code": "E4", "summary_code": "NO_WINDOW",
                                                "facts": {"reason_code": "my truck broke at the toll"}})
-    assert out.outcome == "SCHEMA_ERROR" and "toll" not in out.model_dump_json()
+    assert out.outcome == "ESCALATED" and "toll" not in out.model_dump_json()
+    row = kit.w.one("SELECT handoff::text h FROM escalations WHERE escalation_id = :e", e=out.escalation_id)
+    assert "toll" not in row["h"]
 
 
 def other_args(name, claim_id, entry_id, option):
@@ -717,7 +716,9 @@ def test_not_your_booking_from_a_service_maps_to_not_your_shipment(kit, two, mon
 def test_phone_like_and_digit_values_are_rejected_in_facts(kit, two):
     for bad in ("9876543210", "+919876543210", ""):
         out = kit.call("escalate_to_ops", two[0], {"trigger_code": "E4", "summary_code": "NO_WINDOW", "facts": {"reason_code": bad}})
-        assert out.outcome == "SCHEMA_ERROR", bad
+        assert out.outcome == "ESCALATED", bad  # the hand-off happens; the bad value is dropped, never stored
+        row = kit.w.one("SELECT handoff::text h FROM escalations WHERE escalation_id = :e", e=out.escalation_id)
+        assert not bad or bad not in row["h"], bad
     assert kit.call("escalate_to_ops", two[0], {"trigger_code": "E4", "summary_code": "NO_WINDOW", "facts": {"reason_code": "NO_WINDOW"}}).outcome == "ESCALATED"
 
 
@@ -733,3 +734,16 @@ def test_eta_in_the_past_is_refused(kit, two):
     assert out.outcome == "INVALID_ARGUMENT" and out.reasons == ["ETA_IN_PAST"]
     assert kit.w.count("eta_updates", "shipment_id = :s", s=two[0]) == 0
     assert kit.call("record_eta_update", two[0], {"declared_eta_ts": (NOW - timedelta(minutes=10)).isoformat()}).outcome == "RECORDED"
+
+
+def test_escalation_drops_free_text_extras_but_still_hands_off(kit, two):
+    """Unknown / free-text facts and options are dropped (never stored); the hand-off itself still happens."""
+    sid = two[0]
+    out = kit.call("escalate_to_ops", sid, {"trigger_code": "E7", "summary_code": "ORDER_NOT_READY",
+                                           "facts": {"free_text": "my truck broke", "reason_code": "has spaces",
+                                                     "delay_minutes": 30},
+                                           "options_tried": ["two words", "WINDOW_12_00"]})
+    assert out.outcome == "ESCALATED" and out.escalation_id
+    row = kit.w.one("SELECT handoff::text h FROM escalations WHERE escalation_id = :e", e=out.escalation_id)
+    assert "my truck broke" not in row["h"] and "has spaces" not in row["h"] and "two words" not in row["h"]
+    assert "WINDOW_12_00" in row["h"] and '"delay_minutes": 30' in row["h"]

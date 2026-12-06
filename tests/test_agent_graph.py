@@ -63,6 +63,17 @@ def test_safety_word_escalates_e5_with_template_reply_and_no_llm(rig):
     assert (row["trigger_code"], row["trigger_detail"], row["shipment_id"]) == ("E5", "SAFETY_KEYWORD", sid)
 
 
+@pytest.mark.parametrize("text", ["I want to talk to a person from ops.", "can I speak to someone please"])
+def test_asking_for_a_person_escalates_e10_without_llm(rig, text):
+    sid = rig.w.shipments(1)[0]
+    model = scripted()
+    res = rig.run(model, sid, text)
+    assert model.calls_made == 0 and res.outcome == "ESCALATED"
+    assert "passed this to the SetuHaul ops team" in res.reply
+    row = rig.q("SELECT trigger_code, trigger_detail FROM escalations WHERE escalation_id = :e", e=res.escalation_id)[0]
+    assert row["trigger_code"] == "E10" and "DRIVER_ASKED_FOR_PERSON" in row["trigger_detail"]
+
+
 def test_message_too_long_gets_template_reply_without_llm(rig):
     sid = rig.w.shipments(1)[0]
     model = scripted()
@@ -86,7 +97,7 @@ def test_normal_tool_loop_ends_in_respond_with_hold_and_reply_saved(rig):
     # an LLM metering row per call: tokens only, provider / model / request id, no text
     rows = rig.q("SELECT unit, quantity, provider, model, attributes FROM usage_events WHERE thread_id = :t AND component = 'llm' "
                  "ORDER BY id", t=f"THR-{d}")
-    assert [r["unit"] for r in rows] == ["llm_input_tokens", "llm_output_tokens"] * 3
+    assert [r["unit"] for r in rows] == ["LLM_INPUT_TOKENS", "LLM_OUTPUT_TOKENS"] * 3
     assert {(r["provider"], r["model"]) for r in rows} == {("fake", "scripted")}
     assert all(r["attributes"]["request_id"] == res.request_id and len(r["attributes"]["span_id"]) == 16 for r in rows)
     assert rig.one("SELECT count(*) FROM usage_events WHERE thread_id = :t AND unit = 'graph_run'", t=f"THR-{d}") == 1

@@ -1,0 +1,24 @@
+{
+  "orders": [
+    {"shipment_id": "SHP5001", "order_reference": "ORD-261201-301", "origin_name": "FreshMart DC Delhi", "origin_city": "Delhi",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "FreshMart Rajasthan", "product_category": "FMCG",
+     "load_weight_kg": 11000, "pallet_count": 30, "required_dock_type": "STANDARD", "temperature_control_required": false,
+     "priority_code": "NORMAL", "planned_departure_ts": "2026-12-01T06:00:00+05:30", "original_eta_ts": "2026-12-02T09:00:00+05:30", "expected_unload_min": 45},
+    {"shipment_id": "SHP5002", "order_reference": "ORD-261201-302", "origin_name": "MediCold Hub Chandigarh", "origin_city": "Chandigarh",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "MediCold Pharma Jaipur", "product_category": "PHARMA",
+     "load_weight_kg": 7000, "pallet_count": 20, "required_dock_type": "REEFER", "temperature_control_required": true,
+     "priority_code": "HIGH", "planned_departure_ts": "2026-12-01T07:00:00+05:30", "original_eta_ts": "2026-12-02T10:30:00+05:30", "expected_unload_min": 40},
+    {"shipment_id": "SHP5003", "order_reference": "ORD-261201-303", "origin_name": "SteelLine Yard Faridabad", "origin_city": "Faridabad",
+     "destination_facility_id": "FAC-GGN-01", "customer_name": "SteelLine Infra", "product_category": "BUILDING_MATERIAL",
+     "load_weight_kg": 27000, "pallet_count": 18, "required_dock_type": "HEAVY", "temperature_control_required": false,
+     "priority_code": "NORMAL", "planned_departure_ts": "2026-12-01T08:00:00+05:30", "original_eta_ts": "2026-12-02T11:00:00+05:30", "expected_unload_min": 60},
+    {"shipment_id": "SHP5004", "order_reference": "ORD-261201-304", "origin_name": "GadgetZone Hub Noida", "origin_city": "Noida",
+     "destination_facility_id": "FAC-GGN-01", "customer_name": "GadgetZone Gurugram", "product_category": "ELECTRONICS",
+     "load_weight_kg": 8500, "pallet_count": 24, "required_dock_type": "STANDARD", "temperature_control_required": false,
+     "priority_code": "CRITICAL", "planned_departure_ts": "2026-12-01T09:00:00+05:30", "original_eta_ts": "2026-12-02T10:00:00+05:30", "expected_unload_min": 30},
+    {"shipment_id": "SHP5005", "order_reference": "ORD-261201-305", "origin_name": "UrbanNest Depot Agra", "origin_city": "Agra",
+     "destination_facility_id": "FAC-JAI-01", "customer_name": "UrbanNest Furnishings", "product_category": "FURNITURE",
+     "load_weight_kg": 15000, "pallet_count": 36, "required_dock_type": "STANDARD", "temperature_control_required": false,
+     "planned_departure_ts": "2026-12-01T10:00:00+05:30", "original_eta_ts": "2026-12-02T13:00:00+05:30", "expected_unload_min": 50}
+  ]
+}

@@ -672,3 +672,17 @@ def test_gate_and_docks_columns_and_side_by_side_times(make_world, make_api, clo
     assert g["closed_today"] == 1 and a not in {x["shipment_id"] for col in ("expected", "in_yard", "at_dock", "leaving")
                                                 for x in g[col]}
     assert ops.get("/api/ops/facility/NOPE/gate").status_code == 404
+
+
+def test_dock_timeline_keeps_unloaded_bookings_for_reference(make_world, make_api, clock, settings):
+    w = make_world(docks=1, hours=range(8, 13), slot_minutes=30)
+    ops = make_api("OPS")
+    (a,) = w.shipments(1, unload_min=25)
+    ca = booked(w, clock, settings, a, hour=9)
+    for op in (cap.start_unloading, cap.complete):  # what unloading does to the booking (UNLOAD_START, UNLOAD_END)
+        assert op(w.engine, clock, settings, actor=OPS_ACTOR, idempotency_key=key("u"), claim_id=ca).outcome != "ERROR"
+    assert claim_status(w, ca) == "COMPLETED"
+    d1 = ops.get("/api/ops/timeline", facility_id=w.facility_id, day="2026-08-10").json()["docks"][0]
+    bar = next(x for x in d1["bars"] if x["claim_id"] == ca)
+    assert bar["state"] == "completed" and bar["status"] == "COMPLETED" and bar["shipment_id"] == a
+    assert any(x["state"] == "completed" and x["shipment_id"] == a for x in d1["slots"])

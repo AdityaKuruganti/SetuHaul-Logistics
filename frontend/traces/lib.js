@@ -4,15 +4,38 @@ import { apiGet, ApiError } from "/app/shared/api.js";
 import { clear, h } from "/app/shared/dom.js";
 import { getConfig } from "/app/shared/config.js";
 
-// ---- formatting: money stays a string (no float maths); null/"" is "unpriced", never 0.
-export function money(value, currency) {
+// ---- formatting: money stays a string until shown (no float maths on stored values); null/"" is "unpriced", never 0.
+// 2 decimals with thousands separators; a value >0 and <0.01 keeps up to 4 decimals (0.0042) so tiny LLM costs are
+// not shown as 0.00. The currency code is appended (default USD).
+export function money(value, currency = "USD") {
   if (value === null || value === undefined || value === "") return "unpriced";
   const s = String(value);
   if (!/^-?\d+(\.\d+)?$/.test(s)) return s;
-  const [whole, frac = ""] = s.split(".");
-  let f = frac.padEnd(4, "0");
-  if (f.length > 4) f = f.slice(0, 4) + f.slice(4).replace(/0+$/, "");
-  return `${whole}.${f}` + (currency ? ` ${currency}` : "");
+  const n = Number(s);
+  const abs = Math.abs(n);
+  let body;
+  if (abs > 0 && abs < 0.01) {
+    const t = abs.toFixed(4);
+    body = t === "0.0000" ? "<0.0001" : t.replace(/0+$/, "").padEnd(4, "0");
+    if (n < 0) body = `-${body}`;
+  } else {
+    body = n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  return currency ? `${body} ${currency}` : body;
+}
+// A cost with its estimated part: real values plain; fully estimated "≈ 12.34" + an "estimated" pill; partly
+// estimated the value + an "incl. ≈X estimated" pill. Returns an array of nodes/strings (spread into h()).
+export function moneyEst(value, estimated, currency = "USD") {
+  if (value === null || value === undefined || value === "") return ["unpriced"];
+  const total = Number(value);
+  const est = Number(estimated) || 0;
+  if (est > 0 && est >= total - 1e-9) {
+    return [`≈ ${money(value, currency)}`, " ", h("span", { class: "pill warn", "data-testid": "estimated-pill" }, "estimated")];
+  }
+  if (est > 0) {
+    return [money(value, currency), " ", h("span", { class: "pill warn", "data-testid": "estimated-pill" }, `incl. ≈${money(String(estimated), currency)} estimated`)];
+  }
+  return [money(value, currency)];
 }
 export const pct = (v) => (v === null || v === undefined ? "n/a" : `${(Number(v) * 100).toFixed(1)}%`);
 export const num = (v) => (v === null || v === undefined ? "n/a" : String(Number(Number(v).toFixed(1))));

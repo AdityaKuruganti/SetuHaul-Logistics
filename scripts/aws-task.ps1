@@ -2,9 +2,10 @@
 #   migrate     alembic upgrade head + seed + 7 days of slots (idempotent; run on every deploy)
 #   slots       15-min slots for the next -Days days (default 7) for all facilities
 #   price-book  load config/price_book.example.csv
+#   price-book-reset  DELETE all prices and load config/price_book.usd.csv (USD)
 # First ops user: use the `ops_user_command` terraform output (interactive ECS Exec).
 param(
-  [Parameter(Mandatory)][ValidateSet('migrate','slots','price-book')][string]$Job,
+  [Parameter(Mandatory)][ValidateSet('migrate','slots','price-book','price-book-reset')][string]$Job,
   [int]$Days = 7,
   [string]$Region = ''   # default: terraform output region, else AWS_REGION / AWS_DEFAULT_REGION
 )
@@ -19,6 +20,7 @@ $cmd = switch ($Job) {
   'migrate'    { @('sh','-c','entrypoint.sh migrate && entrypoint.sh seed && entrypoint.sh slots') }
   'slots'      { @('slots') }
   'price-book' { @('python','-m','setuhaul.cli','price-book','load','config/price_book.example.csv') }
+  'price-book-reset' { @('python','-m','setuhaul.cli','price-book','reset','config/price_book.usd.csv','--yes') }
 }
 $co = @{ name = 'app'; command = $cmd }
 if ($Job -eq 'slots') { $co.environment = @(@{ name = 'SLOT_DAYS'; value = "$Days" }) }

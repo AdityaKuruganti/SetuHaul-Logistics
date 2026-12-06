@@ -27,6 +27,16 @@ Status values: **Not started** · **In progress** · **Done** (gate passed as au
 | B14a | Tracing + cost backend | Done | |
 | B14b | Cost and trace screens | Done | |
 | B15 | Packaging + AWS deploy | Built, not deployed | Compose smoke run and `terraform plan` not run |
+| B16 | API split + static UI (`api`, Caddy `web`, `/driver` chat) | Built | Browser and security tests green (handoff record: 80 passed). Full suite run and 100× integrity gate still to run. See section B16 below |
+| B17a | Viewable handover code and tracking id (0015, 0016) | Built | `tests/test_viewable_secrets.py` |
+| B17b | Suggest best slot, manual slots, Modify, Cancel | Built | `tests/test_slot_suggestions.py`, `tests/frontend/test_suggest_slot.py` |
+| B17c | Scheduler merge + driver daily cap | Built | `tests/test_scheduling_merge.py` |
+| B17d | LLM tool upgrade (ops engine, dock-pinned options) | Built | `tests/test_agent_option_dock.py` |
+| B17e | Hard delete of a shipment (0017) | Built | `tests/test_delete_shipment.py` + two frontend test files |
+| B17f | Delivery and truck exit, ops catch-up | Built | `tests/test_facility_catch_up.py`, `tests/frontend/test_facility_panel_ui.py` |
+| B17g | AWS deploy files (Terraform, scripts) | Built, not deployed | `tests/test_b16_terraform.py`; `terraform plan` / `apply` by the user |
+
+Status values for the B16 and B17 rows describe the code and the test files. The full suite (run alone) and the 100× integrity gate have not been run since these changes; see [handoff.md](handoff.md).
 
 **Phase 1 (Deterministic core: B2, B3, B4).** B2, B3 and B4 are done (B4.1 added). Phase exit gate: concurrency integrity test green at N = 50, repeated 100 runs, and every order check, feasibility rule and booking transition tested.
 
@@ -245,8 +255,32 @@ Brief: [B15-deploy-brief.md](../briefs/B15-deploy-brief.md). Runbook: [deploy-ru
 ## Ops console: Suggest best slot and manual slot choice
 
 - **Built:** `GET /ops/shipments/{id}/slot-suggestions?limit=` (`scheduling/suggest.py`, reuses `free_feasible_runs` + `rank_pairs`; reasons come from the ranking factors; no-window answer lists feasibility codes such as `RUN_EXCEEDS_MAX_SLOTS`, `NO_FREE_SLOT`) and `GET /ops/shipments/{id}/slot-picker?day=` (free OPEN slots per dock). `book_initial` takes an optional `slot_count`: `_validate_target` builds exactly that many contiguous slots on one dock and `check_run` / `recheck_run` enforce minimum (`UNLOAD_EXCEEDS_SLOT`) and `max_run_slots` under the same locks. Nothing is reserved by suggesting. UI: `frontend/ops/suggest.js` on Approvals book-first cards and on the shipment page when there is no booking. A taken slot returns 409 (`SLOT_NOT_FREE`), the list refreshes.
-- **Not done:** `slot_count` on confirm / assign-dock; a REQUESTED (unconfirmed) booking has no suggest button (use Approvals).
+- **Update 2026-11-29:** `assign-dock` (the shipment page's Modify) now takes `slot_count` too. Confirm still takes only a start slot, by design.
+- **Not done:** a REQUESTED (unconfirmed) booking has no suggest button (use Approvals).
 - **Tests:** `tests/test_slot_suggestions.py`, `tests/frontend/test_suggest_slot.py`.
+
+## B16 — API split and static UI
+
+Brief: [B16-api-split-brief.md](../briefs/B16-api-split-brief.md). Contract: [contracts/README.md](../../contracts/README.md).
+
+- **Built:** an `api` service with the JSON API under `/api/v1` (typed contract `contracts/openapi-v1.json`, snapshot-tested). The ops console, the tracking portal and the trace pages are static files under `/app/*` (`frontend/`), served by a Caddy `web` service that also proxies `/api/*`. The Gradio driver chat runs under `/driver/*`. Caddy sends `Cache-Control: no-cache` under `/app/`.
+- **Security:** the review's seven fixes are confirmed in code (handoff record).
+- **Still open:** the full suite run alone, the 100× integrity gate, `tests/frontend/test_security_proxy.py` against the full compose stack (never run), and a re-run of `test_portal_track`. The legacy server-rendered UI (`src/setuhaul/web`) is removed only after the user confirms (M6).
+
+## B17 — Work after B16 (2026-11-27 to 2026-11-29)
+
+The work items are in the dev plan, section 4b. Decisions are in the architecture detailed doc, section "Design changes made during the build (2026-11-29)".
+
+- **B17a Viewable codes, one tracking id.** Q14 answered 2026-11-27. Encrypted copies (migration 0015) and one tracking id per shipment (migration 0016). Sign-in and lookups still use the hash.
+- **B17b Suggest best slot, manual slots, Modify, Cancel.** Ops only. Suggest reserves nothing; Book is the confirmation. Modify is assign-dock with `slot_count`. Cancel needs a reason and sends the driver no message (Q15).
+- **B17c Scheduler merge + driver daily cap.** The user's algorithm from `dev-artifacts/reference/Scheduler/` is merged into `scheduling/ranking.py`: every dock is compared at each start, and the score is weighted (weights in Settings). `driver_daily_slot_cap` (8) is enforced in the locked claim path. Priority moves do not apply it (Q17).
+- **B17d LLM tool upgrade.** `search_window_options` calls `scheduling.suggest.suggest_slots`, the same engine as the ops button. Option ids pin the dock. The bot cannot stretch a booking's end time.
+- **B17e Hard delete.** Migration 0017 (`deleted_shipments`). OPS and OPS_LEAD (Q16). One transaction; audit, usage and trace history kept.
+- **B17f Delivery and truck exit.** The shipment-page panel shows the six official steps and the driver's reports, labelled "not official". Ops-only catch-up records missed steps as late entries in one transaction (Q18 covers the driver message it sends).
+- **B17g AWS deploy files.** Terraform in `infra/terraform`, scripts in `scripts/`. The user runs `terraform plan` and `apply` with their own credentials.
+- **Console and repo.** Flash banner at the top, theme-aware date and time pickers, responsive delete form and Board actions, heartbeat-based sweeper health check. Non-build material moved to `dev-artifacts/`.
+
+**Known limits** (also in [docs/dev/runbook.md](../../docs/dev/runbook.md)): the priority move skips the daily cap; the waiting-list join ignores the dock; alternatives after a failed hold carry no dock; the booking line on the shipment page is blank after completion; STAFF cannot open the shipment page; a catch-up sends the normal unloading-finished message; the sweeper test teardown logs a trace export error.
 
 ## Changelog
 
@@ -255,3 +289,4 @@ Brief: [B15-deploy-brief.md](../briefs/B15-deploy-brief.md). Runbook: [deploy-ru
 - 2026-11-24: B1 review detail added (2 gaps). B2 and B3 "What was built" and "Review outcome" sections added.
 - 2026-11-26: Docs sync pass. B4, B4.1, B5 to B15 recorded (sections and status table). B4 and B4.1 marked Done (integrity gate 304 passed at B4.1). B12b marked In progress: verify. B15 marked built, not deployed (compose smoke run and `terraform plan` not run). Design changes recorded in the architecture docs: multi-slot runs and slot size, handover-code sign-in, tracking-id customer access this phase, minimal B11, B12a/b split, B15 deploy files.
 - 2026-11-26: B12b marked Done (integrity gate 304 passed, tests/e2e 19 passed, spike green with 2 extra seeds, Q12 regression check passed). Full-suite run is the one remaining check.
+- 2026-11-29: B16 and B17a to B17g recorded (status table, sections above, dev plan §4b, architecture 2026-11-29 section, open questions Q15 to Q18). Docs were checked against the code; no tests were run in this docs pass. Full suite (alone) and the 100× integrity gate are still to run. Architecture HTML Mermaid copies re-synced from the markdown (m2, m6c and m6d had drifted).

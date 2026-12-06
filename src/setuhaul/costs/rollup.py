@@ -49,11 +49,13 @@ class PricedUsage:
     cost: Decimal | None
     currency: str | None
     local_day: date
+    is_estimate: bool = False  # priced by an assumed (estimate) price row
 
 
 @dataclass
 class GroupTotal:
     cost: Decimal = Decimal(0)  # priced rows only
+    estimated_cost: Decimal = Decimal(0)  # the part of `cost` priced by estimate rows (assumed rates)
     rows: int = 0
     unpriced_rows: int = 0
     quantity_by_unit: dict[str, Decimal] = field(default_factory=dict)
@@ -63,6 +65,8 @@ class GroupTotal:
         self.quantity_by_unit[row.unit] = self.quantity_by_unit.get(row.unit, Decimal(0)) + row.quantity
         if row.status == PRICED and row.cost is not None:
             self.cost += row.cost
+            if row.is_estimate:
+                self.estimated_cost += row.cost
         elif row.status == UNPRICED:
             self.unpriced_rows += 1
 
@@ -83,15 +87,20 @@ def cost_of(quantity: Decimal | int | float, unit_price: Decimal, per_quantity: 
     return Decimal(str(quantity)) * Decimal(unit_price) / Decimal(per_quantity)
 
 
+# The chat graph metered tokens as lower-case `llm_input_tokens` / `llm_output_tokens` until 2026-12-06; usage_events is
+# append-only, so those rows are read as the price-book units here instead of being rewritten.
+_UNIT_SQL = ("CASE WHEN u.unit IN ('llm_input_tokens', 'llm_output_tokens') THEN upper(u.unit) ELSE u.unit END")
+
 _SELECT = """
-SELECT u.id, u.occurred_at, u.shipment_id, u.thread_id, u.request_id, u.span_id, u.component, u.unit, u.quantity,
+SELECT u.id, u.occurred_at, u.shipment_id, u.thread_id, u.request_id, u.span_id, u.component,
+       {unit} AS unit, u.quantity,
        u.provider, u.model, u.channel, s.destination_facility_id AS facility_id, ca.customer_account_id,
-       f.timezone, pb.unit_price, pb.per_quantity, pb.currency
+       f.timezone, pb.unit_price, pb.per_quantity, pb.currency, pb.is_estimate
 FROM usage_events u
 LEFT JOIN shipments s ON s.shipment_id = u.shipment_id
 LEFT JOIN facilities f ON f.facility_id = s.destination_facility_id
 LEFT JOIN customer_accounts ca ON ca.customer_name = s.customer_name
-LEFT JOIN price_book pb ON pb.unit = u.unit
+LEFT JOIN price_book pb ON pb.unit = {unit}
      AND coalesce(pb.provider, '') = coalesce(u.provider, '')
      AND coalesce(pb.model, '') = coalesce(u.model, '')
      AND coalesce(pb.channel, '') = coalesce(u.channel, '')
@@ -110,14 +119,18 @@ ORDER BY u.occurred_at, u.id
 def load_priced_usage(conn: Connection, settings: Settings | None = None, *, start: datetime | None = None,
                       end: datetime | None = None, shipment_id: str | None = None, request_id: str | None = None,
                       facility_id: str | None = None, customer_account_id: str | None = None,
-                      request_ids: list[str] | None = None) -> list[PricedUsage]:
+                      request_ids: list[str] | None = None, cost_only: bool = False) -> list[PricedUsage]:
+    """`cost_only`: keep only rows whose (normalised) unit is in `settings.cost_units` (the cost paths use it)."""
     settings = settings or get_settings()
     ok_units = set(settings.unpriced_ok_units)
+    cost_units = set(settings.cost_units)
     out: list[PricedUsage] = []
     zones: dict[str, ZoneInfo] = {}
-    for r in conn.execute(text(_SELECT), {"start": start, "end": end, "shipment_id": shipment_id,
+    for r in conn.execute(text(_SELECT.replace("{unit}", _UNIT_SQL)), {"start": start, "end": end, "shipment_id": shipment_id,
                                           "request_id": request_id, "request_ids": request_ids, "facility_id": facility_id,
                                           "customer": customer_account_id}).mappings():
+        if cost_only and r["unit"] not in cost_units:
+            continue
         if r["unit_price"] is not None:
             status, cost = PRICED, cost_of(r["quantity"], r["unit_price"], r["per_quantity"])
         else:
@@ -129,7 +142,8 @@ def load_priced_usage(conn: Connection, settings: Settings | None = None, *, sta
             request_id=r["request_id"], span_id=r["span_id"], component=r["component"], unit=r["unit"],
             quantity=Decimal(r["quantity"]), provider=r["provider"], model=r["model"], channel=r["channel"],
             facility_id=r["facility_id"], customer_account_id=r["customer_account_id"], status=status, cost=cost,
-            currency=r["currency"], local_day=r["occurred_at"].astimezone(tz).date()))
+            currency=r["currency"], local_day=r["occurred_at"].astimezone(tz).date(),
+            is_estimate=bool(r["is_estimate"])))
     return out
 
 
@@ -155,6 +169,7 @@ BY_REQUEST = lambda r: r.request_id  # noqa: E731
 
 
 def by_order(conn, settings=None, **filters) -> Rollup:
+    filters.setdefault("cost_only", True)  # cost roll-up: only settings.cost_units count
     return rollup(load_priced_usage(conn, settings, **filters), BY_ORDER)
 
 
@@ -202,6 +217,7 @@ def infra_allocation(conn: Connection, start: datetime, end: datetime, settings:
     tz = ZoneInfo(settings.default_timezone)
     bill: Decimal | None = None
     currency = None
+    estimated = False
     cur = start.astimezone(tz).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
     while cur < end:
         nxt = (cur.replace(day=28) + timedelta(days=4)).replace(day=1)
@@ -213,7 +229,9 @@ def infra_allocation(conn: Connection, start: datetime, end: datetime, settings:
                 part = cost_of(1, price["unit_price"], price["per_quantity"]) * share
                 bill = part if bill is None else bill + part
                 currency = price["currency"]
+                estimated = estimated or bool(price.get("is_estimate"))
         cur = nxt
     orders = active_orders(conn, start, end)
     per_order = (bill / len(orders)) if bill is not None and orders else None
-    return {"bill": bill, "orders": len(orders), "per_order": per_order, "currency": currency, "allocated": True}
+    return {"bill": bill, "orders": len(orders), "per_order": per_order, "currency": currency, "allocated": True,
+            "estimated": estimated}

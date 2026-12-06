@@ -37,7 +37,7 @@ flowchart LR
     end
     subgraph CB["Chatbot"]
         D3["Tool-calling agent"]:::llm
-        D4["LLM provider-agnostic"]:::llm
+        D4["LLM provider-agnostic<br/>AWS: Bedrock Nova Pro"]:::llm
     end
     subgraph BR["Booking rules"]
         D5["Driver holds a time window<br/>a run of consecutive slots on one dock<br/>ops assigns the dock"]:::code
@@ -120,6 +120,8 @@ flowchart LR
 
 ## 3. System components
 
+Guardrails are plain code. A driver who asks for a person goes to ops without the model being asked. The dock timeline also shows completed (unloaded) bookings, and driver chat labels say who wrote each message.
+
 ```mermaid
 flowchart TB
     DRV["Driver chat app<br/>sign in: handover code + truck"]:::human
@@ -142,7 +144,7 @@ flowchart TB
         ORCH["Conversation orchestrator<br/>thread → driver → shipment"]:::code
         AGENT["Tool-calling agent<br/>LLM adapter"]:::llm
         MEM[("Conversation state")]:::data
-        GR["Guardrails<br/>input · tool · output"]:::code
+        GR["Guardrails (code)<br/>input: asks for a person → E10<br/>tool · output · history cleaning"]:::code
     end
 
     subgraph TOOLS["Business tools"]
@@ -251,11 +253,11 @@ flowchart TB
     subgraph L3["Chatbot (LLM)"]
         direction LR
         L3Y["✔ read free text<br/>✔ ask missing facts<br/>✔ pick tools · explain"]:::llm
-        L3N["✘ invent availability<br/>✘ say confirmed<br/>✘ cancel without YES"]:::alert
+        L3N["✘ invent availability<br/>✘ say confirmed<br/>✘ cancel without YES<br/>✘ say passed to ops unless it was"]:::alert
     end
     subgraph L4["Guardrails + tools"]
         direction LR
-        L4Y["✔ check schema + ownership<br/>✔ typed, idempotent results"]:::code
+        L4Y["✔ check schema + ownership<br/>✔ typed, idempotent results<br/>✔ person request → ops, in code"]:::code
         L4N["✘ change outcomes<br/>✘ read vague text"]:::alert
     end
     subgraph L5["Feasibility + capacity + scheduling"]
@@ -493,13 +495,13 @@ flowchart TB
     OC --> S1["Orders and pickups board"]:::human
     OC --> S2["Approval and booking queue"]:::human
     OC --> S3["Escalation queue<br/>+ chat takeover"]:::alert
-    OC --> S4["Dock timeline<br/>bookings per dock<br/>priority proposals"]:::human
+    OC --> S4["Dock timeline<br/>bookings per dock · completed (unloaded)<br/>priority proposals"]:::human
     OC --> S5["Gate and docks<br/>expected · in yard · at dock · leaving"]:::human
     OC --> S6["Cost and effectiveness<br/>ops leads only"]:::code
     S5 --> A1["Record gate-in · send to dock<br/>dock-in · unload start / end<br/>gate-out"]:::code
     S5 --> A3["Unexpected truck ·<br/>wrong dock → escalate"]:::alert
     S5 --> A2["Correct a step<br/>undo 2 min · late entry + reason"]:::code
-    S2 --> A4["Suggest best slot · Book<br/>Modify · Cancel (reason)<br/>suggest reserves nothing"]:::human
+    S2 --> A4["Suggest best slot · Book<br/>one option per start time<br/>Modify · Cancel (reason) · suggest reserves nothing"]:::human
     OC --> S7["Shipment page<br/>delivery and truck exit panel<br/>viewable handover code + tracking id"]:::human
     S7 --> A5["Mark delivered · truck left<br/>catch-up records missed steps<br/>as late entries, with a reason"]:::code
     S7 --> A6["Delete shipment (OPS, OPS_LEAD)<br/>typed id + reason · tombstone"]:::alert

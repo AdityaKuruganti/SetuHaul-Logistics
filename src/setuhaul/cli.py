@@ -95,7 +95,7 @@ def reset_db(url: str, clock: Clock | None = None, yes: bool = False) -> dict[st
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="setuhaul.cli")
     parser.add_argument("command", choices=["reset-db", "migrate", "seed", "run-checks", "generate-slots", "check-bookings", "sweeper", "relay", "create-user", "set-password", "serve", "price-book", "prune-traces", "check-invariants", "openapi"])
-    parser.add_argument("rest", nargs="*", help="price-book: `load <csv>` or `list`")
+    parser.add_argument("rest", nargs="*", help="price-book: `load <csv>`, `reset <csv> --yes` or `list`")
     parser.add_argument("--facility", default="all", help="generate-slots: facility id or 'all'")
     parser.add_argument("--from", dest="from_date", default=None, help="generate-slots: first local date (YYYY-MM-DD) or 'today' (each facility's local date)")
     parser.add_argument("--days", type=int, default=1, help="generate-slots: number of days")
@@ -251,6 +251,17 @@ def main(argv: list[str] | None = None) -> int:
             if args.rest[:1] == ["load"] and len(args.rest) == 2:
                 with engine.begin() as conn:
                     print("loaded price rows:", pb.load_csv(conn, args.rest[1]))
+            elif args.rest[:1] == ["reset"] and len(args.rest) == 2:
+                if not args.yes:
+                    print("refusing: price-book reset deletes ALL price rows; add --yes")
+                    return 2
+                from setuhaul.ledger import write_audit
+                with engine.begin() as conn:
+                    deleted, loaded = pb.reset_from_csv(conn, args.rest[1])
+                    write_audit(conn, SystemClock(), action="PRICE_BOOK_RESET", entity_type="price_book",
+                                entity_id="all", shipment_id=None, actor_type="SYSTEM", actor_ref="cli",
+                                after={"deleted": deleted, "loaded": loaded})
+                print(f"price book reset: deleted {deleted}, loaded {loaded}")
             elif args.rest[:1] == ["list"]:
                 with engine.connect() as conn:
                     for r in pb.list_prices(conn):
@@ -258,7 +269,7 @@ def main(argv: list[str] | None = None) -> int:
                               "per", r["per_quantity"], r["currency"], r["effective_from"].isoformat(),
                               r["effective_to"].isoformat() if r["effective_to"] else "open")
             else:
-                print("usage: price-book load <csv> | price-book list")
+                print("usage: price-book load <csv> | price-book reset <csv> --yes | price-book list")
                 return 2
         except Exception as exc:  # noqa: BLE001 - clean message for a bad file / an overlapping version
             print(f"error: {str(exc).splitlines()[0]}")
@@ -278,7 +289,11 @@ def main(argv: list[str] | None = None) -> int:
         engine.dispose()
     else:
         engine = create_engine(url)
-        print("seeded:", seed(engine, clock=SystemClock()))
+        clock = SystemClock()
+        print("seeded:", seed(engine, clock=clock))
+        # Seeded orders are not bookable until they have a current order check (ORDER_CHECK_MISSING otherwise).
+        # Idempotent: a new check row is written only when the outcome changed.
+        print("order checks:", run_all_checks(engine, clock))
         engine.dispose()
     return 0
 

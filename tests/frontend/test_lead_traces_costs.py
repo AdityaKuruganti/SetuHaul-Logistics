@@ -114,8 +114,9 @@ def test_costs_screen_has_kpi_tiles_component_bars_and_price_book(page, live_url
     lead_page(page, signed_in_page)
     page.goto(f"{live_url}/app/traces/costs.html")
     page.get_by_test_id("kpi-cost-per-order").wait_for()
-    for tid in ("kpi-llm-share", "kpi-ops-minutes", "kpi-automation", "kpi-escalations", "kpi-on-time"):
+    for tid in ("kpi-total-cost", "kpi-llm-share", "kpi-automation", "kpi-escalations", "kpi-on-time"):
         assert page.get_by_test_id(tid).is_visible()
+    assert page.get_by_test_id("kpi-ops-minutes").count() == 0
     page.goto(f"{live_url}/app/traces/prices.html")
     page.locator("#prices").wait_for()
     page.goto(f"{live_url}/app/traces/order.html?id={seeded['sid']}")

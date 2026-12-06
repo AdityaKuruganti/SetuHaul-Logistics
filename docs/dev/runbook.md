@@ -2,6 +2,29 @@
 
 For the people who run the system day to day. Deployment is in `deploy-runbook.md`. Commands run from the project root with the venv (`.venv\Scripts\python -m setuhaul.cli ...`); `--url` overrides `DATABASE_URL`.
 
+## URLs
+
+Live demo on AWS (ap-southeast-2, HTTPS through CloudFront). Base: https://d5jzqk9ugqqd9.cloudfront.net. If a later `terraform apply` recreates the distribution the domain changes; `terraform -chdir=infra/terraform output app_urls` prints the current ones. Local runs (`docker compose up`) use the same paths on http://localhost:8000.
+
+| Screen | Live URL | Who signs in |
+|---|---|---|
+| Ops console login | https://d5jzqk9ugqqd9.cloudfront.net/app/login | Ops user (e.g. `lead1`); passwords are kept outside the repo, never in this file |
+| Board | https://d5jzqk9ugqqd9.cloudfront.net/app/ops/board.html | Ops |
+| Shipment page | https://d5jzqk9ugqqd9.cloudfront.net/app/ops/shipment.html?id=SHP5001 (change the id) | Ops |
+| Escalations | https://d5jzqk9ugqqd9.cloudfront.net/app/ops/escalations.html | Ops |
+| Approvals | https://d5jzqk9ugqqd9.cloudfront.net/app/ops/approvals.html | Ops |
+| Gate and docks | https://d5jzqk9ugqqd9.cloudfront.net/app/ops/gate.html | Ops, gate / dock staff |
+| Dock timeline | https://d5jzqk9ugqqd9.cloudfront.net/app/ops/timeline.html | Ops |
+| Trace explorer | https://d5jzqk9ugqqd9.cloudfront.net/app/traces/ | OPS_LEAD |
+| Costs | https://d5jzqk9ugqqd9.cloudfront.net/app/traces/costs.html | OPS_LEAD |
+| Price book | https://d5jzqk9ugqqd9.cloudfront.net/app/traces/prices.html | OPS_LEAD |
+| Driver app (chat) | https://d5jzqk9ugqqd9.cloudfront.net/driver/ | Driver: handover code (from the shipment page) + truck number |
+| Customer tracking | https://d5jzqk9ugqqd9.cloudfront.net/app/track/ | Customer: tracking id (from the shipment page) |
+| API docs | https://d5jzqk9ugqqd9.cloudfront.net/api/docs | None |
+| Health / ready | https://d5jzqk9ugqqd9.cloudfront.net/healthz · https://d5jzqk9ugqqd9.cloudfront.net/readyz | None |
+
+The ALB DNS name answers 403 on purpose (it only serves requests coming through CloudFront).
+
 ## Start and stop
 | Task | Command |
 |---|---|
@@ -57,3 +80,26 @@ Nothing is confirmed to a driver or customer until ops confirms. A held window e
 - **Gate and priority cards.** The Gate and docks page shows the start and end time but not the slot count. The priority-move proposal cards show the start time only.
 - **Tests.** The sweeper test teardown logs a trace export error (tests only).
 - **Legacy UI.** The server-rendered UI in `src/setuhaul/web` is still in the repo; it is removed only after the user confirms.
+
+## Costs: real vs estimated
+
+The Costs screen shows currency USD and counts only real consumption cost: LLM tokens (Amazon Bedrock list price,
+usage units in `cost_units`, default LLM_INPUT_TOKENS and LLM_OUTPUT_TOKENS) plus the AWS infrastructure bill
+(INFRA_MONTH, allocated per active order). Ops time (OPS_MINUTES: an order waiting costs no money), notifications, API
+calls and other usage are NOT costs here: they are left out of totals, components, order costs, unpriced counts and
+budget alerts. A value shown as "≈ 12.34" with an "estimated" pill is the current month's AWS bill projected from
+month-to-date spend; a partly estimated total shows "incl. ≈X estimated". Each price row's note explains its source
+(Price book screen).
+
+Refresh the infrastructure cost (the real AWS bill, gross usage, excluding credits, tax and Amazon Bedrock, which is
+metered separately). Run on your machine with the AWS CLI signed in (Cost Explorer access):
+
+    python scripts/aws-infra-bill.py --base-url https://d5jzqk9ugqqd9.cloudfront.net --username lead1 --password-file <file>
+
+Add `--dry-run` to print without sending, `--months N` for more history. A closed month is an actual; the open month is
+a run-rate from month-to-date and stays estimated until it closes (run the script again next month). The password can
+also come from env `SETUHAUL_PASSWORD`. The endpoint is `PUT /api/v1/ops/costs/infra-bill/{month}` (OPS_LEAD).
+
+Replace every price (for example INR example rows by USD): `scripts/aws-task.sh price-book-reset` (or `.ps1`). This
+deletes ALL price rows and loads `config/price_book.usd.csv` in one transaction (rebuild the image first if the file
+changed). Re-run the infra-bill script afterwards, because the reset removes the INFRA_MONTH rows.

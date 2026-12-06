@@ -39,7 +39,7 @@ function run() {
     const unfit = new Set((tl.unfit_alerts || []).map((a) => a.shipment_id));
 
     const legend = h("p", { class: "legend", "aria-label": "Legend" },
-      ...[["free", "free"], ["held", "held"], ["requested", "requested"], ["confirmed", "booked"], ["progress", "in progress"], ["blocked", "blocked"]]
+      ...[["free", "free"], ["held", "held"], ["requested", "requested"], ["confirmed", "booked"], ["progress", "in progress"], ["done", "completed (unloaded)"], ["blocked", "blocked"]]
         .map(([c, t]) => h("span", { style: { background: `var(--${c})` } }, t)),
       h("span", { style: { border: "2px solid var(--err)" } }, "booking no longer fits (BOOKING_UNFIT)"));
     const banner = (tl.unfit_alerts || []).length

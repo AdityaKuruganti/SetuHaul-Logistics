@@ -38,7 +38,8 @@ def daily_llm_spec(engine: Engine, clock: Clock, settings: Settings) -> AlertSpe
     now = clock.now().astimezone(tz)
     day_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
     with engine.connect() as c:
-        rows = [u for u in R.load_priced_usage(c, settings, start=day_start, end=day_start + timedelta(days=1))
+        rows = [u for u in R.load_priced_usage(c, settings, start=day_start, end=day_start + timedelta(days=1),
+                                           cost_only=True)
                 if R.is_llm(u)]
     spend = sum((u.cost for u in rows if u.cost is not None), Decimal(0))
     if spend <= budget:

@@ -1,5 +1,5 @@
 """Dock timeline (B7 read model): per facility and local day, per dock: slots with claim state (free / held /
-requested / confirmed / in progress / blocked), one BAR per booking run spanning its slots, dock events, open
+requested / confirmed / in progress / completed / blocked), one BAR per booking run spanning its slots, dock events, open
 alerts (incl. BOOKING_UNFIT), the B6 facility schedule and priority-move proposals. Read-only."""
 from __future__ import annotations
 
@@ -15,7 +15,8 @@ from setuhaul.ops_views.common import open_alerts, rows
 from setuhaul.scheduling import facility_schedule, propose_priority_moves
 from setuhaul.tracing import start_span
 
-CLAIM_STATE = {"HELD": "held", "REQUESTED": "requested", "CONFIRMED": "confirmed", "IN_PROGRESS": "in_progress"}
+CLAIM_STATE = {"HELD": "held", "REQUESTED": "requested", "CONFIRMED": "confirmed", "IN_PROGRESS": "in_progress",
+               "COMPLETED": "completed"}
 PRIORITY_CODES = ("HIGH", "CRITICAL")
 
 
@@ -52,8 +53,12 @@ def dock_timeline(conn: Connection, facility_id: str, day: date, now: datetime, 
                    c.claim_id::text AS claim_row_id, c.booking_ref::text AS booking_ref, c.status AS claim_status,
                    c.shipment_id, c.run_index, c.run_length
             FROM appointment_slots s
-            LEFT JOIN capacity_claims c ON c.slot_id = s.slot_id
-                 AND c.status IN ('HELD','REQUESTED','CONFIRMED','IN_PROGRESS')
+            -- the active claim, else the latest COMPLETED one: an unloaded booking stays on the timeline for reference
+            LEFT JOIN LATERAL (
+                SELECT x.claim_id, x.booking_ref, x.status, x.shipment_id, x.run_index, x.run_length
+                FROM capacity_claims x
+                WHERE x.slot_id = s.slot_id AND x.status IN ('HELD','REQUESTED','CONFIRMED','IN_PROGRESS','COMPLETED')
+                ORDER BY (x.status = 'COMPLETED'), x.created_at DESC LIMIT 1) c ON true
             WHERE s.facility_id = :f AND s.slot_start_ts >= :a AND s.slot_start_ts < :b
             ORDER BY s.dock_id, s.slot_start_ts""", f=facility_id, a=start, b=end)
         prio = {r["shipment_id"]: r["priority_code"] for r in rows(

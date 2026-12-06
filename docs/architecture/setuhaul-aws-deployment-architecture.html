@@ -1,0 +1,554 @@
+<title>SetuHaul Architecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+/* Layout: three stacked views (functional → technical → network), each drawn as nested boxes that read top to bottom, then reference tables. */
+:root {
+  --bg: #f5f7f8;
+  --panel: #ffffff;
+  --fg: #16202a;
+  --muted: #5a6875;
+  --line: #c9d3db;
+  --accent: #0b6e8a;
+  --accent-soft: #e3f1f5;
+  --public: #fff6e5; --public-line: #e3b35c;
+  --private: #eef2fb; --private-line: #8ea3d4;
+  --edge: #f1ecfa; --edge-line: #a08bd1;
+  --human: #fff4dc; --human-line: #d9a441;
+  --code: #e6eefb; --code-line: #6f8fd0;
+  --llm: #f1ecfa; --llm-line: #9a82cf;
+  --data: #e5f4ea; --data-line: #5fae7c;
+  --ext: #eef0f2; --ext-line: #9aa5b0;
+  --danger: #b3261e; --danger-soft: #fbe9e7;
+  --ok: #1d7a46;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1418; --panel: #161d23; --fg: #e3e9ee; --muted: #93a2ae; --line: #2c3a45;
+    --accent: #4fb8d6; --accent-soft: #15303a;
+    --public: #2a2414; --public-line: #a7843f; --private: #161f33; --private-line: #5a72ab;
+    --edge: #221b33; --edge-line: #8a74c4;
+    --human: #2a2413; --human-line: #a7843f; --code: #162238; --code-line: #5a72ab;
+    --llm: #231c35; --llm-line: #8a74c4; --data: #142a1e; --data-line: #4f9a6c;
+    --ext: #1c232a; --ext-line: #5d6b78;
+    --danger: #f2827a; --danger-soft: #3a1a18; --ok: #5cc98a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1418; --panel: #161d23; --fg: #e3e9ee; --muted: #93a2ae; --line: #2c3a45;
+  --accent: #4fb8d6; --accent-soft: #15303a;
+  --public: #2a2414; --public-line: #a7843f; --private: #161f33; --private-line: #5a72ab;
+  --edge: #221b33; --edge-line: #8a74c4;
+  --human: #2a2413; --human-line: #a7843f; --code: #162238; --code-line: #5a72ab;
+  --llm: #231c35; --llm-line: #8a74c4; --data: #142a1e; --data-line: #4f9a6c;
+  --ext: #1c232a; --ext-line: #5d6b78;
+  --danger: #f2827a; --danger-soft: #3a1a18; --ok: #5cc98a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font: 15px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: .01em; }
+h1 { font-size: 2rem; line-height: 1.15; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; max-width: 70ch; }
+code, .mono { font-family: var(--font-mono); font-size: .86em; }
+.muted { color: var(--muted); }
+header { display: grid; gap: 8px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.chip { font: 500 .78rem var(--font-mono); border: 1px solid var(--line); background: var(--panel); border-radius: 4px; padding: 3px 8px; }
+nav.views { display: flex; flex-wrap: wrap; gap: 8px; }
+nav.views a { font: 600 .9rem var(--font-display); color: var(--accent); text-decoration: none; border: 1.5px solid var(--accent); border-radius: 6px; padding: 6px 14px; }
+nav.views a:hover, nav.views a:focus-visible { background: var(--accent-soft); outline: none; }
+
+.view { display: grid; gap: 22px; padding-top: 22px; border-top: 2px solid var(--fg); scroll-margin-top: 12px; }
+.view > .vhead { display: grid; gap: 6px; }
+.eyebrow { font: 600 .74rem var(--font-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+.view > .vhead h2 { font-size: 1.65rem; }
+section { display: grid; gap: 12px; min-width: 0; }
+
+/* legend */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .82rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid; display: inline-block; }
+
+/* boxes */
+.zone { border: 1.5px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 12px; min-width: 0; background: transparent; }
+.zone > .label, .tier > .label { font: 600 .74rem var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; }
+.zone > .label b { color: var(--fg); font-weight: 600; }
+.node { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; display: grid; gap: 3px; align-content: start; min-width: 0; }
+.node .t { font-weight: 600; }
+.node .d { font-size: .82rem; color: var(--muted); }
+.node .p { font: 500 .78rem var(--font-mono); color: var(--accent); overflow-wrap: anywhere; }
+.k-human { background: var(--human); border-color: var(--human-line); }
+.k-code { background: var(--code); border-color: var(--code-line); }
+.k-llm { background: var(--llm); border-color: var(--llm-line); }
+.k-data { background: var(--data); border-color: var(--data-line); }
+.k-ext { background: var(--ext); border-color: var(--ext-line); border-style: dashed; }
+.k-alert { background: var(--danger-soft); border-color: var(--danger); }
+.edge { background: var(--edge); border-color: var(--edge-line); }
+.region { border-style: dashed; }
+.vpc { border-color: var(--accent); }
+.tier { border-radius: 6px; padding: 12px; display: grid; gap: 10px; min-width: 0; }
+.tier.public { background: var(--public); border: 1px solid var(--public-line); }
+.tier.private { background: var(--private); border: 1px solid var(--private-line); }
+.row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.c2 { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.c3 { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.c4 { display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.c5 { display: grid; gap: 10px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.span-all { grid-column: 1 / -1; }
+.alb { border: 1.5px solid var(--accent); }
+.off { opacity: .6; border-style: dashed; }
+
+.hop { display: grid; grid-template-columns: 2px auto; justify-content: center; align-items: center; gap: 10px; padding: 6px 0; }
+.hop::before { content: ""; width: 2px; height: 30px; background: var(--accent); grid-row: 1; grid-column: 1; }
+.hop span { font: 500 .78rem var(--font-mono); color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 2px 8px; grid-column: 2; }
+
+/* flow chain */
+.chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.chain .node { flex: 1 1 150px; }
+.arrow { align-self: center; color: var(--accent); font: 600 1rem var(--font-mono); }
+.states { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.st { font: 600 .78rem var(--font-mono); border-radius: 4px; padding: 3px 8px; border: 1px solid var(--code-line); background: var(--code); }
+.st.ok { border-color: var(--ok); color: var(--ok); background: transparent; }
+.st.rel { border-color: var(--line); color: var(--muted); background: transparent; }
+
+/* steps */
+ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: s; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+ol.steps li::before { content: counter(s); font: 600 .9rem var(--font-mono); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 50%; width: 28px; height: 28px; display: grid; place-items: center; }
+ol.steps .who { font: 600 .72rem var(--font-mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+
+/* tables */
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .74rem var(--font-mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td code { white-space: nowrap; }
+.deny { color: var(--danger); font-weight: 600; }
+.allow { color: var(--ok); font-weight: 600; }
+ol.path { margin: 0; padding-left: 1.3rem; display: grid; gap: 6px; max-width: 75ch; }
+.grid2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+
+@media (max-width: 860px) {
+  .c4, .c5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .c3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  h1 { font-size: 1.6rem; }
+}
+@media (max-width: 460px) {
+  .c2, .c3, .c4, .c5 { grid-template-columns: 1fr; }
+  .arrow { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>SetuHaul architecture</h1>
+    <p class="muted">SetuHaul combines a delay-exception chatbot for truck drivers, a dock-capacity system that cannot double-book, an ops console and a read-only customer tracking portal. This page covers three views: what the system does, how it is built, and how it runs on AWS. As of 2026-12-06.</p>
+    <div class="facts">
+      <span class="chip">Python · FastAPI · LangGraph</span>
+      <span class="chip">PostgreSQL 16</span>
+      <span class="chip">Amazon Bedrock · Nova Pro</span>
+      <span class="chip">AWS ap-southeast-2</span>
+    </div>
+    <nav class="views" aria-label="Views">
+      <a href="#functional">Functional</a>
+      <a href="#technical">Technical</a>
+      <a href="#network">Network</a>
+    </nav>
+  </header>
+
+  <div class="legend" aria-label="Colour key">
+    <span><i style="background:var(--human);border-color:var(--human-line)"></i>People and screens</span>
+    <span><i style="background:var(--code);border-color:var(--code-line)"></i>Deterministic code</span>
+    <span><i style="background:var(--llm);border-color:var(--llm-line)"></i>LLM</span>
+    <span><i style="background:var(--data);border-color:var(--data-line)"></i>Data</span>
+    <span><i style="background:var(--ext);border-color:var(--ext-line)"></i>Upstream / external</span>
+    <span><i style="background:var(--danger-soft);border-color:var(--danger)"></i>Exceptions</span>
+  </div>
+
+  <!-- ===================================================== FUNCTIONAL -->
+  <div class="view" id="functional">
+    <div class="vhead">
+      <span class="eyebrow">View 1</span>
+      <h2>Functional architecture</h2>
+      <p class="muted">Who uses SetuHaul, what each part does, and where people make decisions. Code decides capacity, and ops confirms every booking.</p>
+    </div>
+
+    <section>
+      <h3>Actors and their channels</h3>
+      <div class="c5">
+        <div class="node k-ext"><span class="t">Planning system</span><span class="d">Creates orders and sets priority. Imported as JSON.</span></div>
+        <div class="node k-ext"><span class="t">Carrier dispatch</span><span class="d">Assigns driver and truck, reports departure. Imported as JSON.</span></div>
+        <div class="node k-human"><span class="t">Truck driver</span><span class="d">Driver chat. Signs in with a handover code and truck number. Each message shows who wrote it: you, the AI assistant, an automatic reply, ops or facility staff.</span></div>
+        <div class="node k-human"><span class="t">Ops and ops lead</span><span class="d">Ops console: board, queues, dock timeline (completed bookings shown for reference), takeover, delete</span></div>
+        <div class="node k-human"><span class="t">Customer</span><span class="d">Tracking portal: one order per tracking id, read-only</span></div>
+      </div>
+      <div class="c2">
+        <div class="node k-human"><span class="t">Gate and dock staff</span><span class="d">Gate and docks screen. Records the official facility stages.</span></div>
+        <div class="node k-code"><span class="t">Notifications</span><span class="d">The outbox sends driver chat messages and consignee emails (fake sender in this phase)</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Capability map</h3>
+      <div class="zone">
+        <div class="label"><b>SetuHaul platform</b><span>capabilities grouped by domain</span></div>
+        <div class="c4">
+          <div class="node k-code"><span class="t">Orders</span><span class="d">Planning and carrier import. Order checks (VALID / INVALID with reasons). Booking stays blocked until the order is valid with a driver and truck.</span></div>
+          <div class="node k-code"><span class="t">Pickups and ETA</span><span class="d">Pickup from the carrier feed, the driver chat or ops. ETA from the driver's report or the plan, with a confidence level. No GPS.</span></div>
+          <div class="node k-code"><span class="t">Dock capacity</span><span class="d">15-minute slots. A booking is a run of up to 8 slots on one dock. Feasibility, ranked suggestions (one per start time), holds, requests, waitlist.</span></div>
+          <div class="node k-llm"><span class="t">Driver assistant</span><span class="d">Understands free text, asks for missing facts, calls tools, explains options. Never invents availability or says "confirmed". A request for a person goes straight to ops, in code.</span></div>
+          <div class="node k-human"><span class="t">Ops decisions</span><span class="d">Confirm or reject, assign a dock, reroute, priority reschedule, handle escalations, take over a chat, hard delete</span></div>
+          <div class="node k-human"><span class="t">Facility stages</span><span class="d">Gate in, send to dock, dock in, unload start and end, gate out. Driver reports are stored beside them and never move a stage.</span></div>
+          <div class="node k-human"><span class="t">Customer tracking</span><span class="d">Shows the journey and confirmed windows only. No driver, truck, priority, chat or other orders.</span></div>
+          <div class="node k-code"><span class="t">Trace and cost</span><span class="d">One trace per shipment, usage events, a versioned price book, cost and effectiveness screens</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>An order from start to finish</h3>
+      <ol class="steps">
+        <li><div><span class="who">Planning</span><br>The order is imported with its priority. If priority is missing it defaults to NORMAL and is flagged <code>PRIORITY_DEFAULTED</code>.</div></li>
+        <li><div><span class="who">Carrier</span><br>Driver and truck are assigned. Order checks run, and an invalid order goes to escalation.</div></li>
+        <li><div><span class="who">Ops</span><br>The order shows as <b>Booking needed</b> on the board. Ops books the first dock slot from the ranked suggestions.</div></li>
+        <li><div><span class="who">Carrier, driver or ops</span><br>Pickup is recorded. The ETA is estimated and kept up to date.</div></li>
+        <li><div><span class="who">Driver</span><br>Reports a delay or breakdown in chat. The assistant checks booking risk and searches options. Showing options reserves nothing.</div></li>
+        <li><div><span class="who">Driver, then code</span><br>The driver picks an option, which becomes a 10-minute <b>hold</b>, then a booking <b>request</b>. Code checks the slot lock, the driver's daily cap of 8 slots, and the idempotency key.</div></li>
+        <li><div><span class="who">Ops</span><br>Ops confirms or rejects. Only now is the window "confirmed" to the driver or the customer.</div></li>
+        <li><div><span class="who">Gate and dock staff</span><br>They record gate in, dock in, unload and gate out. The slot is completed and freed for the waitlist.</div></li>
+      </ol>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <h3>Booking states</h3>
+        <div class="states">
+          <span class="st">HELD</span><span class="arrow">→</span>
+          <span class="st">REQUESTED</span><span class="arrow">→</span>
+          <span class="st ok">CONFIRMED</span><span class="arrow">→</span>
+          <span class="st">IN_PROGRESS</span><span class="arrow">→</span>
+          <span class="st ok">COMPLETED</span>
+        </div>
+        <p class="muted">States that release the slot:</p>
+        <div class="states">
+          <span class="st rel">EXPIRED</span><span class="st rel">RELEASED</span><span class="st rel">REJECTED</span><span class="st rel">CANCELLED</span><span class="st rel">NO_SHOW</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Rules the code enforces</h3>
+        <ul>
+          <li>Cancel defaults to a swap. Cancel-only needs an explicit YES, checked in code with a 5-minute token.</li>
+          <li>Priority reschedule is ops only, and the moved driver always gets a confirmed alternative in the same transaction.</li>
+          <li>A booking moves at most once per day. Inside 60 minutes or at the gate it needs a written reason.</li>
+          <li>A booking whose priority was defaulted is never moved for another load.</li>
+          <li>Hard delete is OPS or OPS_LEAD only. It needs the typed shipment id and a reason, and leaves a tombstone and an audit row.</li>
+          <li>The assistant may say a request was passed to ops only in a turn where that hand-off really happened.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h3>Who decides what</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Layer</th><th>Does</th><th>Never does</th></tr></thead>
+        <tbody>
+          <tr><td>Planning and carriers</td><td>Create the order, set priority, assign driver and truck</td><td>n/a (upstream)</td></tr>
+          <tr><td>Order checks</td><td>Validate every order and block booking until it is valid</td><td class="deny">Edit order data</td></tr>
+          <tr><td>Chatbot (LLM)</td><td>Read free text, ask for missing facts, pick tools, explain</td><td class="deny">Invent availability, say confirmed, cancel without YES</td></tr>
+          <tr><td>Guardrails and tools</td><td>Check schema and ownership, return typed idempotent results</td><td class="deny">Change outcomes</td></tr>
+          <tr><td>Feasibility, capacity, scheduling</td><td>Check compatibility and timing, make the atomic claim, rank options</td><td class="deny">Trust LLM output</td></tr>
+          <tr><td>PostgreSQL</td><td>Single source of truth, one active claim per slot</td><td class="deny">Allow conflicting commits</td></tr>
+          <tr><td>Ops team</td><td>Book, confirm, reject, assign dock, reroute, reschedule, handle escalations</td><td class="deny">Set priority or move a driver with no alternative</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <!-- ===================================================== TECHNICAL -->
+  <div class="view" id="technical">
+    <div class="vhead">
+      <span class="eyebrow">View 2</span>
+      <h2>Technical architecture</h2>
+      <p class="muted">Layers, modules and how one request moves through them. Every module lives under <code>src/setuhaul/</code>.</p>
+    </div>
+
+    <section>
+      <h3>Layered view</h3>
+      <div class="zone">
+        <div class="label"><b>Clients</b><span>three container images: api, web, driver</span></div>
+        <div class="c3">
+          <div class="node k-human"><span class="t">Ops console and portal</span><span class="d">Static ES modules served by Caddy (web image). The browser calls the API directly.</span><span class="p">frontend/ops · frontend/track · frontend/traces</span></div>
+          <div class="node k-human"><span class="t">Driver chat</span><span class="d">Gradio app (driver image). Calls the API server-side with a bearer session.</span><span class="p">/driver/</span></div>
+          <div class="node k-ext"><span class="t">Upstream imports</span><span class="d">Planning and carrier JSON through the ops import API, or the seed loader</span><span class="p">POST /api/v1/ops/import/*</span></div>
+        </div>
+      </div>
+      <div class="hop"><span>HTTPS JSON · /api/v1</span></div>
+      <div class="zone">
+        <div class="label"><b>API · FastAPI on uvicorn</b><span>api image</span></div>
+        <div class="chain">
+          <div class="node k-code"><span class="t">Bearer session</span><span class="d">Gradio's session header is turned into a cookie</span></div>
+          <span class="arrow">→</span>
+          <div class="node k-code"><span class="t">Request tracing</span><span class="d">traceparent, X-Request-ID, spans</span></div>
+          <span class="arrow">→</span>
+          <div class="node k-code"><span class="t">Origin check</span><span class="d">403 ORIGIN_REFUSED for a foreign origin</span></div>
+          <span class="arrow">→</span>
+          <div class="node k-code"><span class="t">Signed session</span><span class="d">Roles, CSRF token, revocation</span></div>
+          <span class="arrow">→</span>
+          <div class="node k-code"><span class="t">Routers</span><span class="d">auth · ops · driver · portal · traces · costs</span></div>
+        </div>
+      </div>
+      <div class="hop"><span>Python calls</span></div>
+      <div class="c2">
+        <div class="zone">
+          <div class="label"><b>Conversation layer</b><span>agent · agent_tools · llm · channel</span></div>
+          <div class="node k-llm"><span class="t">LangGraph agent</span><span class="d">Only the <code>agent</code> node calls the LLM. State is checkpointed in Postgres.</span></div>
+          <div class="node k-code"><span class="t">Business tools</span><span class="d">search_window_options · hold_window · request_booking · prepare_cancel · cancel_booking · confirm_pickup · record_eta_update · report_facility_status · escalate_to_ops …</span></div>
+          <div class="node k-code"><span class="t">LLM adapter</span><span class="d">Provider-agnostic: Bedrock Converse with amazon.nova-pro-v1:0 in AWS, OpenRouter locally. Optional Bedrock Guardrail.</span></div>
+        </div>
+        <div class="zone">
+          <div class="label"><b>Domain logic, plain code</b><span>no LLM in here</span></div>
+          <div class="node k-code"><span class="t">Capacity and slots</span><span class="d">capacity · slots · scheduling (ranking, suggest) · feasibility · waitlist</span></div>
+          <div class="node k-code"><span class="t">Orders and operations</span><span class="d">orders · pickups · eta · facility · ops · ops_views · portal · notify</span></div>
+          <div class="node k-code"><span class="t">Cross-cutting</span><span class="d">auth · hardening · traces · costs · repositories · seed</span></div>
+        </div>
+      </div>
+      <div class="hop"><span>SQLAlchemy Core · psycopg 3 · one transaction per claim</span></div>
+      <div class="zone">
+        <div class="label"><b>PostgreSQL 16 · system of record</b><span>Alembic migrations, head 0017</span></div>
+        <div class="c4">
+          <div class="node k-data"><span class="t">Operational</span><span class="d">shipments, facilities, docks, drivers, vehicles (supplied names kept)</span></div>
+          <div class="node k-data"><span class="t">Booking</span><span class="d">capacity_claims, waitlist_entries, order_checks, pickup_events, facility_events</span></div>
+          <div class="node k-data"><span class="t">Conversation and ops</span><span class="d">LangGraph checkpoints, escalations, outbox, audit_log, deleted_shipments</span></div>
+          <div class="node k-data"><span class="t">Access and metering</span><span class="d">ops_sessions, shipment_access_codes, order_tracking_ids, usage_events, price_book</span></div>
+        </div>
+      </div>
+      <div class="c2">
+        <div class="node k-code"><span class="t">Sweeper (background worker)</span><span class="d">Expires holds and cancel tokens, raises overdue alerts, offers freed slots to the waitlist, writes a heartbeat</span></div>
+        <div class="node k-code off"><span class="t">Outbox relay (optional, off)</span><span class="d">Delivers outbox notifications. Enabled with <code>enable_relay</code>.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Chatbot graph (LangGraph)</h3>
+      <p class="muted">Every driver message runs this graph with <code>shipment_id</code> as the trace id. The guards are code, and none of the nodes contains booking rules.</p>
+      <div class="chain">
+        <div class="node k-code"><span class="t">load_context</span><span class="d">Driver, shipment and booking. If ops has taken over, the message goes to <b>forward_to_ops</b>.</span></div>
+        <span class="arrow">→</span>
+        <div class="node k-code"><span class="t">input_guard</span><span class="d">Injection, safety and scope checks. A request for a person escalates to ops in code (E10), without the LLM.</span></div>
+        <span class="arrow">→</span>
+        <div class="node k-llm"><span class="t">agent</span><span class="d">LLM call on cleaned history (earlier hand-offs and escalation calls removed). Picks tools or drafts a reply.</span></div>
+        <span class="arrow">⇄</span>
+        <div class="node k-code"><span class="t">tool_guard → tools</span><span class="d">Schema and ownership checks, then deterministic tools. Results go back to the agent.</span></div>
+        <span class="arrow">→</span>
+        <div class="node k-code"><span class="t">output_guard</span><span class="d">Blocks "confirmed" claims, invented slots, false hand-off claims, promised calls, internal codes and other drivers. Trims a false "passed to ops" sentence. Retries the agent or escalates.</span></div>
+        <span class="arrow">→</span>
+        <div class="node k-human"><span class="t">respond</span><span class="d">Reply to the driver. <b>escalate</b> opens an ops case first.</span></div>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <h3>Why it cannot double-book</h3>
+        <ul>
+          <li>One database transaction per claim, with a fixed lock order: idempotency key, then the shipment row, then a driver advisory lock, then the slot rows.</li>
+          <li>The partial unique index <code>ux_active_claim_per_slot</code> allows one active claim per slot, so the database rejects a second.</li>
+          <li>The driver daily cap of 8 slots is checked inside the same locked path.</li>
+          <li>Ops commands use the same path. The integrity test fires N parallel holds and expects exactly 1 HELD.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Trace and meter</h3>
+        <ul>
+          <li><code>shipment_id</code> is the trace id through the API, graph runs, tool calls and notifications (OpenTelemetry spans).</li>
+          <li>Each LLM or tool call writes a <code>usage_events</code> row with tokens and timings only. No message text and no personal data.</li>
+          <li>Costs come from the versioned <code>price_book</code>, never from code. Ops leads see them on the Traces and Cost screens.</li>
+          <li>Timers and thresholds (hold TTL, alerts, caps) are configuration, not constants.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h3>Technology stack</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Concern</th><th>Choice</th></tr></thead>
+        <tbody>
+          <tr><td>Language and API</td><td>Python 3.14 · FastAPI · uvicorn · pydantic-settings</td></tr>
+          <tr><td>Agent</td><td>LangGraph 1.x with the Postgres checkpointer · langchain-core</td></tr>
+          <tr><td>LLM</td><td>Amazon Bedrock Converse with amazon.nova-pro-v1:0 (boto3, IAM task role) · OpenRouter locally (httpx)</td></tr>
+          <tr><td>Data</td><td>PostgreSQL 16 · SQLAlchemy Core · psycopg 3 · Alembic</td></tr>
+          <tr><td>Front ends</td><td>Plain ES modules and CSS served by Caddy · Gradio for the driver chat</td></tr>
+          <tr><td>Security</td><td>Signed sessions (itsdangerous) · CSRF token · origin check · login lockout · cryptography secret box for codes</td></tr>
+          <tr><td>Observability</td><td>OpenTelemetry · optional ADOT sidecar to X-Ray · CloudWatch Logs</td></tr>
+          <tr><td>Tests</td><td>pytest against real Postgres · Playwright browser tests · concurrency integrity gate · LLM scenario evals</td></tr>
+          <tr><td>Run and deploy</td><td>Docker Compose locally · Terraform on AWS (ECS Fargate, ALB, RDS, ECR, Secrets Manager, CloudFront) · image dependencies pinned in <code>constraints.txt</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <!-- ===================================================== NETWORK -->
+  <div class="view" id="network">
+    <div class="vhead">
+      <span class="eyebrow">View 3</span>
+      <h2>Network architecture</h2>
+      <p class="muted">The live AWS deployment, as defined in <code>infra/terraform</code>. Every request enters over HTTPS at CloudFront. Only CloudFront can reach the load balancer, and the app and database sit in private subnets. Everything runs on ECS Fargate; there are no EC2 instances.</p>
+      <div class="facts">
+        <span class="chip">Region ap-southeast-2 (Sydney)</span>
+        <span class="chip">VPC 10.20.0.0/16</span>
+        <span class="chip">2 Availability Zones</span>
+        <span class="chip">https://d5jzqk9ugqqd9.cloudfront.net</span>
+      </div>
+    </div>
+
+    <div aria-label="Network diagram from users to database">
+      <div class="zone">
+        <div class="label"><b>Internet · users</b><span>browser or phone</span></div>
+        <div class="c3">
+          <div class="node k-human"><span class="t">Ops and gate staff</span><span class="d">Ops console</span><span class="p">/app/ops/…</span></div>
+          <div class="node k-human"><span class="t">Customer</span><span class="d">Tracking portal, read-only</span><span class="p">/app/track/</span></div>
+          <div class="node k-human"><span class="t">Truck driver</span><span class="d">Driver chat (Gradio)</span><span class="p">/driver/</span></div>
+        </div>
+      </div>
+
+      <div class="hop"><span>HTTPS 443 · http:// gets a 301 to https</span></div>
+
+      <div class="zone edge">
+        <div class="label"><b>Amazon CloudFront · global edge</b><span>d5jzqk9ugqqd9.cloudfront.net</span></div>
+        <div class="row">
+          <div class="node"><span class="t">TLS termination</span><span class="d">Default *.cloudfront.net certificate, HTTP/2 and HTTP/3, IPv6, all edge locations. Switched on by <code>enable_cloudfront</code>.</span></div>
+          <div class="node"><span class="t">No caching</span><span class="d">CachingDisabled policy. Every request goes to the origin and forwards all viewer headers, including Host.</span></div>
+          <div class="node"><span class="t">Origin lock</span><span class="d">Adds a secret <code>X-Origin-Verify</code> header (random 40-character value kept in Terraform state)</span></div>
+        </div>
+      </div>
+
+      <div class="hop"><span>HTTP 80 to the ALB + X-Origin-Verify</span></div>
+
+      <div class="zone region">
+        <div class="label"><b>AWS region ap-southeast-2</b><span>Sydney</span></div>
+
+        <div class="zone vpc">
+          <div class="label"><b>VPC setuhaul-demo · 10.20.0.0/16</b><span>Internet gateway attached</span></div>
+
+          <div class="tier public">
+            <div class="label"><span>Public subnets</span><span class="mono">AZ a 10.20.0.0/24 · AZ b 10.20.1.0/24</span></div>
+            <div class="row">
+              <div class="node alb span-all">
+                <span class="t">Application Load Balancer (spans both AZs)</span>
+                <span class="d">HTTP listener on :80. Requests without the secret header get a fixed <span class="deny">403</span>, so the bare <code>…elb.amazonaws.com</code> address is refused. Idle timeout 300 s for Gradio streaming. Driver target group uses sticky sessions.</span>
+              </div>
+              <div class="node"><span class="t">NAT gateway + Elastic IP</span><span class="d">One, in AZ a (trial profile). All outbound traffic from the private subnets leaves through it.</span></div>
+              <div class="node"><span class="t">Internet gateway</span><span class="d">Route 0.0.0.0/0 for the public subnets</span></div>
+            </div>
+          </div>
+
+          <div class="hop"><span>Path rules → target groups (private IPs)</span></div>
+
+          <div class="tier private">
+            <div class="label"><span>Private subnets · ECS Fargate · no public IPs</span><span class="mono">AZ a 10.20.10.0/24 · AZ b 10.20.11.0/24</span></div>
+            <div class="c4">
+              <div class="node"><span class="t">web</span><span class="d">Caddy static frontend: ops console and portal</span><span class="p">:8000 · /app/*</span></div>
+              <div class="node"><span class="t">api</span><span class="d">FastAPI, LangGraph agent, capacity logic</span><span class="p">:8000 · /api/*, /readyz</span></div>
+              <div class="node"><span class="t">driver</span><span class="d">Gradio chat. Calls the api internally.</span><span class="p">:7860 · /driver/*</span></div>
+              <div class="node"><span class="t">sweeper</span><span class="d">Hold expiry and alerts worker. No inbound port.</span><span class="p">heartbeat file check</span></div>
+            </div>
+            <div class="row">
+              <div class="node"><span class="t">Cloud Map private DNS</span><span class="d">The driver container reaches the api inside the VPC without going back out through CloudFront</span><span class="p">api.setuhaul-demo.internal:8000</span></div>
+              <div class="node k-data"><span class="t">RDS PostgreSQL 16</span><span class="d">db.t4g.micro, single-AZ, not publicly accessible. Only the app security group can connect.</span><span class="p">:5432</span></div>
+              <div class="node"><span class="t">migrate task</span><span class="d">One-off Fargate task (Alembic, seed, price book, create-user). Uses the app security group.</span><span class="p">run on demand</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hop"><span>Outbound through the NAT gateway → regional AWS endpoints</span></div>
+
+        <div class="c4">
+          <div class="node k-llm"><span class="t">Amazon Bedrock Runtime</span><span class="d">Converse API, amazon.nova-pro-v1:0 (Nova Micro and Nova Lite were rejected). Called by the api task role, so there are no keys.</span></div>
+          <div class="node"><span class="t">Secrets Manager</span><span class="d">DATABASE_URL, SESSION_SECRET, SECRET_BOX_KEY, TRACKING_ID_SECRET (OpenRouter key only if that provider is used)</span></div>
+          <div class="node"><span class="t">ECR · CloudWatch Logs</span><span class="d">Image pulls, and container logs under /setuhaul/demo/*</span></div>
+          <div class="node off"><span class="t">Bedrock VPC endpoint</span><span class="d">Optional, currently off. Would keep Bedrock calls off the NAT gateway (about 8 USD a month per AZ).</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h3>Load balancer routing</h3>
+      <p class="muted">Each rule also requires the <code>X-Origin-Verify</code> header, so only CloudFront traffic matches.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Path</th><th>Target</th><th>Container port</th><th>Health check</th></tr></thead>
+        <tbody>
+          <tr><td><code>/api/*</code>, <code>/healthz</code>, <code>/readyz</code></td><td>api</td><td><code>8000</code></td><td><code>/readyz</code></td></tr>
+          <tr><td><code>/app</code>, <code>/app/*</code></td><td>web (Caddy)</td><td><code>8000</code></td><td><code>/app/healthz</code></td></tr>
+          <tr><td><code>/driver</code>, <code>/driver/*</code></td><td>driver (Gradio, sticky)</td><td><code>7860</code></td><td><code>/driver/healthz</code></td></tr>
+          <tr><td><code>/*</code> (anything else)</td><td>api (default_route)</td><td><code>8000</code></td><td>n/a</td></tr>
+          <tr><td>No secret header</td><td class="deny">Fixed 403</td><td>n/a</td><td>n/a</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h3>Security groups</h3>
+      <p class="muted">Inbound is allowed only from the group shown. Every group except the database's may go out to anywhere, which in practice means through the NAT gateway.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Group</th><th>Attached to</th><th>Inbound</th><th>From</th></tr></thead>
+        <tbody>
+          <tr><td><code>alb</code></td><td>Load balancer</td><td>TCP 80, 443</td><td>0.0.0.0/0 (<code>alb_ingress_cidrs</code>); the secret header does the real gating</td></tr>
+          <tr><td><code>web</code></td><td>web tasks</td><td>TCP 8000</td><td><code>alb</code> only</td></tr>
+          <tr><td><code>app</code></td><td>api, sweeper, migrate</td><td>TCP 8000</td><td><code>alb</code> and <code>driver</code></td></tr>
+          <tr><td><code>driver</code></td><td>driver tasks</td><td>TCP 7860</td><td><code>alb</code> only</td></tr>
+          <tr><td><code>db</code></td><td>RDS PostgreSQL</td><td>TCP 5432</td><td><code>app</code> only. web and driver cannot reach the database.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h3>One request end to end: a driver reports a delay</h3>
+      <ol class="path">
+        <li>The phone opens <code>https://…cloudfront.net/driver/</code>. TLS ends at the nearest CloudFront edge.</li>
+        <li>CloudFront forwards over HTTP to the ALB in Sydney and adds <code>X-Origin-Verify</code>.</li>
+        <li>The ALB matches <code>/driver/*</code> and sends the request to a driver task on port 7860 in a private subnet. Sticky sessions keep the Gradio session on one task.</li>
+        <li>The driver container calls <code>api.setuhaul-demo.internal:8000</code> through Cloud Map, so the call stays inside the VPC.</li>
+        <li>The api runs the LangGraph agent. It reads and writes PostgreSQL on 5432, and calls Bedrock Converse through the NAT gateway with its IAM task role.</li>
+        <li>The reply goes back through the ALB and CloudFront to the phone. <code>shipment_id</code> is the trace id at every hop.</li>
+      </ol>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <h3>Why sign-in works behind CloudFront</h3>
+        <ul>
+          <li>The ALB tells the app the request arrived over plain HTTP. In production the app never treats an http address as its own origin.</li>
+          <li>Terraform therefore adds <code>https://d5jzqk9ugqqd9.cloudfront.net</code> to the app's allowed origins, so console sign-ins and form posts pass the origin check.</li>
+          <li>Cookies are marked Secure, which is valid because the browser only ever talks HTTPS to CloudFront.</li>
+          <li><code>FORWARDED_ALLOW_IPS</code> is the VPC CIDR, so only the ALB and in-VPC callers can supply forwarded headers.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Trial profile vs production variant</h3>
+        <ul>
+          <li>NAT: one gateway now. Production uses one per AZ, so losing an AZ doesn't cut outbound traffic.</li>
+          <li>RDS: single-AZ db.t4g.micro now. Production uses Multi-AZ db.t4g.small with deletion protection and 14-day backups.</li>
+          <li>Tasks: 1 each now. Production runs 2 api, 2 web and 2 driver. The sweeper stays at 1 (single worker).</li>
+          <li>Domain: the CloudFront default name now. With your own domain, the alternative is an ACM certificate on the ALB.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>

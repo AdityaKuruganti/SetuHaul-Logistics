@@ -676,7 +676,8 @@ def slot_suggestions(shipment_id: str, request: Request, response: Response, lim
     response.headers["Cache-Control"] = "no-store"
     note_shipment(request.scope, shipment_id)
     with engine_of(request).connect() as conn:
-        found = suggest_slots(conn, shipment_id, clock_of(request).now(), settings_of(request), limit=limit)
+        found = suggest_slots(conn, shipment_id, clock_of(request).now(), settings_of(request), limit=limit,
+                              distinct_starts=True)  # one row per start time, on its best-ranked dock
     if not found:
         raise HTTPException(404, {"outcome": "SHIPMENT_NOT_FOUND"})
     return found
@@ -696,7 +697,8 @@ def slot_suggestions_by_order(order_reference: str, request: Request, response: 
         if len(ids) > 1:
             raise HTTPException(409, {"outcome": "ORDER_REFERENCE_AMBIGUOUS"})
         note_shipment(request.scope, ids[0])
-        found = suggest_slots(conn, ids[0], clock_of(request).now(), settings_of(request), limit=limit)
+        found = suggest_slots(conn, ids[0], clock_of(request).now(), settings_of(request), limit=limit,
+                              distinct_starts=True)
     if not found:
         raise HTTPException(404, {"outcome": "ORDER_NOT_FOUND"})
     return found

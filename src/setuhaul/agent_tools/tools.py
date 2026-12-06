@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import logging
 from datetime import timedelta
 
 from sqlalchemy import text
@@ -243,8 +244,9 @@ def search_window_options(ctx: ToolContext, args: S.SearchWindowOptionsIn) -> S.
             return _fail(S.SearchWindowOptionsOut, "ORDER_NOT_BOOKABLE", *gate, shipment_id=ship.shipment_id)
         after = max(args.after, now) if args.after else now
         # the SAME engine as the ops "Suggest best slot" button: the two can never disagree
+        # distinct_starts: the driver chooses a time (ops assigns the dock), so never list one time on several docks
         found = suggest_slots(conn, ship.shipment_id, now, ctx.settings, limit=ctx.settings.max_options_shown,
-                              after=after, before=args.before)
+                              after=after, before=args.before, distinct_starts=True)
     eta_point = C.local(found.get("eta_point"), ship.tz)
     slot_minutes = ctx.settings.slot_minutes_for(ship.facility_id)
     options = [C.option_out(
@@ -442,6 +444,7 @@ def report_facility_status(ctx: ToolContext, args: S.ReportFacilityStatusIn) -> 
                                      report_type=args.status, noted_at=C.local(when, ship.tz), dock_code=dock_code)
 
 
+log = logging.getLogger(__name__)
 _FACT_VALUE = re.compile(S.TOKEN_RE)
 
 
@@ -449,13 +452,15 @@ def escalate_to_ops(ctx: ToolContext, args: S.EscalateToOpsIn) -> S.EscalateToOp
     """Raises the hand-off. The record is built from DB state, never from free text: ops reads the conversation in the
     console (thread id + driver message ids)."""
     s = ctx.settings
-    bad = [f"facts.{k}" for k, v in args.facts.items()
-           if k not in s.escalation_fact_keys or (isinstance(v, str) and not _FACT_VALUE.fullmatch(v))]
-    bad += [f"options_tried.{i}" for i, o in enumerate(args.options_tried) if not o or not _FACT_VALUE.fullmatch(o)]
-    if len(args.options_tried) > s.escalation_max_options_tried:
-        bad.append("options_tried")
-    if bad:
-        return _schema_error(S.EscalateToOpsOut, *bad)
+    # A hand-off must never fail over optional extras: facts / options the model added that are not on the allow-list
+    # (or are free text) are dropped, so no free text reaches the record and the escalation still happens.
+    clean_facts = {k: v for k, v in args.facts.items()
+                   if k in s.escalation_fact_keys and not (isinstance(v, str) and not _FACT_VALUE.fullmatch(v))}
+    clean_tried = [o for o in args.options_tried if o and _FACT_VALUE.fullmatch(o)][: s.escalation_max_options_tried]
+    if len(clean_facts) != len(args.facts) or len(clean_tried) != len(args.options_tried):
+        log.info("escalate_to_ops: dropped %d fact(s) / %d option(s) not on the allow-list",
+                 len(args.facts) - len(clean_facts), len(args.options_tried) - len(clean_tried))
+    args = args.model_copy(update={"facts": clean_facts, "options_tried": clean_tried})
     with ctx.engine.connect() as conn:
         res = C.resolve_shipment(conn, ctx, args.shipment_id)
     ship = res.shipment

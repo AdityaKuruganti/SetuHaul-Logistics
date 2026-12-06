@@ -36,10 +36,9 @@ def test_no_options_returns_real_reason_codes(kit, two):
 def test_hold_claims_the_dock_named_in_the_option(kit, two):
     sid, other = two
     out = kit.call("search_window_options", sid)
-    start = out.options[0].window_start
-    same = [o for o in out.options if o.window_start == start]
-    assert len(same) >= 2, "world has 3 docks: several options share a start"
-    second = same[1]
+    # the driver sees one option per start time, each pinned to its best dock
+    assert len({o.window_start for o in out.options}) == len(out.options)
+    second = out.options[1]
     held = kit.call("hold_window", sid, {"option_id": second.option_id})
     assert held.outcome == "HELD"
     dock_id = decode_option_id(second.option_id)[2]
@@ -55,7 +54,7 @@ def test_tool_and_ops_engine_agree(kit, two):
     sid, _ = two
     out = kit.call("search_window_options", sid)
     with kit.e.connect() as conn:
-        found = suggest_slots(conn, sid, kit.c.now(), kit.s, limit=kit.s.max_options_shown)
+        found = suggest_slots(conn, sid, kit.c.now(), kit.s, limit=kit.s.max_options_shown, distinct_starts=True)
     assert [(o.dock, o.window_start, o.slot_count) for o in out.options] == [
         (o["dock_code"], o["window_start"].astimezone(o_tz := out.options[0].window_start.tzinfo), o["slot_count"])
         for o in found["options"]]

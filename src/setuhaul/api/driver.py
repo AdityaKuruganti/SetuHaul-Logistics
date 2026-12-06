@@ -191,5 +191,5 @@ def thread_messages(thread_id: str, request: Request, response: Response,
     with engine_of(request).connect() as conn:
         if not chat_view.thread_owned(conn, ds, thread_id):
             raise HTTPException(403, {"outcome": "FORBIDDEN"})
-        msgs = chat_view.messages(conn, thread_id)
+        msgs = chat_view.messages(conn, thread_id, fixed=chat_view.fixed_replies(settings_of(request)))
     return {"thread_id": thread_id, "messages": [_msg(x) for x in msgs]}

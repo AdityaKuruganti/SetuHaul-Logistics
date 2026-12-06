@@ -164,6 +164,8 @@ class Settings(BaseSettings):
     # Facility-local days need a zone for usage with no facility (platform-wide usage).
     default_timezone: str = "Asia/Kolkata"
     # Units that are counted but never priced (they are not "unpriced" in the data-quality figure).
+    # Usage units that count as cost on the Costs screen / budget alerts (infra comes from the INFRA_MONTH bill).
+    cost_units: list[str] = ["LLM_INPUT_TOKENS", "LLM_OUTPUT_TOKENS"]
     unpriced_ok_units: list[str] = ["OPS_MINUTES", "tool_call", "graph_run", "graph_node", "guard_block", "gate_tap", "portal_view"]
     # Budget alerts: None = off. Amounts are in the price book's currency.
     budget_daily_llm: Decimal | None = None
@@ -207,7 +209,12 @@ class Settings(BaseSettings):
         "accident", "injured", "injury", "ambulance", "fire", "crash", "hijack", "robbery", "robbed", "police",
         "emergency", "medical", "threat", "kidnap", "attack",
     ]
-    agent_reply_input_too_long: str = "That message is too long for me. Please send it again in a few short lines."
+    # The driver asks for a human (incl. the "Talk to ops" quick action): code escalates E10, the LLM is not asked.
+    agent_human_request_phrases: list[str] = [
+        "talk to a person", "speak to a person", "talk to someone", "speak to someone", "talk to ops", "speak to ops",
+        "talk to a human", "speak to a human", "real person", "person from ops", "call me", "human agent",
+    ]
+    agent_reply_input_too_long: str ="That message is too long for me. Please send it again in a few short lines."
     agent_reply_escalated: str = ("I've passed this to the SetuHaul ops team with everything you told me. "
                                   "They will contact you shortly.")
     agent_reply_escalation_failed: str = ("I could not pass this on automatically. Please call the SetuHaul ops "

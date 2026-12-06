@@ -2724,6 +2724,75 @@
         "title": "ImportSummaryOut",
         "type": "object"
       },
+      "InfraBill": {
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Amount"
+          },
+          "currency": {
+            "maxLength": 8,
+            "minLength": 3,
+            "title": "Currency",
+            "type": "string"
+          },
+          "is_estimate": {
+            "default": false,
+            "title": "Is Estimate",
+            "type": "boolean"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "title": "InfraBill",
+        "type": "object"
+      },
+      "InfraBillSaved": {
+        "additionalProperties": true,
+        "properties": {
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "outcome": {
+            "title": "Outcome",
+            "type": "string"
+          },
+          "price_id": {
+            "title": "Price Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "outcome",
+          "price_id",
+          "month"
+        ],
+        "title": "InfraBillSaved",
+        "type": "object"
+      },
       "Journey": {
         "description": "What a customer may see: only the allow-listed keys of `portal.read.ALLOWED`. Never driver, truck, priority,\nchat, escalations, notes, audit, staff or other orders. `window` is present only for a CONFIRMED booking.",
         "properties": {
@@ -3108,6 +3177,11 @@
             "title": "Effective From",
             "type": "string"
           },
+          "is_estimate": {
+            "default": false,
+            "title": "Is Estimate",
+            "type": "boolean"
+          },
           "model": {
             "anyOf": [
               {
@@ -3118,6 +3192,18 @@
               }
             ],
             "title": "Model"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
           },
           "per_quantity": {
             "anyOf": [
@@ -3185,6 +3271,18 @@
       "OrderCost": {
         "additionalProperties": true,
         "properties": {
+          "aws_share": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aws Share"
+          },
           "by_component": {
             "anyOf": [
               {
@@ -3223,6 +3321,17 @@
               }
             ],
             "title": "Total Cost"
+          },
+          "total_estimated_cost": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Estimated Cost"
           },
           "unpriced_rows": {
             "anyOf": [
@@ -3690,6 +3799,11 @@
             ],
             "title": "Id"
           },
+          "is_estimate": {
+            "default": false,
+            "title": "Is Estimate",
+            "type": "boolean"
+          },
           "model": {
             "anyOf": [
               {
@@ -3700,6 +3814,17 @@
               }
             ],
             "title": "Model"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
           },
           "per_quantity": {
             "title": "Per Quantity",
@@ -6915,6 +7040,88 @@
         ]
       }
     },
+    "/api/v1/ops/costs/infra-bill/{month}": {
+      "put": {
+        "description": "The AWS bill for one calendar month (YYYY-MM, in the default timezone, as `infra_allocation` reads months):\none INFRA_MONTH price row covering exactly that month, replacing any row there. One transaction, audited.",
+        "operationId": "put_infra_bill_api_v1_ops_costs_infra_bill__month__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "title": "Month",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InfraBill"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InfraBillSaved"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Role not in trace_cost_roles"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": [],
+            "csrfHeader": []
+          },
+          {
+            "bearerSession": []
+          }
+        ],
+        "summary": "Put Infra Bill",
+        "tags": [
+          "traces-costs"
+        ]
+      }
+    },
     "/api/v1/ops/costs/metrics": {
       "get": {
         "operationId": "cost_metrics_api_v1_ops_costs_metrics_get",
@@ -7272,7 +7479,7 @@
     },
     "/api/v1/ops/costs/summary": {
       "get": {
-        "description": "KPI tiles, cost by component, most expensive orders, infra allocation and the data-quality figure.",
+        "description": "KPI tiles, cost by component (LLM + AWS), most expensive orders, infra allocation and the data-quality figure.\nCost = LLM tokens (`settings.cost_units` rows only) + the AWS bill (INFRA_MONTH); ops time and other usage are not cost.",
         "operationId": "cost_summary_api_v1_ops_costs_summary_get",
         "parameters": [
           {

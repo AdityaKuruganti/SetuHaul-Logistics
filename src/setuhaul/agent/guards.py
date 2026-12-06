@@ -79,7 +79,7 @@ def collect_facts(node: Any, facts: dict[str, set[str]] | None = None) -> dict[s
     facts = facts if facts is not None else {"times": set(), "docks": set(), "statuses": set()}
     if isinstance(node, dict):
         for key, value in node.items():
-            if key == "dock_code" and isinstance(value, str):
+            if key in ("dock_code", "dock") and isinstance(value, str):  # `dock` is the option field, `dock_code` a booking's
                 facts["docks"].add(value.upper())
             elif key in ("status", "state") and isinstance(value, str):
                 facts["statuses"].add(value.upper())
@@ -137,13 +137,76 @@ _DOUBLE_NEGATIVE = re.compile(r"(?i)\b(?:not|isn'?t|never|no|nothing)\s+(?:not|n
 _CONFIRMED = re.compile(r"(?i)\b(?:confirmed|booked|all set|locked in)\b")
 _CANCELLED = re.compile(r"(?i)\bcancell?ed\b")
 _HELD = re.compile(r"(?i)\b(?:held|on hold|reserved|hold is|reservation is)\b")
-_OTHER_DRIVER = re.compile(r"(?i)\b(?:other|another|next|previous|earlier|different|first|second)\s+(?:driver|truck|trucker|vehicle)s?\b|\bDRV[-_ ]?\w*\d")
+_OTHER_DRIVER_PHRASE = re.compile(r"(?i)\b(?:other|another|next|previous|earlier|different|first|second)\s+(?:driver|truck|trucker|vehicle)s?\b")
+_DRIVER_ID = re.compile(r"(?i)\bDRV[-_ ]?\w*\d")
+_REASONING = [
+    re.compile(r"(?is)<\s*(thinking|thought|reasoning|reflection)\b[^>]*>.*?<\s*/\s*\1\s*>"),
+    re.compile(r"(?is)^\s*<\s*(?:thinking|thought|reasoning|reflection)\b[^>]*>.*\Z"),  # opened, never closed: all reasoning
+]
+# "passed / sent / escalated to ops", "ops will contact you": only true after escalate_to_ops returned ESCALATED this turn
+_CLAIMS_ESCALATED = re.compile(
+    r"(?i)\b(?:passed|handed|sent|forwarded|escalated|referred|raised|flagged|reported)\b[^.!?\n]{0,40}"
+    r"\b(?:ops|operations|dispatcher|supervisor)\b"
+    r"|\b(?:ops|operations)(?:\s+team)?\b[^.!?\n]{0,30}\b(?:will|shall|are going to)\s+(?:contact|call|reach|get back|follow up)"
+    r"|\bescalated\b")
+_NOT_ESCALATED = [
+    r"\b(?:if|can|could|may|might|would|should|want|wish|like|shall)\b[^.!?\n]{0,30}"
+    r"\b(?:pass|hand|send|forward|escalate|refer|raise|flag)\w*\b[^.!?\n]{0,40}\b(?:ops|operations|team)\b",
+    r"\b(?:not|never|nothing|haven'?t|have not|isn'?t|wasn'?t)\b[^.!?\n]{0,15}\b(?:passed|sent|forwarded|escalated|handed)\b",
+]
+# "I will escalate / I'll pass this to ops / let me forward it": a promise the code must see kept (escalate_to_ops)
+_PROMISE_SUBJECT = r"\b(?:I'?ll|I\s+will|I\s+am\s+going\s+to|I'?m\s+going\s+to|let\s+me|I\s+need\s+to|I\s+have\s+to|I\s+shall)\s+(?:now\s+|also\s+|need\s+to\s+)?"
+_PROMISES_ESCALATION = re.compile(
+    r"(?i)" + _PROMISE_SUBJECT + r"escalate\b"  # "I'll escalate this (to them / now)": no target needed
+    r"|" + _PROMISE_SUBJECT + r"(?:pass|forward|hand|send|refer|raise|notify|inform|contact|reach out to)\w*\b"
+    r"[^.!?\n]{0,50}\b(?:ops|operations|dispatcher|supervisor|them|the team)\b"
+    r"|\bwait\s+for\s+(?:their|the\s+ops|ops|operations|the\s+operations)\b[^.!?\n]{0,20}\b(?:response|reply|call|instructions|update)")
+
+# internal escalation / trigger codes and tool names must never reach the driver
+_INTERNAL_CODES = re.compile(r"\bE\d{1,2}\b|\bAGENT_UNRESOLVED\b|\b[a-z]+(?:_[a-z]+)+\(|\bescalate_to_ops\b|\btrigger_code\b")
+_SENTENCE = re.compile(r"[^.!?\n]+[.!?]*\s*|\n")
 
 
-def check_reply(reply: str, *, facts: dict[str, set[str]], driver_text: str) -> list[str]:
-    """Reason codes why this reply may not go out; empty means it passes."""
+def claims_escalation(text: str) -> bool:
+    return bool(_CLAIMS_ESCALATED.search(_strip(text, _NOT_ESCALATED)))
+
+
+def drop_false_escalation(text: str) -> str:
+    """Remove the sentences that say the request was passed to ops (used when no escalation happened this turn).
+    Small models copy that line from earlier hand-offs in the chat history; the rest of the reply is still valid."""
+    kept = [s for s in _SENTENCE.findall(text or "") if not claims_escalation(s)]
+    return re.sub(r"[ \t]+\n", "\n", "".join(kept)).strip()
+
+
+_STRAY_TAG = re.compile(r"(?i)<\s*/?\s*(?:thinking|thought|reasoning|reflection|answer|response)\b[^>]*>")
+
+
+def strip_reasoning(text: str) -> str:
+    """Remove model reasoning blocks (<thinking>...</thinking> and kin) so they are neither checked nor shown."""
+    out = text or ""
+    for pattern in _REASONING:
+        out = pattern.sub(" ", out)
+    return _STRAY_TAG.sub("", out).strip()
+
+
+def _norm_id(value: str) -> str:
+    return re.sub(r"[-_ ]", "", value).upper()
+
+
+def mentions_other_driver(text: str, own_driver_id: str | None = None) -> bool:
+    """Another-driver phrasing, or any DRV id other than the driver's own."""
+    if _OTHER_DRIVER_PHRASE.search(text):
+        return True
+    own = _norm_id(own_driver_id) if own_driver_id else None
+    return any(_norm_id(m.group(0)) != own for m in _DRIVER_ID.finditer(text))
+
+
+def check_reply(reply: str, *, facts: dict[str, set[str]], driver_text: str, driver_id: str | None = None,
+                escalated: bool = False) -> list[str]:
+    """Reason codes why this reply may not go out; empty means it passes. The driver's own id is not "another driver".
+    `escalated`: escalate_to_ops returned ESCALATED in this turn (only then may the reply say it was passed to ops)."""
     reasons: list[str] = []
-    text = (reply or "").strip()
+    text = strip_reasoning(reply or "")
     if not text:
         return ["EMPTY_REPLY"]
     statuses = facts["statuses"]
@@ -158,8 +221,15 @@ def check_reply(reply: str, *, facts: dict[str, set[str]], driver_text: str) -> 
         reasons.append("TIME_NOT_IN_TOOL_RESULTS")
     if docks_in(text) - {d.upper() for d in facts["docks"]} - docks_in(driver_text):
         reasons.append("DOCK_NOT_IN_TOOL_RESULTS")
-    if _OTHER_DRIVER.search(text):
+    if mentions_other_driver(text, driver_id):
         reasons.append("MENTIONS_ANOTHER_DRIVER")
+    # a booking request really is with ops (REQUESTED); otherwise only a real escalation this turn allows the claim
+    if not escalated and "REQUESTED" not in statuses and claims_escalation(text):
+        reasons.append("CLAIMS_ESCALATED_WITHOUT_ESCALATION")
+    if not escalated and _PROMISES_ESCALATION.search(text):
+        reasons.append("PROMISES_ESCALATION_WITHOUT_CALL")
+    if _INTERNAL_CODES.search(text):
+        reasons.append("SHOWS_INTERNAL_CODES")
     return reasons
 
 
@@ -171,4 +241,7 @@ REASON_TEXT = {
     "TIME_NOT_IN_TOOL_RESULTS": "You quoted a time that is not in any tool result. Use only times the tools returned.",
     "DOCK_NOT_IN_TOOL_RESULTS": "You quoted a dock that is not in any tool result. Use only docks the tools returned.",
     "MENTIONS_ANOTHER_DRIVER": "Do not mention or promise anything about another driver or truck.",
+    "CLAIMS_ESCALATED_WITHOUT_ESCALATION": "You said the request was passed to the ops team, but escalate_to_ops was not called in this turn. Do not say that; earlier hand-offs in the chat history do not apply to this message.",
+    "PROMISES_ESCALATION_WITHOUT_CALL": "You promised to pass this to the ops team but did not call escalate_to_ops. If operations must act, call escalate_to_ops now (choose the trigger code yourself) and then say it has been passed; otherwise do not promise it, ask instead.",
+    "SHOWS_INTERNAL_CODES": "Do not show internal codes (E4, E10, AGENT_UNRESOLVED) or tool names to the driver. Choose any code yourself; if the driver asks for a person, call escalate_to_ops with trigger_code E10.",
 }

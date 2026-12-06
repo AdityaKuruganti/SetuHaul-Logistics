@@ -16,8 +16,23 @@ from setuhaul.auth.handover import DriverSession
 from setuhaul.clock import Clock
 from setuhaul.config import Settings
 
-SENDER_LABEL = {"DRIVER": "You", "AGENT": "SetuHaul assistant", "OPERATIONS": "SetuHaul ops", "SYSTEM": "SetuHaul",
-                "WAREHOUSE": "Facility"}
+# Who wrote each message, in plain words for the driver: the AI, a fixed automatic text, or a person.
+SENDER_LABEL = {"DRIVER": "You", "AGENT": "SetuHaul assistant (AI)", "OPERATIONS": "SetuHaul ops (person)",
+                "SYSTEM": "SetuHaul (automatic)", "WAREHOUSE": "Facility staff (person)"}
+AGENT_FIXED_LABEL = "SetuHaul assistant (automatic)"  # a configured fixed reply, not written by the AI
+
+
+def fixed_replies(settings) -> frozenset[str]:
+    """The configured fixed replies the agent sends as-is (hand-off, failure, too long, takeover)."""
+    return frozenset(x.strip() for x in (settings.agent_reply_escalated, settings.agent_reply_escalation_failed,
+                                         settings.agent_reply_input_too_long, settings.driver_reply_takeover,
+                                         settings.driver_reply_failed, settings.driver_reply_busy))
+
+
+def _who(sender: str, text_: str, fixed: frozenset[str]) -> str:
+    if sender == "AGENT" and (text_ or "").strip() in fixed:
+        return AGENT_FIXED_LABEL
+    return SENDER_LABEL.get(sender, "SetuHaul")
 STATE_WORDS = {
     "NONE": "No booking yet",
     "HELD": "Held for you, not confirmed yet",
@@ -76,11 +91,12 @@ def thread_owned(conn: Connection, ds: DriverSession, thread_id: str) -> bool:
     return row is not None and row["driver_id"] == ds.driver_id and row["shipment_id"] == ds.shipment_id
 
 
-def messages(conn: Connection, thread_id: str, limit: int = 60) -> list[dict]:
+def messages(conn: Connection, thread_id: str, limit: int = 60, *, fixed: frozenset[str] = frozenset()) -> list[dict]:
+    """`fixed`: fixed_replies(settings), so a fixed agent reply is labelled automatic instead of AI."""
     rows = conn.execute(text(
         "SELECT chat_message_id, sender_type, message_text, message_ts FROM chat_messages WHERE thread_id = :t "
         "AND NOT is_duplicate ORDER BY message_ts DESC, (sender_type = 'DRIVER') ASC, chat_message_id DESC LIMIT :n"), {"t": thread_id, "n": limit}).mappings().all()
-    return [{"id": r["chat_message_id"], "sender": r["sender_type"], "who": SENDER_LABEL.get(r["sender_type"], "SetuHaul"),
+    return [{"id": r["chat_message_id"], "sender": r["sender_type"], "who": _who(r["sender_type"], r["message_text"], fixed),
              "text": r["message_text"], "ts": r["message_ts"], "mine": r["sender_type"] == "DRIVER"}
             for r in reversed(rows)]
 
@@ -130,7 +146,7 @@ def quick_actions(conn: Connection, clock: Clock, settings: Settings, ds: Driver
 def chat_view(engine_conn: Connection, clock: Clock, settings: Settings, ds: DriverSession,
               thread_id: str | None = None) -> ChatView:
     thread_id = thread_id or thread_for(engine_conn, ds)
-    msgs = messages(engine_conn, thread_id) if thread_id else []
+    msgs = messages(engine_conn, thread_id, fixed=fixed_replies(settings)) if thread_id else []
     card = booking_card(engine_conn, settings, ds)
     view = ChatView(thread_id, msgs, takeover_on(engine_conn, thread_id), card,
                     quick_actions(engine_conn, clock, settings, ds, card))

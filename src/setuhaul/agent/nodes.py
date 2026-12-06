@@ -34,6 +34,7 @@ from setuhaul.tracing import start_span
 
 log = logging.getLogger(__name__)
 SYSTEM_PROMPT = (Path(__file__).parent / "prompts" / "system.md").read_text(encoding="utf-8")
+CHECK_PREFIX = "[CHECK, not from the driver]"
 NO_SHIPMENT_TOOLS = {"get_driver_context", "escalate_to_ops"}  # work without a chosen load
 FACT_LISTS = ("times", "docks", "statuses")
 
@@ -220,6 +221,11 @@ class Nodes:
             return {"messages": [HumanMessage(content="[safety message passed to operations]")],
                     "escalation": {"trigger_code": "E5", "summary_code": "SAFETY_KEYWORD", "facts": {}},
                     "route": "escalate"}
+        if G.safety_hit(raw, self.s.agent_human_request_phrases):
+            self._guard_span("input", state, False, "HUMAN_REQUESTED")
+            return {"messages": [HumanMessage(content="[driver asked for a person: passed to operations]")],
+                    "escalation": {"trigger_code": "E10", "summary_code": "DRIVER_ASKED_FOR_PERSON", "facts": {}},
+                    "route": "escalate"}
         clean, flagged = G.neutralise(raw)
         self._guard_span("input", state, True, "INJECTION_MARKER_REMOVED" if flagged else None)
         return {"messages": [HumanMessage(content=clean or "[empty message]")], "route": "agent"}
@@ -251,16 +257,50 @@ class Nodes:
             span.set_attribute("guardrail_intervened", bool(result.guardrail_intervened))
             span_id = format(span.get_span_context().span_id, "016x")
             provider, model = safe_token(result.provider), safe_token(result.model)
-            for unit, qty in (("llm_input_tokens", result.usage.input_tokens), ("llm_output_tokens", result.usage.output_tokens)):
+            for unit, qty in (("LLM_INPUT_TOKENS", result.usage.input_tokens), ("LLM_OUTPUT_TOKENS", result.usage.output_tokens)):
                 self._meter(state, unit, qty, component="llm", provider=provider, model=model, node="agent",
                             retry=result.retries, span_id=span_id, finish_reason=safe_token(result.finish_reason))
         ai = result.message
         calls = [{**c, "id": c.get("id") or f"call_{uuid.uuid4().hex[:12]}"} for c in ai.tool_calls]
-        ai = AIMessage(content=ai.content, tool_calls=calls)
+        ai = AIMessage(content=G.strip_reasoning(str(ai.content or "")), tool_calls=calls)  # reasoning blocks never reach the guard or the driver
         return {"messages": [ai], "agent_iterations": iteration, "route": "tool_guard" if calls else "output_guard"}
 
+    def _clean_history(self, messages: list) -> list:
+        """Hide what a small model would copy into new replies: earlier turns that ended in the hand-off template,
+        earlier escalate_to_ops calls, drafts the output guard blocked and the [CHECK] notes about them. The current
+        turn is left alone."""
+        templates = {self.s.agent_reply_escalated.strip(), self.s.agent_reply_escalation_failed.strip()}
+        last_human = max((i for i, m in enumerate(messages) if isinstance(m, HumanMessage)
+                          and not str(m.content).startswith(CHECK_PREFIX)), default=len(messages))
+        out: list = []
+        esc_ids: set[str] = set()  # earlier escalate_to_ops calls: a model copies them into every later turn
+        for i, m in enumerate(messages):
+            if i >= last_human:
+                out.append(m)
+            elif isinstance(m, AIMessage) and any(c["name"] == "escalate_to_ops" for c in m.tool_calls):
+                esc_ids |= {c["id"] for c in m.tool_calls if c["name"] == "escalate_to_ops"}
+                rest = [c for c in m.tool_calls if c["name"] != "escalate_to_ops"]
+                if rest or str(m.content).strip():
+                    out.append(AIMessage(content=m.content, tool_calls=rest))
+            elif isinstance(m, ToolMessage) and m.tool_call_id in esc_ids:
+                continue
+            elif isinstance(m, HumanMessage) and str(m.content).startswith(CHECK_PREFIX):
+                if out and isinstance(out[-1], AIMessage) and not out[-1].tool_calls:
+                    out.pop()  # the blocked draft this note was about
+            elif isinstance(m, AIMessage) and not m.tool_calls and str(m.content).strip() in templates:
+                # Drop the whole handed-off turn (driver message, tool exchange, drafts): ops owns it now. A marker or
+                # the template left in place is copied by the model into every later turn.
+                while out:
+                    gone = out.pop()
+                    if isinstance(gone, HumanMessage) and not str(gone.content).startswith(CHECK_PREFIX):
+                        break
+                continue
+            else:
+                out.append(m)
+        return out
+
     def _llm_messages(self, state: AgentState) -> list:
-        history = list(state.get("messages") or [])[-self.s.agent_history_messages:]
+        history = self._clean_history(list(state.get("messages") or []))[-self.s.agent_history_messages:]
         while history and not isinstance(history[0], HumanMessage):  # never start in the middle of a tool exchange
             history.pop(0)
         context = json.dumps(state.get("context") or {}, default=str, separators=(",", ":"))
@@ -414,20 +454,33 @@ class Nodes:
 
     # ------------------------------------------------------------------------------------ output_guard
     def output_guard(self, state: AgentState) -> dict[str, Any]:
-        reply = str(state["messages"][-1].content or "")
+        reply = G.strip_reasoning(str(state["messages"][-1].content or ""))
         facts = G.merge_facts(state.get("snapshot_facts"), state.get("turn_facts"))
-        reasons = G.check_reply(reply, facts=facts, driver_text=state["driver_text"])
+        escalated = any(t.get("tool") == "escalate_to_ops" and t.get("outcome") == "ESCALATED"
+                        for t in (state.get("tool_log") or []))
+        if not escalated and "REQUESTED" not in facts["statuses"]:
+            trimmed = G.drop_false_escalation(reply)
+            reply = trimmed or reply  # all of it was the false hand-off line: leave it for the check to block
+        reasons = G.check_reply(reply, facts=facts, driver_text=state["driver_text"], driver_id=state.get("driver_id"),
+                                escalated=escalated)
         if not reasons:
             self._guard_span("output", state, True)
             return {"reply": reply.strip(), "route": "respond"}
         self._guard_span("output", state, False, reasons[0])
         fails = state.get("guard_fails", 0) + 1
+        log.info("output_guard blocked shipment=%s attempt=%d reasons=%s searched=%s", state.get("shipment_id"), fails,
+                 ",".join(reasons), any(t.get("tool") == "search_window_options" for t in (state.get("tool_log") or [])))
         if fails > self.s.agent_output_guard_retries:
             return {"guard_fails": fails, "route": "escalate",
-                    "escalation": {"trigger_code": "AGENT_UNRESOLVED", "summary_code": "OUTPUT_GUARD", "facts": {}}}
+                    "escalation": {"trigger_code": "AGENT_UNRESOLVED", "summary_code": "OUTPUT_GUARD",
+                                   "facts": {"reason_code": reasons[0]}}}
         note = " ".join(G.REASON_TEXT[r] for r in reasons)
+        searched = any(t.get("tool") == "search_window_options" for t in (state.get("tool_log") or []))
+        if not searched and {"TIME_NOT_IN_TOOL_RESULTS", "DOCK_NOT_IN_TOOL_RESULTS"} & set(reasons):
+            note += (" Options from earlier messages are out of date: call search_window_options now and quote only "
+                     "the options it returns.")
         return {"guard_fails": fails, "route": "agent",
-                "messages": [HumanMessage(content=f"[CHECK, not from the driver] Your last reply was blocked. {note} "
+                "messages": [HumanMessage(content=f"{CHECK_PREFIX} Your last reply was blocked. {note} "
                                                   "Write the reply again using only facts from the tool results.")]}
 
     # ------------------------------------------------------------------------------------ respond

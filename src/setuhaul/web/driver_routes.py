@@ -91,7 +91,8 @@ def thread_messages(thread_id: str, request: Request, ds: DriverSession = Depend
     with engine_of(request).connect() as conn:
         if not chat_view.thread_owned(conn, ds, thread_id):
             raise HTTPException(403, "That conversation is not yours.")
-        view = chat_view.ChatView(thread_id, chat_view.messages(conn, thread_id))
+        view = chat_view.ChatView(thread_id, chat_view.messages(
+            conn, thread_id, fixed=chat_view.fixed_replies(settings_of(request))))
     return render(request, "_chat_messages.html", _ctx(request, view=view))
 
 

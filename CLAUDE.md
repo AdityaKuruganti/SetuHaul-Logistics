@@ -34,6 +34,8 @@ Design comes only from the brief and the data package. Decisions in these docs w
 - **Customer portal** is read-only, scoped to the user's own customer, shows only confirmed windows, and never exposes driver, truck, priority, chat, escalations or other customers' orders.
 - **Trace and meter from day one:** pass `shipment_id` as the trace id through every component, graph run, tool call and notification; emit spans and `usage_events`. Prices live in the versioned `price_book`, never in code. No message text or personal data in usage events.
 - **Timers and thresholds** (hold TTL, alerts, gaps, expiries) are proposals to confirm with the client: make them configuration, not constants. Values are in the detailed doc's "Proposed defaults".
+- **Hard delete of a shipment:** OPS and OPS_LEAD only; the typed shipment id and a written reason are required; one transaction frees its slots and removes its rows; a tombstone stops the seed loader from re-creating it; the audit row is kept.
+- **Driver daily slot cap** (`driver_daily_slot_cap`, default 8 slots per driver per facility-local day; 0 or none = off) is enforced in code inside the locked claim path, never by the LLM.
 
 ## Keeping docs in sync
 

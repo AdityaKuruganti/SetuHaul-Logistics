@@ -80,9 +80,11 @@ def _no_window_reasons(conn: Connection, bundle, eta, now: datetime, settings: S
 
 
 def suggest_slots(conn: Connection, shipment_id: str, now: datetime, settings: Settings, *, limit: int = 5,
-                  after: datetime | None = None, before: datetime | None = None) -> dict[str, Any]:
+                  after: datetime | None = None, before: datetime | None = None,
+                  distinct_starts: bool = False) -> dict[str, Any]:
     """{"shipment_id", "feasible": bool, "options": [...], "reasons": [...], "eta_*"}; None when the shipment is unknown.
-    Reads only."""
+    Reads only. distinct_starts: keep only the best-ranked dock per start time (the driver picks a time, ops the dock),
+    so the options are different times instead of one time on several docks."""
     with start_span("scheduling.suggest_slots", shipment_id=shipment_id) as span:
         _ship, gate_reasons = order_gate(conn, shipment_id, lock=False)
         if _ship is None:
@@ -102,6 +104,9 @@ def suggest_slots(conn: Connection, shipment_id: str, now: datetime, settings: S
             pairs.append((bundle.shipment, w))
             over[(shipment_id, w.facility_id, w.window_start, w.dock_id)] = overlap_into_next(conn, run, bundle.shipment, settings)
         everything = rank_pairs(pairs, settings, overlap_min=over, limit=len(pairs), docks=bundle.docks)
+        if distinct_starts:  # ranked order is kept, so the first one seen per start is its best dock
+            seen: set = set()
+            everything = [r for r in everything if not (r.window.window_start in seen or seen.add(r.window.window_start))]
         earliest = min((r.window.window_start for r in everything if r.fit_tier == everything[0].fit_tier), default=None)
         least_idle = min((r.idle_tail_min for r in everything), default=0)
         options = []

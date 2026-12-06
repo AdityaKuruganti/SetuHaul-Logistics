@@ -365,6 +365,8 @@ def test_budget_alerts_fire_once_per_day_and_per_order_and_stay_off_without_a_th
         price(conn, "LLM_INPUT_TOKENS", D("3.00"), D(1_000_000), provider="op", model="bm", frm=datetime(2030, 1, 1, tzinfo=UTC))
         use(conn, day, sids[0], "LLM_INPUT_TOKENS", 1_000_000, provider="op", model="bm")  # 3.00
         use(conn, day, sids[1], "LLM_INPUT_TOKENS", 500_000, provider="op", model="bm")  # 1.50
+        price(conn, "OPS_MINUTES", D("600"), D(60), frm=datetime(2030, 1, 1, tzinfo=UTC))
+        use(conn, day, sids[1], "OPS_MINUTES", 60)  # 600 of ops time: not a cost, must not trigger ORDER_COST_HIGH
     clock = FakeClock(day + timedelta(hours=3))
     off = Settings()  # no thresholds set: the alerts are off
     run_once(eng, clock, off, jobs=["budget_alerts"])

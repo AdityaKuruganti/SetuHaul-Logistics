@@ -445,8 +445,10 @@ class CostSummary(Model):
 class OrderCost(Model):
     shipment_id: str
     usage: list[Row] = []
+    aws_share: dict[str, Any] | None = None  # the order's allocated AWS infrastructure share
     by_component: dict[str, Any] | None = None
     total_cost: str | None = None
+    total_estimated_cost: str | None = None
     unpriced_rows: int | None = None
     requests: list[Row] = []
     request_total_ms: Any = None
@@ -464,6 +466,8 @@ class PriceRow(Model):
     effective_from: datetime
     effective_to: datetime | None = None
     current: bool = False  # true when this version is in force now
+    is_estimate: bool = False  # an assumed rate, not a published price or an actual bill
+    note: str | None = None
 
 
 class PriceList(Model):
@@ -473,6 +477,12 @@ class PriceList(Model):
 class PriceAdded(Model):
     outcome: str
     price_id: int
+
+
+class InfraBillSaved(Model):
+    outcome: str
+    price_id: int
+    month: str
 
 
 class Customer(Model):

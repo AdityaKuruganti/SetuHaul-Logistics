@@ -258,3 +258,173 @@ def test_guard_still_blocks_positive_claims_without_a_booking(reply):
 def test_guard_allows_a_confirmed_claim_backed_by_a_confirmed_booking():
     facts = {"times": set(), "docks": set(), "statuses": {"CONFIRMED"}}
     assert G.check_reply("Your window is booked.", facts=facts, driver_text="") == []
+
+
+# ------------------------------------------------------------------------------------------------ guards: B47 live regression
+def test_collect_facts_reads_the_dock_of_a_search_option():
+    f = G.collect_facts({"options": [{"dock": "D2", "window_start": "2026-12-05T09:15:00+05:30"}]})
+    assert f["docks"] == {"D2"} and f["times"] == {"09:15"}
+    assert G.check_reply("Dock D2 at 09:15 AM.", facts=f, driver_text="") == []
+    assert G.check_reply("Dock D3 at 09:15.", facts=f, driver_text="") == ["DOCK_NOT_IN_TOOL_RESULTS"]
+
+
+@pytest.mark.parametrize("raw,clean", [
+    ("<thinking>DRV999 is confirmed at 23:00</thinking>\n\nHello.", "Hello."),
+    ("<Thinking>x</Thinking> Hi <reasoning>y</reasoning>there", "Hi  there"),
+    ("<thinking>never closed, DRV999 booked", ""),
+    ("Hello </thinking> there", "Hello  there"),
+])
+def test_strip_reasoning(raw, clean):
+    assert G.strip_reasoning(raw) == clean
+
+
+def test_reasoning_block_is_not_checked_by_the_output_guard():
+    reply = "<thinking>I will say it is confirmed at 23:59 for DRV999 at dock D9</thinking> Pick one of the options."
+    assert G.check_reply(reply, facts=_NO_FACTS, driver_text="", driver_id="DRV031") == []
+    assert G.check_reply("<thinking>only thoughts</thinking>", facts=_NO_FACTS, driver_text="") == ["EMPTY_REPLY"]
+
+
+def test_own_driver_id_is_not_another_driver_but_others_still_are():
+    ok = "Hello DRV031, your load is ready."
+    assert G.check_reply(ok, facts=_NO_FACTS, driver_text="", driver_id="DRV031") == []
+    assert G.check_reply("Hello DRV-031.", facts=_NO_FACTS, driver_text="", driver_id="drv031") == []
+    assert G.check_reply(ok, facts=_NO_FACTS, driver_text="") == ["MENTIONS_ANOTHER_DRIVER"]  # id unknown: stay strict
+    assert G.check_reply("DRV032 is ahead of you.", facts=_NO_FACTS, driver_text="", driver_id="DRV031") == ["MENTIONS_ANOTHER_DRIVER"]
+    assert G.check_reply("DRV031 and DRV032 are here.", facts=_NO_FACTS, driver_text="", driver_id="DRV031") == ["MENTIONS_ANOTHER_DRIVER"]
+    assert G.check_reply("Another driver took it.", facts=_NO_FACTS, driver_text="", driver_id="DRV031") == ["MENTIONS_ANOTHER_DRIVER"]
+
+
+def _no_facts(**extra):
+    f = {"times": set(), "docks": set(), "statuses": set()}
+    for k, v in extra.items():
+        f[k] = set(v)
+    return f
+
+
+@pytest.mark.parametrize("reply", [
+    "Here are the options. I've passed this to the SetuHaul ops team with everything you told me.",
+    "I have escalated this. The ops team will contact you shortly.",
+    "Operations will get back to you soon.",
+    "I've forwarded your request to the dispatcher.",
+])
+def test_claims_passed_to_ops_without_escalation_is_blocked(reply):
+    reasons = G.check_reply(reply, facts=_no_facts(), driver_text="give me slots")
+    assert "CLAIMS_ESCALATED_WITHOUT_ESCALATION" in reasons
+
+
+def test_claims_passed_to_ops_allowed_after_real_escalation_or_booking_request():
+    reply = "I've passed this to the SetuHaul ops team. They will contact you shortly."
+    assert "CLAIMS_ESCALATED_WITHOUT_ESCALATION" not in G.check_reply(
+        reply, facts=_no_facts(), driver_text="I need a person", escalated=True)
+    sent = "Your booking request has been sent to the ops team for confirmation."
+    assert "CLAIMS_ESCALATED_WITHOUT_ESCALATION" not in G.check_reply(
+        sent, facts=_no_facts(statuses={"REQUESTED"}), driver_text="book option 1")
+
+
+@pytest.mark.parametrize("reply", [
+    "Which option would you like? If you prefer, I can pass this to the ops team.",
+    "Nothing has been sent to ops yet. Pick an option to request it.",
+    "Here are the available windows on dock D1.",
+])
+def test_offers_or_negations_of_escalation_pass(reply):
+    reasons = G.check_reply(reply, facts=_no_facts(docks={"D1"}), driver_text="slots")
+    assert "CLAIMS_ESCALATED_WITHOUT_ESCALATION" not in reasons
+
+
+def test_drop_false_escalation_keeps_the_options():
+    reply = ("Here are the available slots:\n1. Dock D1, 20:45 to 21:45\n2. Dock D2, 20:45 to 21:45\n"
+             "Which one would you like to book? I've passed this to the SetuHaul ops team with everything you told me. "
+             "They will contact you shortly.")
+    out = G.drop_false_escalation(reply)
+    assert "Dock D1" in out and "Which one would you like to book?" in out
+    assert "passed this" not in out and not G.claims_escalation(out)
+
+
+def test_drop_false_escalation_of_only_the_handoff_line_is_empty():
+    assert G.drop_false_escalation("I've passed this to the SetuHaul ops team with everything you told me.") == ""
+
+
+@pytest.mark.parametrize("reply", [
+    "Which code would you like? E4: no feasible window, E10: asked for a person.",
+    "I will use AGENT_UNRESOLVED for this.",
+    "Calling escalate_to_ops now.",
+])
+def test_internal_codes_are_blocked(reply):
+    assert "SHOWS_INTERNAL_CODES" in G.check_reply(reply, facts=_no_facts(), driver_text="talk to ops")
+
+
+def test_history_hides_handoff_templates_blocked_drafts_and_check_notes():
+    from types import SimpleNamespace
+    from setuhaul.agent.nodes import CHECK_PREFIX, Nodes
+    s = Settings()
+    me = SimpleNamespace(s=s)
+    msgs = [HumanMessage(content="show me slots"), AIMessage(content="bad draft 06:00"),
+            HumanMessage(content=f"{CHECK_PREFIX} Your last reply was blocked."), AIMessage(content="bad draft again"),
+            AIMessage(content=s.agent_reply_escalated),
+            HumanMessage(content="hi"), AIMessage(content="Hello!"),
+            HumanMessage(content="show me other slots"), AIMessage(content="draft now"),
+            HumanMessage(content=f"{CHECK_PREFIX} current-turn note")]
+    out = Nodes._clean_history(me, msgs)
+    texts = [str(m.content) for m in out]
+    assert s.agent_reply_escalated not in texts and "bad draft 06:00" not in texts
+    assert not any(t.startswith(CHECK_PREFIX) for t in texts[:3])
+    assert texts[:2] == ["hi", "Hello!"]  # the handed-off turn is gone whole: nothing unanswered, nothing to copy
+    assert texts[-3:] == ["show me other slots", "draft now", f"{CHECK_PREFIX} current-turn note"]  # current turn untouched
+
+
+def test_history_hides_earlier_escalate_calls_so_the_model_does_not_copy_them():
+    from types import SimpleNamespace
+    from langchain_core.messages import ToolMessage
+    from setuhaul.agent.nodes import Nodes
+    s = Settings()
+    me = SimpleNamespace(s=s)
+    def turn(text, k):
+        return [HumanMessage(content=text),
+                AIMessage(content="", tool_calls=[{"id": f"e{k}", "name": "escalate_to_ops", "args": {"trigger_code": "E4"}}]),
+                ToolMessage(content='{"outcome":"ESCALATED"}', tool_call_id=f"e{k}", name="escalate_to_ops"),
+                AIMessage(content=s.agent_reply_escalated)]
+    mixed = [HumanMessage(content="late 1h"),
+             AIMessage(content="", tool_calls=[{"id": "r1", "name": "record_eta_update", "args": {}},
+                                               {"id": "e9", "name": "escalate_to_ops", "args": {}}]),
+             ToolMessage(content="{}", tool_call_id="r1", name="record_eta_update"),
+             ToolMessage(content="{}", tool_call_id="e9", name="escalate_to_ops"),
+             AIMessage(content="ETA updated.")]
+    out = Nodes._clean_history(me, turn("give me slots", 1) + turn("other slots", 2) + mixed
+                               + [HumanMessage(content="give me slots after 7:30 pm")])
+    names = [c["name"] for m in out if isinstance(m, AIMessage) for c in m.tool_calls]
+    assert names == ["record_eta_update"]  # escalate calls gone, other calls kept
+    assert [m.tool_call_id for m in out if isinstance(m, ToolMessage)] == ["r1"]  # results stay paired with calls
+    assert [str(m.content) for m in out if isinstance(m, HumanMessage)] == ["late 1h", "give me slots after 7:30 pm"]
+
+
+@pytest.mark.parametrize("reply", [
+    "No slots are free. I'll escalate this issue to the operations team now.",
+    "I will escalate this to the operations team to find a feasible window.",
+    "I need to escalate this to the operations team for further assistance.",
+    "Let me pass this to ops.",
+    "I recommend reaching out to the operations team. I'll escalate this issue to them now.",
+    "It seems there was an issue checking the order. Please wait for their response.",
+])
+def test_promising_escalation_without_calling_the_tool_is_blocked(reply):
+    assert "PROMISES_ESCALATION_WITHOUT_CALL" in G.check_reply(reply, facts=_no_facts(), driver_text="slots")
+
+
+@pytest.mark.parametrize("reply,escalated", [
+    ("Do you want me to pass this to the ops team?", False),
+    ("If you need further assistance, I can escalate this to the operations team.", False),
+    ("I've passed this to the ops team. I will also notify ops of your new ETA.", True),
+])
+def test_offers_and_kept_promises_pass(reply, escalated):
+    assert "PROMISES_ESCALATION_WITHOUT_CALL" not in G.check_reply(
+        reply, facts=_no_facts(), driver_text="slots", escalated=escalated)
+
+
+def test_driver_chat_labels_who_answered():
+    from setuhaul.channel import view as V
+    s = Settings()
+    fixed = V.fixed_replies(s)
+    assert V._who("AGENT", "Here are 3 slots.", fixed) == "SetuHaul assistant (AI)"
+    assert V._who("AGENT", s.agent_reply_escalated, fixed) == "SetuHaul assistant (automatic)"
+    assert V._who("OPERATIONS", "Go to dock 3", fixed) == "SetuHaul ops (person)"
+    assert V._who("SYSTEM", "Your booking is confirmed.", fixed) == "SetuHaul (automatic)"
+    assert V._who("DRIVER", "hi", fixed) == "You"

@@ -1,0 +1,42 @@
+{"t": "2026-12-07T12:35:34.223201+00:00", "kind": "ops.login", "ms": 125.5, "status": 200, "actor": "ops2"}
+{"t": "2026-12-07T12:35:34.258518+00:00", "kind": "ops.login", "ms": 244.1, "status": 200, "actor": "ops1"}
+{"t": "2026-12-07T12:35:34.374059+00:00", "kind": "ops.gate", "ms": 72.2, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:35:44.343383+00:00", "kind": "ops.list_approvals", "ms": 10013.5, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:35:44.390078+00:00", "kind": "ops.list_approvals", "ms": 10015.7, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:35:44.989943+00:00", "kind": "ops.gate", "ms": 646.3, "status": 200, "actor": "ops1", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:35:48.755378+00:00", "kind": "ops.gate", "ms": 773.0, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:35:56.994009+00:00", "kind": "ops.list_approvals", "ms": 10012.8, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:35:57.171374+00:00", "kind": "ops.gate", "ms": 177.0, "status": 200, "actor": "ops2", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:35:58.763865+00:00", "kind": "ops.list_approvals", "ms": 10008.3, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:35:59.110663+00:00", "kind": "ops.gate", "ms": 41.1, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:36:09.121179+00:00", "kind": "ops.list_approvals", "ms": 10010.3, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:36:11.156576+00:00", "kind": "ops.list_approvals", "ms": 10011.2, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:36:11.545716+00:00", "kind": "ops.gate", "ms": 388.9, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:36:13.499813+00:00", "kind": "ops.gate", "ms": 162.5, "status": 200, "actor": "ops1", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:36:20.768356+00:00", "kind": "ops.list_approvals", "ms": 10013.1, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:36:21.087621+00:00", "kind": "ops.gate", "ms": 319.1, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:36:23.226913+00:00", "kind": "ops.gate", "ms": 502.9, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:36:23.508931+00:00", "kind": "ops.list_approvals", "ms": 10008.9, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:36:33.236059+00:00", "kind": "ops.list_approvals", "ms": 10008.9, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:36:36.008979+00:00", "kind": "ops.list_approvals", "ms": 10014.3, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:36:36.620763+00:00", "kind": "ops.gate", "ms": 611.5, "status": 200, "actor": "ops1", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:36:39.166601+00:00", "kind": "ops.gate", "ms": 282.7, "status": 200, "actor": "ops1", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:36:44.411079+00:00", "kind": "ops.list_approvals", "ms": 10011.2, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:36:44.718680+00:00", "kind": "ops.gate", "ms": 307.2, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:36:46.495332+00:00", "kind": "ops.gate", "ms": 370.6, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:36:49.175135+00:00", "kind": "ops.list_approvals", "ms": 10008.2, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:36:56.503921+00:00", "kind": "ops.list_approvals", "ms": 10008.4, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:37:01.750004+00:00", "kind": "ops.list_approvals", "ms": 10010.3, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:37:02.371628+00:00", "kind": "ops.gate", "ms": 621.3, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:37:04.027969+00:00", "kind": "ops.gate", "ms": 541.5, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:37:09.291681+00:00", "kind": "ops.list_approvals", "ms": 10018.1, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:37:10.081659+00:00", "kind": "ops.gate", "ms": 789.8, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:37:12.776667+00:00", "kind": "ops.gate", "ms": 449.1, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:37:14.033844+00:00", "kind": "ops.list_approvals", "ms": 10005.6, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:37:22.781064+00:00", "kind": "ops.list_approvals", "ms": 10004.2, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:37:26.935545+00:00", "kind": "ops.list_approvals", "ms": 10011.4, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:37:27.877063+00:00", "kind": "ops.gate", "ms": 941.3, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:37:30.775509+00:00", "kind": "ops.gate", "ms": 887.7, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:37:33.922399+00:00", "kind": "ops.list_approvals", "ms": 10021.7, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:37:34.885580+00:00", "kind": "ops.gate", "ms": 962.8, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:37:40.790353+00:00", "kind": "ops.list_approvals", "ms": 10014.5, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}

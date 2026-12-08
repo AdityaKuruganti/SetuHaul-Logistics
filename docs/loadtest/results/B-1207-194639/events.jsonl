@@ -1,0 +1,594 @@
+{"t": "2026-12-07T14:17:22.295262+00:00", "event": "run_start", "label": "B", "orders": 100, "drivers": 100, "customers": 100, "ops": 0, "llm": "openrouter"}
+{"t": "2026-12-07T14:17:22.302010+00:00", "event": "customers_start", "count": 100}
+{"t": "2026-12-07T14:17:22.326767+00:00", "event": "ops_start", "users": 0}
+{"t": "2026-12-07T14:17:22.326898+00:00", "event": "ops_stop"}
+{"t": "2026-12-07T14:17:25.277580+00:00", "event": "portal_seen", "shipment_id": "LTB120719463032", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:25.331873+00:00", "event": "portal_seen", "shipment_id": "LTB120719463099", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:25.373769+00:00", "event": "portal_seen", "shipment_id": "LTB120719463015", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:25.450025+00:00", "event": "portal_seen", "shipment_id": "LTB120719463063", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:25.482385+00:00", "event": "portal_seen", "shipment_id": "LTB120719463077", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:25.501143+00:00", "event": "portal_seen", "shipment_id": "LTB120719463017", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:25.679926+00:00", "event": "milestone", "shipment_id": "LTB120719463052", "step": "signed_in"}
+{"t": "2026-12-07T14:17:25.732184+00:00", "event": "portal_seen", "shipment_id": "LTB120719463034", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:25.937864+00:00", "event": "portal_seen", "shipment_id": "LTB120719463003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:25.985933+00:00", "event": "portal_seen", "shipment_id": "LTB120719463061", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:26.096919+00:00", "event": "milestone", "shipment_id": "LTB120719463097", "step": "signed_in"}
+{"t": "2026-12-07T14:17:26.317272+00:00", "event": "portal_seen", "shipment_id": "LTB120719463012", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:26.340996+00:00", "event": "portal_seen", "shipment_id": "LTB120719463092", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:26.361353+00:00", "event": "milestone", "shipment_id": "LTB120719463008", "step": "signed_in"}
+{"t": "2026-12-07T14:17:26.606939+00:00", "event": "milestone", "shipment_id": "LTB120719463042", "step": "signed_in"}
+{"t": "2026-12-07T14:17:26.833742+00:00", "event": "milestone", "shipment_id": "LTB120719463091", "step": "signed_in"}
+{"t": "2026-12-07T14:17:26.904522+00:00", "event": "portal_seen", "shipment_id": "LTB120719463013", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:27.137086+00:00", "event": "milestone", "shipment_id": "LTB120719463043", "step": "signed_in"}
+{"t": "2026-12-07T14:17:27.362103+00:00", "event": "milestone", "shipment_id": "LTB120719463022", "step": "signed_in"}
+{"t": "2026-12-07T14:17:27.625051+00:00", "event": "milestone", "shipment_id": "LTB120719463027", "step": "signed_in"}
+{"t": "2026-12-07T14:17:27.918352+00:00", "event": "milestone", "shipment_id": "LTB120719463033", "step": "signed_in"}
+{"t": "2026-12-07T14:17:28.005408+00:00", "event": "portal_seen", "shipment_id": "LTB120719463018", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:28.125572+00:00", "event": "portal_seen", "shipment_id": "LTB120719463027", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:28.151424+00:00", "event": "portal_seen", "shipment_id": "LTB120719463009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:28.221330+00:00", "event": "portal_seen", "shipment_id": "LTB120719463021", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:28.306414+00:00", "event": "portal_seen", "shipment_id": "LTB120719463044", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:28.327285+00:00", "event": "portal_seen", "shipment_id": "LTB120719463083", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:28.344392+00:00", "event": "milestone", "shipment_id": "LTB120719463039", "step": "signed_in"}
+{"t": "2026-12-07T14:17:28.352796+00:00", "event": "portal_seen", "shipment_id": "LTB120719463098", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:28.642410+00:00", "event": "milestone", "shipment_id": "LTB120719463067", "step": "signed_in"}
+{"t": "2026-12-07T14:17:28.783125+00:00", "event": "portal_seen", "shipment_id": "LTB120719463065", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:28.866109+00:00", "event": "milestone", "shipment_id": "LTB120719463031", "step": "signed_in"}
+{"t": "2026-12-07T14:17:29.362698+00:00", "event": "portal_seen", "shipment_id": "LTB120719463030", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:29.449601+00:00", "event": "portal_seen", "shipment_id": "LTB120719463055", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:29.490504+00:00", "event": "milestone", "shipment_id": "LTB120719463024", "step": "signed_in"}
+{"t": "2026-12-07T14:17:29.641658+00:00", "event": "portal_seen", "shipment_id": "LTB120719463057", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:29.764822+00:00", "event": "portal_seen", "shipment_id": "LTB120719463048", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:29.821372+00:00", "event": "milestone", "shipment_id": "LTB120719463022", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:30.084513+00:00", "event": "milestone", "shipment_id": "LTB120719463021", "step": "signed_in"}
+{"t": "2026-12-07T14:17:30.333348+00:00", "event": "milestone", "shipment_id": "LTB120719463002", "step": "signed_in"}
+{"t": "2026-12-07T14:17:30.369957+00:00", "event": "portal_seen", "shipment_id": "LTB120719463081", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:30.585737+00:00", "event": "milestone", "shipment_id": "LTB120719463094", "step": "signed_in"}
+{"t": "2026-12-07T14:17:30.747852+00:00", "event": "portal_seen", "shipment_id": "LTB120719463074", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:30.777870+00:00", "event": "portal_seen", "shipment_id": "LTB120719463014", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:30.819800+00:00", "event": "portal_seen", "shipment_id": "LTB120719463068", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:30.922302+00:00", "event": "milestone", "shipment_id": "LTB120719463016", "step": "signed_in"}
+{"t": "2026-12-07T14:17:31.201087+00:00", "event": "milestone", "shipment_id": "LTB120719463044", "step": "signed_in"}
+{"t": "2026-12-07T14:17:31.575685+00:00", "event": "portal_seen", "shipment_id": "LTB120719463064", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:31.685580+00:00", "event": "portal_seen", "shipment_id": "LTB120719463024", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:32.223138+00:00", "event": "milestone", "shipment_id": "LTB120719463008", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:32.275641+00:00", "event": "portal_seen", "shipment_id": "LTB120719463028", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:32.520475+00:00", "event": "portal_seen", "shipment_id": "LTB120719463054", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:32.538431+00:00", "event": "portal_seen", "shipment_id": "LTB120719463093", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:32.870656+00:00", "event": "portal_seen", "shipment_id": "LTB120719463087", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:32.909162+00:00", "event": "milestone", "shipment_id": "LTB120719463042", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:33.060542+00:00", "event": "portal_seen", "shipment_id": "LTB120719463000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:33.132471+00:00", "event": "milestone", "shipment_id": "LTB120719463097", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:33.172334+00:00", "event": "portal_seen", "shipment_id": "LTB120719463052", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:33.363585+00:00", "event": "milestone", "shipment_id": "LTB120719463033", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:33.437954+00:00", "event": "portal_seen", "shipment_id": "LTB120719463033", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:33.458896+00:00", "event": "milestone", "shipment_id": "LTB120719463069", "step": "signed_in"}
+{"t": "2026-12-07T14:17:33.548234+00:00", "event": "milestone", "shipment_id": "LTB120719463021", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:33.593925+00:00", "event": "milestone", "shipment_id": "LTB120719463052", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:33.731922+00:00", "event": "milestone", "shipment_id": "LTB120719463016", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:33.815968+00:00", "event": "milestone", "shipment_id": "LTB120719463098", "step": "signed_in"}
+{"t": "2026-12-07T14:17:33.985843+00:00", "event": "portal_seen", "shipment_id": "LTB120719463066", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:34.019352+00:00", "event": "portal_seen", "shipment_id": "LTB120719463067", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:34.251342+00:00", "event": "milestone", "shipment_id": "LTB120719463085", "step": "signed_in"}
+{"t": "2026-12-07T14:17:34.282856+00:00", "event": "milestone", "shipment_id": "LTB120719463024", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:34.311864+00:00", "event": "portal_seen", "shipment_id": "LTB120719463059", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:34.334386+00:00", "event": "portal_seen", "shipment_id": "LTB120719463053", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:34.380206+00:00", "event": "portal_seen", "shipment_id": "LTB120719463070", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:34.384258+00:00", "event": "portal_seen", "shipment_id": "LTB120719463020", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:34.644282+00:00", "event": "milestone", "shipment_id": "LTB120719463064", "step": "signed_in"}
+{"t": "2026-12-07T14:17:34.773514+00:00", "event": "portal_seen", "shipment_id": "LTB120719463062", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:34.777421+00:00", "event": "portal_seen", "shipment_id": "LTB120719463002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:34.887163+00:00", "event": "milestone", "shipment_id": "LTB120719463094", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:35.196199+00:00", "event": "milestone", "shipment_id": "LTB120719463025", "step": "signed_in"}
+{"t": "2026-12-07T14:17:35.454111+00:00", "event": "portal_seen", "shipment_id": "LTB120719463088", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:35.818511+00:00", "event": "milestone", "shipment_id": "LTB120719463043", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:36.082112+00:00", "event": "portal_seen", "shipment_id": "LTB120719463082", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:36.095762+00:00", "event": "portal_seen", "shipment_id": "LTB120719463071", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:36.155300+00:00", "event": "milestone", "shipment_id": "LTB120719463039", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:36.248236+00:00", "event": "portal_seen", "shipment_id": "LTB120719463038", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:36.268747+00:00", "event": "milestone", "shipment_id": "LTB120719463091", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:36.324410+00:00", "event": "portal_seen", "shipment_id": "LTB120719463047", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:36.440107+00:00", "event": "portal_seen", "shipment_id": "LTB120719463080", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:36.474563+00:00", "event": "milestone", "shipment_id": "LTB120719463006", "step": "signed_in"}
+{"t": "2026-12-07T14:17:36.502172+00:00", "event": "portal_seen", "shipment_id": "LTB120719463019", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:36.544706+00:00", "event": "milestone", "shipment_id": "LTB120719463027", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:36.712757+00:00", "event": "portal_seen", "shipment_id": "LTB120719463089", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:36.851719+00:00", "event": "milestone", "shipment_id": "LTB120719463031", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:37.248872+00:00", "event": "portal_seen", "shipment_id": "LTB120719463079", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:37.382501+00:00", "event": "milestone", "shipment_id": "LTB120719463056", "step": "signed_in"}
+{"t": "2026-12-07T14:17:37.454359+00:00", "event": "portal_seen", "shipment_id": "LTB120719463022", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:37.483364+00:00", "event": "milestone", "shipment_id": "LTB120719463069", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:38.026503+00:00", "event": "milestone", "shipment_id": "LTB120719463067", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:38.295285+00:00", "event": "milestone", "shipment_id": "LTB120719463082", "step": "signed_in"}
+{"t": "2026-12-07T14:17:38.630285+00:00", "event": "portal_seen", "shipment_id": "LTB120719463040", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:38.643790+00:00", "event": "portal_seen", "shipment_id": "LTB120719463069", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:38.727529+00:00", "event": "portal_seen", "shipment_id": "LTB120719463031", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:38.873923+00:00", "event": "portal_seen", "shipment_id": "LTB120719463008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:39.045541+00:00", "event": "portal_seen", "shipment_id": "LTB120719463026", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:39.125138+00:00", "event": "milestone", "shipment_id": "LTB120719463073", "step": "signed_in"}
+{"t": "2026-12-07T14:17:39.189799+00:00", "event": "portal_seen", "shipment_id": "LTB120719463036", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:39.410654+00:00", "event": "milestone", "shipment_id": "LTB120719463002", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:39.476065+00:00", "event": "portal_seen", "shipment_id": "LTB120719463007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:39.563719+00:00", "event": "milestone", "shipment_id": "LTB120719463071", "step": "signed_in"}
+{"t": "2026-12-07T14:17:39.580112+00:00", "event": "milestone", "shipment_id": "LTB120719463044", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:39.794046+00:00", "event": "milestone", "shipment_id": "LTB120719463025", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:40.047471+00:00", "event": "milestone", "shipment_id": "LTB120719463038", "step": "signed_in"}
+{"t": "2026-12-07T14:17:40.216815+00:00", "event": "portal_seen", "shipment_id": "LTB120719463051", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:40.229538+00:00", "event": "portal_seen", "shipment_id": "LTB120719463039", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:40.325841+00:00", "event": "milestone", "shipment_id": "LTB120719463085", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:40.448681+00:00", "event": "milestone", "shipment_id": "LTB120719463046", "step": "signed_in"}
+{"t": "2026-12-07T14:17:40.476194+00:00", "event": "portal_seen", "shipment_id": "LTB120719463085", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:40.804313+00:00", "event": "milestone", "shipment_id": "LTB120719463041", "step": "signed_in"}
+{"t": "2026-12-07T14:17:40.904433+00:00", "event": "portal_seen", "shipment_id": "LTB120719463073", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:40.938845+00:00", "event": "portal_seen", "shipment_id": "LTB120719463004", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:41.083058+00:00", "event": "portal_seen", "shipment_id": "LTB120719463090", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:41.491849+00:00", "event": "milestone", "shipment_id": "LTB120719463010", "step": "signed_in"}
+{"t": "2026-12-07T14:17:41.973581+00:00", "event": "portal_seen", "shipment_id": "LTB120719463025", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:42.344837+00:00", "event": "portal_seen", "shipment_id": "LTB120719463056", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:42.622940+00:00", "event": "milestone", "shipment_id": "LTB120719463063", "step": "signed_in"}
+{"t": "2026-12-07T14:17:42.823795+00:00", "event": "portal_seen", "shipment_id": "LTB120719463078", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:43.154956+00:00", "event": "portal_seen", "shipment_id": "LTB120719463086", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:43.195761+00:00", "event": "portal_seen", "shipment_id": "LTB120719463072", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:43.298585+00:00", "event": "portal_seen", "shipment_id": "LTB120719463045", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:43.365813+00:00", "event": "milestone", "shipment_id": "LTB120719463006", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:43.435628+00:00", "event": "milestone", "shipment_id": "LTB120719463060", "step": "signed_in"}
+{"t": "2026-12-07T14:17:43.506382+00:00", "event": "milestone", "shipment_id": "LTB120719463098", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:43.579487+00:00", "event": "portal_seen", "shipment_id": "LTB120719463005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:43.878750+00:00", "event": "portal_seen", "shipment_id": "LTB120719463095", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:43.995254+00:00", "event": "portal_seen", "shipment_id": "LTB120719463041", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:44.144289+00:00", "event": "milestone", "shipment_id": "LTB120719463020", "step": "signed_in"}
+{"t": "2026-12-07T14:17:44.144575+00:00", "event": "milestone", "shipment_id": "LTB120719463064", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:44.167916+00:00", "event": "portal_seen", "shipment_id": "LTB120719463058", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:44.215408+00:00", "event": "milestone", "shipment_id": "LTB120719463056", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:44.719537+00:00", "event": "milestone", "shipment_id": "LTB120719463093", "step": "signed_in"}
+{"t": "2026-12-07T14:17:44.884801+00:00", "event": "milestone", "shipment_id": "LTB120719463038", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:45.042813+00:00", "event": "portal_seen", "shipment_id": "LTB120719463097", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:45.303787+00:00", "event": "milestone", "shipment_id": "LTB120719463050", "step": "signed_in"}
+{"t": "2026-12-07T14:17:45.427539+00:00", "event": "portal_seen", "shipment_id": "LTB120719463050", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:45.521465+00:00", "event": "milestone", "shipment_id": "LTB120719463071", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:45.753428+00:00", "event": "milestone", "shipment_id": "LTB120719463009", "step": "signed_in"}
+{"t": "2026-12-07T14:17:45.910387+00:00", "event": "portal_seen", "shipment_id": "LTB120719463037", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:46.193512+00:00", "event": "milestone", "shipment_id": "LTB120719463095", "step": "signed_in"}
+{"t": "2026-12-07T14:17:46.259977+00:00", "event": "portal_seen", "shipment_id": "LTB120719463049", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:46.564089+00:00", "event": "milestone", "shipment_id": "LTB120719463005", "step": "signed_in"}
+{"t": "2026-12-07T14:17:46.815915+00:00", "event": "portal_seen", "shipment_id": "LTB120719463010", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:46.974721+00:00", "event": "milestone", "shipment_id": "LTB120719463053", "step": "signed_in"}
+{"t": "2026-12-07T14:17:46.985762+00:00", "event": "milestone", "shipment_id": "LTB120719463082", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:47.297017+00:00", "event": "milestone", "shipment_id": "LTB120719463046", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:47.625765+00:00", "event": "milestone", "shipment_id": "LTB120719463062", "step": "signed_in"}
+{"t": "2026-12-07T14:17:47.987878+00:00", "event": "milestone", "shipment_id": "LTB120719463073", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:48.075108+00:00", "event": "portal_seen", "shipment_id": "LTB120719463042", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:48.095288+00:00", "event": "portal_seen", "shipment_id": "LTB120719463023", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:48.217725+00:00", "event": "milestone", "shipment_id": "LTB120719463010", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:48.280816+00:00", "event": "milestone", "shipment_id": "LTB120719463087", "step": "signed_in"}
+{"t": "2026-12-07T14:17:48.311812+00:00", "event": "portal_seen", "shipment_id": "LTB120719463076", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:48.454503+00:00", "event": "portal_seen", "shipment_id": "LTB120719463001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:48.555392+00:00", "event": "milestone", "shipment_id": "LTB120719463063", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:48.561222+00:00", "event": "portal_seen", "shipment_id": "LTB120719463029", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:48.711907+00:00", "event": "portal_seen", "shipment_id": "LTB120719463060", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:48.771110+00:00", "event": "milestone", "shipment_id": "LTB120719463041", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:48.828399+00:00", "event": "milestone", "shipment_id": "LTB120719463011", "step": "signed_in"}
+{"t": "2026-12-07T14:17:49.346092+00:00", "event": "portal_seen", "shipment_id": "LTB120719463011", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:49.546198+00:00", "event": "milestone", "shipment_id": "LTB120719463083", "step": "signed_in"}
+{"t": "2026-12-07T14:17:49.784028+00:00", "event": "portal_seen", "shipment_id": "LTB120719463096", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:49.939952+00:00", "event": "milestone", "shipment_id": "LTB120719463053", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:50.002893+00:00", "event": "portal_seen", "shipment_id": "LTB120719463006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:50.336600+00:00", "event": "portal_seen", "shipment_id": "LTB120719463075", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:50.576715+00:00", "event": "milestone", "shipment_id": "LTB120719463088", "step": "signed_in"}
+{"t": "2026-12-07T14:17:50.665096+00:00", "event": "milestone", "shipment_id": "LTB120719463050", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:50.671958+00:00", "event": "portal_seen", "shipment_id": "LTB120719463043", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:50.895840+00:00", "event": "portal_seen", "shipment_id": "LTB120719463046", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:50.970589+00:00", "event": "milestone", "shipment_id": "LTB120719463062", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:51.127186+00:00", "event": "portal_seen", "shipment_id": "LTB120719463084", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:51.180242+00:00", "event": "portal_seen", "shipment_id": "LTB120719463016", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:51.304650+00:00", "event": "portal_seen", "shipment_id": "LTB120719463035", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:51.375821+00:00", "event": "milestone", "shipment_id": "LTB120719463026", "step": "signed_in"}
+{"t": "2026-12-07T14:17:51.662787+00:00", "event": "milestone", "shipment_id": "LTB120719463093", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:51.815995+00:00", "event": "milestone", "shipment_id": "LTB120719463060", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:51.893569+00:00", "event": "milestone", "shipment_id": "LTB120719463015", "step": "signed_in"}
+{"t": "2026-12-07T14:17:51.922498+00:00", "event": "milestone", "shipment_id": "LTB120719463020", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:52.188408+00:00", "event": "portal_seen", "shipment_id": "LTB120719463091", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:52.478200+00:00", "event": "milestone", "shipment_id": "LTB120719463095", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:52.794616+00:00", "event": "milestone", "shipment_id": "LTB120719463007", "step": "signed_in"}
+{"t": "2026-12-07T14:17:53.474536+00:00", "event": "milestone", "shipment_id": "LTB120719463009", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:53.522824+00:00", "event": "milestone", "shipment_id": "LTB120719463017", "step": "signed_in"}
+{"t": "2026-12-07T14:17:53.535518+00:00", "event": "milestone", "shipment_id": "LTB120719463083", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:53.729257+00:00", "event": "portal_seen", "shipment_id": "LTB120719463094", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T14:17:54.256964+00:00", "event": "milestone", "shipment_id": "LTB120719463066", "step": "signed_in"}
+{"t": "2026-12-07T14:17:55.106421+00:00", "event": "milestone", "shipment_id": "LTB120719463035", "step": "signed_in"}
+{"t": "2026-12-07T14:17:55.464186+00:00", "event": "milestone", "shipment_id": "LTB120719463005", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:55.659619+00:00", "event": "milestone", "shipment_id": "LTB120719463000", "step": "signed_in"}
+{"t": "2026-12-07T14:17:56.327667+00:00", "event": "milestone", "shipment_id": "LTB120719463066", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:56.395249+00:00", "event": "milestone", "shipment_id": "LTB120719463023", "step": "signed_in"}
+{"t": "2026-12-07T14:17:56.651493+00:00", "event": "milestone", "shipment_id": "LTB120719463087", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:56.860811+00:00", "event": "milestone", "shipment_id": "LTB120719463007", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:57.275783+00:00", "event": "milestone", "shipment_id": "LTB120719463074", "step": "signed_in"}
+{"t": "2026-12-07T14:17:57.497016+00:00", "event": "milestone", "shipment_id": "LTB120719463017", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:58.199770+00:00", "event": "milestone", "shipment_id": "LTB120719463036", "step": "signed_in"}
+{"t": "2026-12-07T14:17:58.571649+00:00", "event": "milestone", "shipment_id": "LTB120719463011", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:58.910627+00:00", "event": "milestone", "shipment_id": "LTB120719463035", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:58.943450+00:00", "event": "milestone", "shipment_id": "LTB120719463075", "step": "signed_in"}
+{"t": "2026-12-07T14:17:58.947306+00:00", "event": "milestone", "shipment_id": "LTB120719463088", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:59.232638+00:00", "event": "milestone", "shipment_id": "LTB120719463026", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:59.692018+00:00", "event": "milestone", "shipment_id": "LTB120719463090", "step": "signed_in"}
+{"t": "2026-12-07T14:17:59.831871+00:00", "event": "milestone", "shipment_id": "LTB120719463023", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:17:59.910797+00:00", "event": "no_options", "shipment_id": "LTB120719463091", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:18:00.171173+00:00", "event": "milestone", "shipment_id": "LTB120719463015", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:00.616009+00:00", "event": "milestone", "shipment_id": "LTB120719463092", "step": "signed_in"}
+{"t": "2026-12-07T14:18:01.484192+00:00", "event": "milestone", "shipment_id": "LTB120719463049", "step": "signed_in"}
+{"t": "2026-12-07T14:18:02.157068+00:00", "event": "milestone", "shipment_id": "LTB120719463048", "step": "signed_in"}
+{"t": "2026-12-07T14:18:02.741602+00:00", "event": "milestone", "shipment_id": "LTB120719463057", "step": "signed_in"}
+{"t": "2026-12-07T14:18:02.743532+00:00", "event": "milestone", "shipment_id": "LTB120719463016", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:18:03.348710+00:00", "event": "milestone", "shipment_id": "LTB120719463014", "step": "signed_in"}
+{"t": "2026-12-07T14:18:03.507640+00:00", "event": "milestone", "shipment_id": "LTB120719463000", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:03.766325+00:00", "event": "milestone", "shipment_id": "LTB120719463012", "step": "signed_in"}
+{"t": "2026-12-07T14:18:04.435130+00:00", "event": "milestone", "shipment_id": "LTB120719463079", "step": "signed_in"}
+{"t": "2026-12-07T14:18:04.756399+00:00", "event": "milestone", "shipment_id": "LTB120719463092", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:04.778416+00:00", "event": "milestone", "shipment_id": "LTB120719463022", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:18:04.913388+00:00", "event": "milestone", "shipment_id": "LTB120719463045", "step": "signed_in"}
+{"t": "2026-12-07T14:18:05.034763+00:00", "event": "milestone", "shipment_id": "LTB120719463074", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:05.403723+00:00", "event": "milestone", "shipment_id": "LTB120719463034", "step": "signed_in"}
+{"t": "2026-12-07T14:18:05.433397+00:00", "event": "milestone", "shipment_id": "LTB120719463075", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:05.499433+00:00", "event": "milestone", "shipment_id": "LTB120719463024", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:18:05.736811+00:00", "event": "milestone", "shipment_id": "LTB120719463070", "step": "signed_in"}
+{"t": "2026-12-07T14:18:06.067800+00:00", "event": "milestone", "shipment_id": "LTB120719463076", "step": "signed_in"}
+{"t": "2026-12-07T14:18:06.383474+00:00", "event": "milestone", "shipment_id": "LTB120719463055", "step": "signed_in"}
+{"t": "2026-12-07T14:18:06.463906+00:00", "event": "milestone", "shipment_id": "LTB120719463057", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:06.634016+00:00", "event": "milestone", "shipment_id": "LTB120719463029", "step": "signed_in"}
+{"t": "2026-12-07T14:18:07.027450+00:00", "event": "milestone", "shipment_id": "LTB120719463047", "step": "signed_in"}
+{"t": "2026-12-07T14:18:07.447433+00:00", "event": "milestone", "shipment_id": "LTB120719463004", "step": "signed_in"}
+{"t": "2026-12-07T14:18:07.495578+00:00", "event": "milestone", "shipment_id": "LTB120719463036", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:08.017305+00:00", "event": "milestone", "shipment_id": "LTB120719463037", "step": "signed_in"}
+{"t": "2026-12-07T14:18:08.231822+00:00", "event": "milestone", "shipment_id": "LTB120719463070", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:08.699440+00:00", "event": "milestone", "shipment_id": "LTB120719463028", "step": "signed_in"}
+{"t": "2026-12-07T14:18:08.767640+00:00", "event": "milestone", "shipment_id": "LTB120719463045", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:09.384553+00:00", "event": "milestone", "shipment_id": "LTB120719463080", "step": "signed_in"}
+{"t": "2026-12-07T14:18:09.653745+00:00", "event": "milestone", "shipment_id": "LTB120719463090", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:09.722858+00:00", "event": "milestone", "shipment_id": "LTB120719463012", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:10.183073+00:00", "event": "milestone", "shipment_id": "LTB120719463014", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:10.366657+00:00", "event": "milestone", "shipment_id": "LTB120719463029", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:10.458031+00:00", "event": "milestone", "shipment_id": "LTB120719463076", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:10.612839+00:00", "event": "milestone", "shipment_id": "LTB120719463049", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:10.769666+00:00", "event": "milestone", "shipment_id": "LTB120719463089", "step": "signed_in"}
+{"t": "2026-12-07T14:18:10.776581+00:00", "event": "milestone", "shipment_id": "LTB120719463069", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:18:10.937238+00:00", "event": "milestone", "shipment_id": "LTB120719463079", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:11.322015+00:00", "event": "milestone", "shipment_id": "LTB120719463047", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:11.398213+00:00", "event": "milestone", "shipment_id": "LTB120719463085", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:18:11.554894+00:00", "event": "milestone", "shipment_id": "LTB120719463072", "step": "signed_in"}
+{"t": "2026-12-07T14:18:11.928404+00:00", "event": "milestone", "shipment_id": "LTB120719463048", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:12.286805+00:00", "event": "milestone", "shipment_id": "LTB120719463096", "step": "signed_in"}
+{"t": "2026-12-07T14:18:12.470925+00:00", "event": "milestone", "shipment_id": "LTB120719463098", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:18:12.617799+00:00", "event": "milestone", "shipment_id": "LTB120719463034", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:12.706283+00:00", "event": "milestone", "shipment_id": "LTB120719463054", "step": "signed_in"}
+{"t": "2026-12-07T14:18:13.338424+00:00", "event": "milestone", "shipment_id": "LTB120719463078", "step": "signed_in"}
+{"t": "2026-12-07T14:18:13.626772+00:00", "event": "milestone", "shipment_id": "LTB120719463001", "step": "signed_in"}
+{"t": "2026-12-07T14:18:14.016636+00:00", "event": "milestone", "shipment_id": "LTB120719463018", "step": "signed_in"}
+{"t": "2026-12-07T14:18:14.405954+00:00", "event": "milestone", "shipment_id": "LTB120719463032", "step": "signed_in"}
+{"t": "2026-12-07T14:18:14.508546+00:00", "event": "milestone", "shipment_id": "LTB120719463004", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:14.570414+00:00", "event": "milestone", "shipment_id": "LTB120719463072", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:15.108487+00:00", "event": "milestone", "shipment_id": "LTB120719463037", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:15.228651+00:00", "event": "milestone", "shipment_id": "LTB120719463055", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:15.400210+00:00", "event": "milestone", "shipment_id": "LTB120719463043", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:18:16.231394+00:00", "event": "milestone", "shipment_id": "LTB120719463018", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:16.517973+00:00", "event": "milestone", "shipment_id": "LTB120719463059", "step": "signed_in"}
+{"t": "2026-12-07T14:18:16.563902+00:00", "event": "milestone", "shipment_id": "LTB120719463039", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:18:16.662735+00:00", "event": "milestone", "shipment_id": "LTB120719463001", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:16.709385+00:00", "event": "milestone", "shipment_id": "LTB120719463028", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:16.847166+00:00", "event": "milestone", "shipment_id": "LTB120719463089", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:16.886906+00:00", "event": "milestone", "shipment_id": "LTB120719463099", "step": "signed_in"}
+{"t": "2026-12-07T14:18:16.953850+00:00", "event": "milestone", "shipment_id": "LTB120719463052", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:18:18.022572+00:00", "event": "milestone", "shipment_id": "LTB120719463032", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:18.077729+00:00", "event": "milestone", "shipment_id": "LTB120719463078", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:18.388770+00:00", "event": "milestone", "shipment_id": "LTB120719463068", "step": "signed_in"}
+{"t": "2026-12-07T14:18:18.478767+00:00", "event": "milestone", "shipment_id": "LTB120719463096", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:18.800884+00:00", "event": "milestone", "shipment_id": "LTB120719463080", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:18.977090+00:00", "event": "milestone", "shipment_id": "LTB120719463081", "step": "signed_in"}
+{"t": "2026-12-07T14:18:19.185371+00:00", "event": "milestone", "shipment_id": "LTB120719463054", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:20.514354+00:00", "event": "milestone", "shipment_id": "LTB120719463084", "step": "signed_in"}
+{"t": "2026-12-07T14:18:21.265047+00:00", "event": "milestone", "shipment_id": "LTB120719463068", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:22.287075+00:00", "event": "milestone", "shipment_id": "LTB120719463099", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:23.594855+00:00", "event": "milestone", "shipment_id": "LTB120719463059", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:25.367569+00:00", "event": "milestone", "shipment_id": "LTB120719463084", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:25.990795+00:00", "event": "milestone", "shipment_id": "LTB120719463081", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:49.314422+00:00", "event": "milestone", "shipment_id": "LTB120719463040", "step": "signed_in"}
+{"t": "2026-12-07T14:18:49.480029+00:00", "event": "milestone", "shipment_id": "LTB120719463003", "step": "signed_in"}
+{"t": "2026-12-07T14:18:50.247197+00:00", "event": "milestone", "shipment_id": "LTB120719463077", "step": "signed_in"}
+{"t": "2026-12-07T14:18:50.745848+00:00", "event": "milestone", "shipment_id": "LTB120719463013", "step": "signed_in"}
+{"t": "2026-12-07T14:18:50.854898+00:00", "event": "driver_failed", "shipment_id": "LTB120719463030", "stage": "signin"}
+{"t": "2026-12-07T14:18:51.215964+00:00", "event": "milestone", "shipment_id": "LTB120719463051", "step": "signed_in"}
+{"t": "2026-12-07T14:18:51.385792+00:00", "event": "milestone", "shipment_id": "LTB120719463065", "step": "signed_in"}
+{"t": "2026-12-07T14:18:51.472048+00:00", "event": "milestone", "shipment_id": "LTB120719463061", "step": "signed_in"}
+{"t": "2026-12-07T14:18:51.592117+00:00", "event": "milestone", "shipment_id": "LTB120719463058", "step": "signed_in"}
+{"t": "2026-12-07T14:18:51.652908+00:00", "event": "milestone", "shipment_id": "LTB120719463086", "step": "signed_in"}
+{"t": "2026-12-07T14:18:52.607646+00:00", "event": "milestone", "shipment_id": "LTB120719463040", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:55.383716+00:00", "event": "milestone", "shipment_id": "LTB120719463058", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:55.493624+00:00", "event": "milestone", "shipment_id": "LTB120719463086", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:56.152441+00:00", "event": "milestone", "shipment_id": "LTB120719463003", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:57.428183+00:00", "event": "milestone", "shipment_id": "LTB120719463051", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:57.550540+00:00", "event": "milestone", "shipment_id": "LTB120719463013", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:57.873327+00:00", "event": "milestone", "shipment_id": "LTB120719463061", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:58.318089+00:00", "event": "milestone", "shipment_id": "LTB120719463077", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:58.871545+00:00", "event": "milestone", "shipment_id": "LTB120719463065", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:18:59.160744+00:00", "event": "milestone", "shipment_id": "LTB120719463019", "step": "signed_in"}
+{"t": "2026-12-07T14:19:00.147500+00:00", "event": "no_options", "shipment_id": "LTB120719463054", "turn": "t1", "http": 502}
+{"t": "2026-12-07T14:19:00.184789+00:00", "event": "no_options", "shipment_id": "LTB120719463038", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:00.200722+00:00", "event": "milestone", "shipment_id": "LTB120719463083", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:00.254811+00:00", "event": "milestone", "shipment_id": "LTB120719463044", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:00.366475+00:00", "event": "no_options", "shipment_id": "LTB120719463067", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:00.392055+00:00", "event": "milestone", "shipment_id": "LTB120719463094", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:00.437501+00:00", "event": "milestone", "shipment_id": "LTB120719463023", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:03.674793+00:00", "event": "no_options", "shipment_id": "LTB120719463060", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:03.939019+00:00", "event": "no_options", "shipment_id": "LTB120719463062", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:04.127384+00:00", "event": "no_options", "shipment_id": "LTB120719463071", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:04.394998+00:00", "event": "no_options", "shipment_id": "LTB120719463095", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:04.589962+00:00", "event": "milestone", "shipment_id": "LTB120719463019", "step": "delay_reported", "turn": "t1"}
+{"t": "2026-12-07T14:19:04.591675+00:00", "event": "milestone", "shipment_id": "LTB120719463027", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:05.744199+00:00", "event": "milestone", "shipment_id": "LTB120719463006", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:08.626377+00:00", "event": "milestone", "shipment_id": "LTB120719463056", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:10.916997+00:00", "event": "milestone", "shipment_id": "LTB120719463004", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:11.522273+00:00", "event": "no_options", "shipment_id": "LTB120719463048", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:11.793532+00:00", "event": "milestone", "shipment_id": "LTB120719463073", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:13.379006+00:00", "event": "milestone", "shipment_id": "LTB120719463010", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:14.439450+00:00", "event": "no_options", "shipment_id": "LTB120719463055", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:15.099221+00:00", "event": "milestone", "shipment_id": "LTB120719463079", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:16.266729+00:00", "event": "milestone", "shipment_id": "LTB120719463001", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:18.722871+00:00", "event": "no_options", "shipment_id": "LTB120719463011", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:19.110582+00:00", "event": "no_options", "shipment_id": "LTB120719463096", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:20.878016+00:00", "event": "milestone", "shipment_id": "LTB120719463092", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:22.960421+00:00", "event": "no_options", "shipment_id": "LTB120719463081", "turn": "t1", "http": 500}
+{"t": "2026-12-07T14:19:23.162500+00:00", "event": "no_options", "shipment_id": "LTB120719463090", "turn": "t1", "http": 502}
+{"t": "2026-12-07T14:19:28.879042+00:00", "event": "no_options", "shipment_id": "LTB120719463049", "turn": "t1", "http": 502}
+{"t": "2026-12-07T14:19:28.943250+00:00", "event": "no_options", "shipment_id": "LTB120719463008", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:28.965473+00:00", "event": "milestone", "shipment_id": "LTB120719463045", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:29.441967+00:00", "event": "no_options", "shipment_id": "LTB120719463014", "turn": "t1", "http": 502}
+{"t": "2026-12-07T14:19:29.648995+00:00", "event": "milestone", "shipment_id": "LTB120719463005", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:29.839573+00:00", "event": "milestone", "shipment_id": "LTB120719463063", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:29.890533+00:00", "event": "no_options", "shipment_id": "LTB120719463097", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:29.902611+00:00", "event": "no_options", "shipment_id": "LTB120719463021", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:29.905384+00:00", "event": "milestone", "shipment_id": "LTB120719463093", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:29.918799+00:00", "event": "no_options", "shipment_id": "LTB120719463002", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:29.937042+00:00", "event": "no_options", "shipment_id": "LTB120719463031", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:29.939774+00:00", "event": "milestone", "shipment_id": "LTB120719463050", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:29.941575+00:00", "event": "no_options", "shipment_id": "LTB120719463042", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:29.955336+00:00", "event": "no_options", "shipment_id": "LTB120719463033", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:29.958867+00:00", "event": "no_options", "shipment_id": "LTB120719463064", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:29.990302+00:00", "event": "window_lost", "shipment_id": "LTB120719463043", "state": "NONE", "http": 500, "told_clearly": false, "attempt": 0}
+{"t": "2026-12-07T14:19:30.438682+00:00", "event": "no_options", "shipment_id": "LTB120719463037", "turn": "t1", "http": 502}
+{"t": "2026-12-07T14:19:30.439643+00:00", "event": "window_lost", "shipment_id": "LTB120719463098", "state": "NONE", "http": 502, "told_clearly": false, "attempt": 0}
+{"t": "2026-12-07T14:19:30.458978+00:00", "event": "no_options", "shipment_id": "LTB120719463068", "turn": "t1", "http": 502}
+{"t": "2026-12-07T14:19:30.474939+00:00", "event": "no_options", "shipment_id": "LTB120719463018", "turn": "t1", "http": 502}
+{"t": "2026-12-07T14:19:30.477711+00:00", "event": "milestone", "shipment_id": "LTB120719463035", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:30.562422+00:00", "event": "milestone", "shipment_id": "LTB120719463075", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:30.619472+00:00", "event": "no_options", "shipment_id": "LTB120719463017", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:30.693374+00:00", "event": "milestone", "shipment_id": "LTB120719463088", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:30.723487+00:00", "event": "milestone", "shipment_id": "LTB120719463025", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:30.798968+00:00", "event": "no_options", "shipment_id": "LTB120719463066", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:30.863883+00:00", "event": "milestone", "shipment_id": "LTB120719463024", "step": "held", "turn": "t2", "attempt": 0}
+{"t": "2026-12-07T14:19:30.927989+00:00", "event": "no_options", "shipment_id": "LTB120719463026", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:31.159051+00:00", "event": "milestone", "shipment_id": "LTB120719463036", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:32.924792+00:00", "event": "milestone", "shipment_id": "LTB120719463043", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:19:33.210169+00:00", "event": "milestone", "shipment_id": "LTB120719463015", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:33.294767+00:00", "event": "milestone", "shipment_id": "LTB120719463057", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:33.599082+00:00", "event": "milestone", "shipment_id": "LTB120719463007", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:34.206894+00:00", "event": "no_options", "shipment_id": "LTB120719463012", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:34.703031+00:00", "event": "no_options", "shipment_id": "LTB120719463053", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:35.657493+00:00", "event": "milestone", "shipment_id": "LTB120719463098", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:19:36.318237+00:00", "event": "window_lost", "shipment_id": "LTB120719463039", "state": "NONE", "http": 200, "told_clearly": false, "attempt": 0}
+{"t": "2026-12-07T14:19:37.105761+00:00", "event": "window_lost", "shipment_id": "LTB120719463069", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:19:38.233442+00:00", "event": "no_options", "shipment_id": "LTB120719463000", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:38.391177+00:00", "event": "milestone", "shipment_id": "LTB120719463087", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:38.658440+00:00", "event": "milestone", "shipment_id": "LTB120719463041", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:38.836980+00:00", "event": "no_options", "shipment_id": "LTB120719463032", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:39.219993+00:00", "event": "no_options", "shipment_id": "LTB120719463029", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:19:40.780790+00:00", "event": "milestone", "shipment_id": "LTB120719463016", "step": "held", "turn": "t2", "attempt": 0}
+{"t": "2026-12-07T14:19:41.372098+00:00", "event": "milestone", "shipment_id": "LTB120719463039", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:19:43.912622+00:00", "event": "milestone", "shipment_id": "LTB120719463069", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:19:51.332207+00:00", "event": "window_lost", "shipment_id": "LTB120719463083", "state": "NONE", "http": 200, "told_clearly": false, "attempt": 0}
+{"t": "2026-12-07T14:19:54.488583+00:00", "event": "milestone", "shipment_id": "LTB120719463083", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:19:55.671806+00:00", "event": "milestone", "shipment_id": "LTB120719463027", "step": "held", "turn": "t2", "attempt": 0}
+{"t": "2026-12-07T14:19:56.608623+00:00", "event": "milestone", "shipment_id": "LTB120719463019", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:19:58.949708+00:00", "event": "milestone", "shipment_id": "LTB120719463004", "step": "held", "turn": "t2", "attempt": 0}
+{"t": "2026-12-07T14:19:59.553456+00:00", "event": "window_lost", "shipment_id": "LTB120719463044", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:20:02.368425+00:00", "event": "window_lost", "shipment_id": "LTB120719463094", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:20:04.875643+00:00", "event": "request_failed", "shipment_id": "LTB120719463027", "state": "HELD", "http": 200}
+{"t": "2026-12-07T14:20:05.193729+00:00", "event": "milestone", "shipment_id": "LTB120719463094", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:20:06.853214+00:00", "event": "window_lost", "shipment_id": "LTB120719463056", "state": "NONE", "http": 200, "told_clearly": false, "attempt": 0}
+{"t": "2026-12-07T14:20:08.308395+00:00", "event": "milestone", "shipment_id": "LTB120719463044", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:20:09.452997+00:00", "event": "milestone", "shipment_id": "LTB120719463056", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:20:09.860856+00:00", "event": "window_lost", "shipment_id": "LTB120719463006", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:20:11.079737+00:00", "event": "milestone", "shipment_id": "LTB120719463076", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:20:13.214013+00:00", "event": "milestone", "shipment_id": "LTB120719463052", "step": "held", "turn": "t2", "attempt": 0}
+{"t": "2026-12-07T14:20:16.503927+00:00", "event": "milestone", "shipment_id": "LTB120719463006", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:20:17.662314+00:00", "event": "milestone", "shipment_id": "LTB120719463019", "step": "held", "turn": "t2", "attempt": 0}
+{"t": "2026-12-07T14:20:18.247472+00:00", "event": "request_failed", "shipment_id": "LTB120719463016", "state": "HELD", "http": 500}
+{"t": "2026-12-07T14:20:21.844852+00:00", "event": "window_lost", "shipment_id": "LTB120719463001", "state": "NONE", "http": 200, "told_clearly": false, "attempt": 0}
+{"t": "2026-12-07T14:20:23.243676+00:00", "event": "window_lost", "shipment_id": "LTB120719463087", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:20:24.985228+00:00", "event": "milestone", "shipment_id": "LTB120719463069", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:20:26.136779+00:00", "event": "milestone", "shipment_id": "LTB120719463001", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:20:26.689182+00:00", "event": "milestone", "shipment_id": "LTB120719463087", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:20:27.934720+00:00", "event": "milestone", "shipment_id": "LTB120719463083", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:20:28.742172+00:00", "event": "no_options", "shipment_id": "LTB120719463098", "turn": "t2.retry", "http": 200}
+{"t": "2026-12-07T14:20:28.997679+00:00", "event": "milestone", "shipment_id": "LTB120719463092", "step": "held", "turn": "t2", "attempt": 0}
+{"t": "2026-12-07T14:20:33.612534+00:00", "event": "milestone", "shipment_id": "LTB120719463019", "step": "requested", "state": "REQUESTED"}
+{"t": "2026-12-07T14:20:38.895307+00:00", "event": "milestone", "shipment_id": "LTB120719463043", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:20:39.873532+00:00", "event": "request_failed", "shipment_id": "LTB120719463024", "state": "HELD", "http": 200}
+{"t": "2026-12-07T14:20:39.946632+00:00", "event": "request_failed", "shipment_id": "LTB120719463092", "state": "HELD", "http": 200}
+{"t": "2026-12-07T14:20:40.510363+00:00", "event": "window_lost", "shipment_id": "LTB120719463088", "state": "NONE", "http": 200, "told_clearly": false, "attempt": 0}
+{"t": "2026-12-07T14:20:40.643891+00:00", "event": "window_lost", "shipment_id": "LTB120719463015", "state": "NONE", "http": 502, "told_clearly": false, "attempt": 0}
+{"t": "2026-12-07T14:20:40.743167+00:00", "event": "no_options", "shipment_id": "LTB120719463046", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:20:40.974406+00:00", "event": "no_options", "shipment_id": "LTB120719463009", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:20:41.103055+00:00", "event": "milestone", "shipment_id": "LTB120719463074", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:20:41.124758+00:00", "event": "no_options", "shipment_id": "LTB120719463047", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:20:41.199534+00:00", "event": "no_options", "shipment_id": "LTB120719463070", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:20:41.432597+00:00", "event": "no_options", "shipment_id": "LTB120719463089", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:20:41.583963+00:00", "event": "milestone", "shipment_id": "LTB120719463086", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:20:42.019048+00:00", "event": "milestone", "shipment_id": "LTB120719463041", "step": "held", "turn": "t2", "attempt": 0}
+{"t": "2026-12-07T14:20:42.517954+00:00", "event": "no_options", "shipment_id": "LTB120719463082", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:20:42.594097+00:00", "event": "window_lost", "shipment_id": "LTB120719463010", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:20:42.805742+00:00", "event": "milestone", "shipment_id": "LTB120719463015", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:20:43.143819+00:00", "event": "milestone", "shipment_id": "LTB120719463088", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:20:45.512123+00:00", "event": "milestone", "shipment_id": "LTB120719463010", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:20:46.975164+00:00", "event": "no_options", "shipment_id": "LTB120719463034", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:20:49.139818+00:00", "event": "milestone", "shipment_id": "LTB120719463069", "step": "held", "turn": "t2", "attempt": 1}
+{"t": "2026-12-07T14:20:51.541932+00:00", "event": "window_lost", "shipment_id": "LTB120719463073", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:20:51.646187+00:00", "event": "window_lost", "shipment_id": "LTB120719463036", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:20:52.550823+00:00", "event": "window_lost", "shipment_id": "LTB120719463063", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:20:52.734265+00:00", "event": "milestone", "shipment_id": "LTB120719463020", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:20:53.525611+00:00", "event": "milestone", "shipment_id": "LTB120719463039", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:20:53.673810+00:00", "event": "window_lost", "shipment_id": "LTB120719463045", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:20:54.038779+00:00", "event": "window_lost", "shipment_id": "LTB120719463023", "state": "NONE", "http": 200, "told_clearly": false, "attempt": 0}
+{"t": "2026-12-07T14:20:54.516810+00:00", "event": "milestone", "shipment_id": "LTB120719463099", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:20:55.448630+00:00", "event": "milestone", "shipment_id": "LTB120719463036", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:20:56.361232+00:00", "event": "window_lost", "shipment_id": "LTB120719463075", "state": "NONE", "http": 200, "told_clearly": false, "attempt": 0}
+{"t": "2026-12-07T14:20:56.444587+00:00", "event": "window_lost", "shipment_id": "LTB120719463025", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:20:56.594886+00:00", "event": "window_lost", "shipment_id": "LTB120719463098", "state": "NONE", "http": 200, "told_clearly": false, "attempt": 1}
+{"t": "2026-12-07T14:20:57.086309+00:00", "event": "no_options", "shipment_id": "LTB120719463080", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:20:58.147900+00:00", "event": "milestone", "shipment_id": "LTB120719463052", "step": "requested", "state": "REQUESTED"}
+{"t": "2026-12-07T14:20:58.625166+00:00", "event": "milestone", "shipment_id": "LTB120719463045", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:20:59.510489+00:00", "event": "milestone", "shipment_id": "LTB120719463059", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:20:59.800222+00:00", "event": "milestone", "shipment_id": "LTB120719463061", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:20:59.844342+00:00", "event": "milestone", "shipment_id": "LTB120719463073", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:21:00.411657+00:00", "event": "milestone", "shipment_id": "LTB120719463063", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:21:01.039335+00:00", "event": "no_options", "shipment_id": "LTB120719463084", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:21:01.402044+00:00", "event": "no_options", "shipment_id": "LTB120719463065", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:21:01.945652+00:00", "event": "milestone", "shipment_id": "LTB120719463041", "step": "requested", "state": "REQUESTED"}
+{"t": "2026-12-07T14:21:03.046029+00:00", "event": "window_lost", "shipment_id": "LTB120719463083", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:21:03.250100+00:00", "event": "milestone", "shipment_id": "LTB120719463023", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:21:04.502344+00:00", "event": "milestone", "shipment_id": "LTB120719463058", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:21:04.650240+00:00", "event": "window_lost", "shipment_id": "LTB120719463005", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:21:05.512213+00:00", "event": "milestone", "shipment_id": "LTB120719463025", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:21:05.582334+00:00", "event": "milestone", "shipment_id": "LTB120719463075", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:21:07.367046+00:00", "event": "no_options", "shipment_id": "LTB120719463072", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:21:07.474105+00:00", "event": "milestone", "shipment_id": "LTB120719463028", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:21:09.086666+00:00", "event": "window_lost", "shipment_id": "LTB120719463007", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:21:10.582475+00:00", "event": "milestone", "shipment_id": "LTB120719463078", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:21:10.985149+00:00", "event": "milestone", "shipment_id": "LTB120719463005", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:21:11.546253+00:00", "event": "window_lost", "shipment_id": "LTB120719463043", "state": "NONE", "http": 503, "told_clearly": false, "attempt": 1}
+{"t": "2026-12-07T14:21:12.369358+00:00", "event": "milestone", "shipment_id": "LTB120719463076", "step": "held", "turn": "t2", "attempt": 0}
+{"t": "2026-12-07T14:21:12.403988+00:00", "event": "window_lost", "shipment_id": "LTB120719463022", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:21:12.524805+00:00", "event": "window_lost", "shipment_id": "LTB120719463085", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:21:15.004163+00:00", "event": "milestone", "shipment_id": "LTB120719463085", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:21:15.907259+00:00", "event": "milestone", "shipment_id": "LTB120719463051", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:21:16.185385+00:00", "event": "milestone", "shipment_id": "LTB120719463040", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:21:16.279488+00:00", "event": "no_options", "shipment_id": "LTB120719463077", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:21:18.275642+00:00", "event": "milestone", "shipment_id": "LTB120719463007", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:21:18.923777+00:00", "event": "milestone", "shipment_id": "LTB120719463022", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:21:18.955147+00:00", "event": "request_failed", "shipment_id": "LTB120719463004", "state": "HELD", "http": 200}
+{"t": "2026-12-07T14:21:20.456632+00:00", "event": "milestone", "shipment_id": "LTB120719463069", "step": "requested", "state": "REQUESTED"}
+{"t": "2026-12-07T14:21:20.500462+00:00", "event": "milestone", "shipment_id": "LTB120719463059", "step": "held", "turn": "t2", "attempt": 0}
+{"t": "2026-12-07T14:21:22.725461+00:00", "event": "milestone", "shipment_id": "LTB120719463044", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:21:26.705848+00:00", "event": "window_lost", "shipment_id": "LTB120719463057", "state": "NONE", "http": 200, "told_clearly": false, "attempt": 0}
+{"t": "2026-12-07T14:21:27.382804+00:00", "event": "milestone", "shipment_id": "LTB120719463013", "step": "options_shown", "turn": "t1", "n": 3}
+{"t": "2026-12-07T14:21:30.586376+00:00", "event": "milestone", "shipment_id": "LTB120719463023", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:21:31.599783+00:00", "event": "milestone", "shipment_id": "LTB120719463057", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:21:32.513968+00:00", "event": "request_failed", "shipment_id": "LTB120719463076", "state": "HELD", "http": 200}
+{"t": "2026-12-07T14:21:33.051781+00:00", "event": "window_lost", "shipment_id": "LTB120719463079", "state": "NONE", "http": 200, "told_clearly": false, "attempt": 0}
+{"t": "2026-12-07T14:21:33.142801+00:00", "event": "window_lost", "shipment_id": "LTB120719463050", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:21:35.482392+00:00", "event": "milestone", "shipment_id": "LTB120719463059", "step": "requested", "state": "REQUESTED"}
+{"t": "2026-12-07T14:21:35.549649+00:00", "event": "no_options", "shipment_id": "LTB120719463094", "turn": "t2.retry", "http": 200}
+{"t": "2026-12-07T14:21:40.013148+00:00", "event": "milestone", "shipment_id": "LTB120719463079", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:21:40.584819+00:00", "event": "window_lost", "shipment_id": "LTB120719463093", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:21:40.702995+00:00", "event": "window_lost", "shipment_id": "LTB120719463028", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:21:41.458572+00:00", "event": "no_options", "shipment_id": "LTB120719463025", "turn": "t2.retry", "http": 200}
+{"t": "2026-12-07T14:21:42.122358+00:00", "event": "milestone", "shipment_id": "LTB120719463073", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:21:42.426906+00:00", "event": "milestone", "shipment_id": "LTB120719463050", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:21:43.444604+00:00", "event": "milestone", "shipment_id": "LTB120719463086", "step": "held", "turn": "t2", "attempt": 0}
+{"t": "2026-12-07T14:21:44.706798+00:00", "event": "milestone", "shipment_id": "LTB120719463093", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:21:46.152164+00:00", "event": "milestone", "shipment_id": "LTB120719463020", "step": "held", "turn": "t2", "attempt": 0}
+{"t": "2026-12-07T14:21:46.437709+00:00", "event": "milestone", "shipment_id": "LTB120719463001", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:21:47.142534+00:00", "event": "milestone", "shipment_id": "LTB120719463028", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:21:48.706025+00:00", "event": "milestone", "shipment_id": "LTB120719463010", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:21:48.775291+00:00", "event": "milestone", "shipment_id": "LTB120719463023", "step": "held", "turn": "t2", "attempt": 1}
+{"t": "2026-12-07T14:21:48.835700+00:00", "event": "no_options", "shipment_id": "LTB120719463007", "turn": "t2.retry", "http": 200}
+{"t": "2026-12-07T14:21:51.250196+00:00", "event": "window_lost", "shipment_id": "LTB120719463035", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:21:51.703224+00:00", "event": "milestone", "shipment_id": "LTB120719463013", "step": "held", "turn": "t2", "attempt": 0}
+{"t": "2026-12-07T14:21:52.210771+00:00", "event": "no_options", "shipment_id": "LTB120719463003", "turn": "t1", "http": 200}
+{"t": "2026-12-07T14:21:53.565600+00:00", "event": "milestone", "shipment_id": "LTB120719463036", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:21:54.705856+00:00", "event": "no_options", "shipment_id": "LTB120719463056", "turn": "t2.retry", "http": 200}
+{"t": "2026-12-07T14:21:56.746468+00:00", "event": "milestone", "shipment_id": "LTB120719463074", "step": "held", "turn": "t2", "attempt": 0}
+{"t": "2026-12-07T14:21:57.084959+00:00", "event": "window_lost", "shipment_id": "LTB120719463039", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:22:00.636901+00:00", "event": "milestone", "shipment_id": "LTB120719463035", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:22:01.388305+00:00", "event": "milestone", "shipment_id": "LTB120719463001", "step": "held", "turn": "t2", "attempt": 1}
+{"t": "2026-12-07T14:22:01.863504+00:00", "event": "milestone", "shipment_id": "LTB120719463020", "step": "requested", "state": "REQUESTED"}
+{"t": "2026-12-07T14:22:05.277423+00:00", "event": "milestone", "shipment_id": "LTB120719463006", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:22:06.177699+00:00", "event": "window_lost", "shipment_id": "LTB120719463099", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:22:06.413075+00:00", "event": "window_lost", "shipment_id": "LTB120719463094", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:22:10.582032+00:00", "event": "milestone", "shipment_id": "LTB120719463013", "step": "requested", "state": "REQUESTED"}
+{"t": "2026-12-07T14:22:10.662544+00:00", "event": "milestone", "shipment_id": "LTB120719463023", "step": "requested", "state": "REQUESTED"}
+{"t": "2026-12-07T14:22:11.910973+00:00", "event": "milestone", "shipment_id": "LTB120719463005", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:22:12.372646+00:00", "event": "no_options", "shipment_id": "LTB120719463075", "turn": "t2.retry", "http": 200}
+{"t": "2026-12-07T14:22:14.093506+00:00", "event": "milestone", "shipment_id": "LTB120719463074", "step": "requested", "state": "REQUESTED"}
+{"t": "2026-12-07T14:22:14.293300+00:00", "event": "milestone", "shipment_id": "LTB120719463099", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:22:14.354627+00:00", "event": "window_lost", "shipment_id": "LTB120719463058", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:22:14.479181+00:00", "event": "milestone", "shipment_id": "LTB120719463061", "step": "held", "turn": "t2", "attempt": 0}
+{"t": "2026-12-07T14:22:14.891186+00:00", "event": "milestone", "shipment_id": "LTB120719463087", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:22:17.476032+00:00", "event": "window_lost", "shipment_id": "LTB120719463078", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:22:18.248955+00:00", "event": "milestone", "shipment_id": "LTB120719463063", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:22:18.882084+00:00", "event": "milestone", "shipment_id": "LTB120719463088", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:22:19.922820+00:00", "event": "milestone", "shipment_id": "LTB120719463057", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:22:19.954957+00:00", "event": "milestone", "shipment_id": "LTB120719463058", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:22:20.983760+00:00", "event": "window_lost", "shipment_id": "LTB120719463073", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:22:21.270509+00:00", "event": "no_options", "shipment_id": "LTB120719463015", "turn": "t2.retry", "http": 200}
+{"t": "2026-12-07T14:22:21.892669+00:00", "event": "milestone", "shipment_id": "LTB120719463085", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:22:22.813078+00:00", "event": "milestone", "shipment_id": "LTB120719463078", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:22:22.911963+00:00", "event": "milestone", "shipment_id": "LTB120719463045", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:22:27.883240+00:00", "event": "window_lost", "shipment_id": "LTB120719463044", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:22:32.408452+00:00", "event": "milestone", "shipment_id": "LTB120719463045", "step": "held", "turn": "t2", "attempt": 1}
+{"t": "2026-12-07T14:22:34.935008+00:00", "event": "milestone", "shipment_id": "LTB120719463028", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:22:38.970395+00:00", "event": "no_options", "shipment_id": "LTB120719463093", "turn": "t2.retry", "http": 200}
+{"t": "2026-12-07T14:22:40.161103+00:00", "event": "window_lost", "shipment_id": "LTB120719463010", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:22:41.473787+00:00", "event": "milestone", "shipment_id": "LTB120719463001", "step": "requested", "state": "REQUESTED"}
+{"t": "2026-12-07T14:22:44.613113+00:00", "event": "milestone", "shipment_id": "LTB120719463028", "step": "held", "turn": "t2", "attempt": 1}
+{"t": "2026-12-07T14:22:45.684849+00:00", "event": "no_options", "shipment_id": "LTB120719463050", "turn": "t2.retry", "http": 200}
+{"t": "2026-12-07T14:22:46.080977+00:00", "event": "milestone", "shipment_id": "LTB120719463045", "step": "requested", "state": "REQUESTED"}
+{"t": "2026-12-07T14:22:47.198443+00:00", "event": "milestone", "shipment_id": "LTB120719463035", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:22:50.005305+00:00", "event": "request_failed", "shipment_id": "LTB120719463086", "state": "HELD", "http": 200}
+{"t": "2026-12-07T14:22:50.798536+00:00", "event": "window_lost", "shipment_id": "LTB120719463040", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:22:51.752749+00:00", "event": "no_options", "shipment_id": "LTB120719463079", "turn": "t2.retry", "http": 200}
+{"t": "2026-12-07T14:22:52.679587+00:00", "event": "window_lost", "shipment_id": "LTB120719463057", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:22:53.591374+00:00", "event": "window_lost", "shipment_id": "LTB120719463025", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:22:55.494267+00:00", "event": "milestone", "shipment_id": "LTB120719463040", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:22:59.867268+00:00", "event": "window_lost", "shipment_id": "LTB120719463051", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 0}
+{"t": "2026-12-07T14:23:00.749900+00:00", "event": "milestone", "shipment_id": "LTB120719463028", "step": "requested", "state": "REQUESTED"}
+{"t": "2026-12-07T14:23:02.943125+00:00", "event": "milestone", "shipment_id": "LTB120719463099", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:23:03.689271+00:00", "event": "milestone", "shipment_id": "LTB120719463058", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:23:04.105446+00:00", "event": "window_lost", "shipment_id": "LTB120719463006", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:23:04.853881+00:00", "event": "window_lost", "shipment_id": "LTB120719463015", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:23:05.360861+00:00", "event": "milestone", "shipment_id": "LTB120719463087", "step": "held", "turn": "t2", "attempt": 1}
+{"t": "2026-12-07T14:23:08.213007+00:00", "event": "window_lost", "shipment_id": "LTB120719463063", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:23:08.364200+00:00", "event": "milestone", "shipment_id": "LTB120719463051", "step": "delay_reported", "turn": "t2.retry"}
+{"t": "2026-12-07T14:23:08.377141+00:00", "event": "no_options", "shipment_id": "LTB120719463022", "turn": "t2.retry", "http": 200}
+{"t": "2026-12-07T14:23:10.409723+00:00", "event": "milestone", "shipment_id": "LTB120719463061", "step": "requested", "state": "REQUESTED"}
+{"t": "2026-12-07T14:23:10.615676+00:00", "event": "window_lost", "shipment_id": "LTB120719463085", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:23:14.125590+00:00", "event": "window_lost", "shipment_id": "LTB120719463036", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:23:16.259636+00:00", "event": "milestone", "shipment_id": "LTB120719463020", "step": "cancel_done", "state": "CANCELLED"}
+{"t": "2026-12-07T14:23:24.422333+00:00", "event": "milestone", "shipment_id": "LTB120719463058", "step": "held", "turn": "t2", "attempt": 1}
+{"t": "2026-12-07T14:23:25.099885+00:00", "event": "window_lost", "shipment_id": "LTB120719463056", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:23:25.511325+00:00", "event": "request_failed", "shipment_id": "LTB120719463087", "state": "HELD", "http": 200}
+{"t": "2026-12-07T14:23:28.651125+00:00", "event": "milestone", "shipment_id": "LTB120719463079", "step": "held", "turn": "t2", "attempt": 1}
+{"t": "2026-12-07T14:23:31.221449+00:00", "event": "milestone", "shipment_id": "LTB120719463050", "step": "held", "turn": "t2", "attempt": 1}
+{"t": "2026-12-07T14:23:37.285209+00:00", "event": "milestone", "shipment_id": "LTB120719463040", "step": "options_shown", "turn": "t2.retry", "n": 3}
+{"t": "2026-12-07T14:23:38.194402+00:00", "event": "milestone", "shipment_id": "LTB120719463058", "step": "requested", "state": "REQUESTED"}
+{"t": "2026-12-07T14:23:38.408003+00:00", "event": "window_lost", "shipment_id": "LTB120719463035", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:23:39.886758+00:00", "event": "window_lost", "shipment_id": "LTB120719463007", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:23:40.397352+00:00", "event": "window_lost", "shipment_id": "LTB120719463022", "state": "NONE", "http": 200, "told_clearly": false, "attempt": 1}
+{"t": "2026-12-07T14:23:42.308402+00:00", "event": "request_failed", "shipment_id": "LTB120719463050", "state": "HELD", "http": 200}
+{"t": "2026-12-07T14:23:44.887542+00:00", "event": "window_lost", "shipment_id": "LTB120719463093", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:23:46.525429+00:00", "event": "window_lost", "shipment_id": "LTB120719463075", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:23:47.209622+00:00", "event": "milestone", "shipment_id": "LTB120719463079", "step": "requested", "state": "REQUESTED"}
+{"t": "2026-12-07T14:23:48.931331+00:00", "event": "window_lost", "shipment_id": "LTB120719463005", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:23:52.410913+00:00", "event": "window_lost", "shipment_id": "LTB120719463088", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:23:55.574175+00:00", "event": "milestone", "shipment_id": "LTB120719463058", "step": "driver_gate_report"}
+{"t": "2026-12-07T14:24:34.533656+00:00", "event": "no_options", "shipment_id": "LTB120719463078", "turn": "t2.retry", "http": 200}
+{"t": "2026-12-07T14:24:35.014553+00:00", "event": "window_lost", "shipment_id": "LTB120719463099", "state": "NONE", "http": 200, "told_clearly": false, "attempt": 1}
+{"t": "2026-12-07T14:25:34.144358+00:00", "event": "no_options", "shipment_id": "LTB120719463051", "turn": "t2.retry", "http": 200}
+{"t": "2026-12-07T14:25:40.403814+00:00", "event": "milestone", "shipment_id": "LTB120719463078", "step": "held", "turn": "t2", "attempt": 1}
+{"t": "2026-12-07T14:25:44.961713+00:00", "event": "window_lost", "shipment_id": "LTB120719463040", "state": "NONE", "http": 200, "told_clearly": true, "attempt": 1}
+{"t": "2026-12-07T14:25:57.009425+00:00", "event": "milestone", "shipment_id": "LTB120719463078", "step": "requested", "state": "REQUESTED"}
+{"t": "2026-12-07T14:26:24.673977+00:00", "event": "milestone", "shipment_id": "LTB120719463051", "step": "held", "turn": "t2", "attempt": 1}
+{"t": "2026-12-07T14:27:19.808943+00:00", "event": "request_failed", "shipment_id": "LTB120719463051", "state": "HELD", "http": 200}
+{"t": "2026-12-07T14:27:19.809248+00:00", "event": "drivers_done", "n": 100}
+{"t": "2026-12-07T14:27:19.809344+00:00", "event": "drain_start"}
+{"t": "2026-12-07T14:27:19.809445+00:00", "event": "drain_end", "seconds": 598}
+{"t": "2026-12-07T14:27:39.826566+00:00", "event": "customers_stop"}
+{"t": "2026-12-07T14:27:39.827021+00:00", "event": "run_end"}

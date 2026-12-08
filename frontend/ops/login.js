@@ -2,6 +2,7 @@
 // not bounce back to this same page. Messages come from the public /config map.
 import { h, clear } from "/app/shared/dom.js";
 import { getConfig } from "/app/shared/config.js";
+import { themeToggle } from "/app/shared/theme.js";
 
 const main = document.getElementById("main");
 const params = new URLSearchParams(location.search);
@@ -23,9 +24,10 @@ const pass = h("input", { name: "password", type: "password", autocomplete: "cur
 const submit = h("button", { class: "big", type: "submit", "data-testid": "login-submit" }, "Sign in");
 const box = h("div");
 const form = h("form", { class: "login card" },
-  h("h1", null, "Sign in"), box,
+  h("span", { class: "logo-mark", "aria-hidden": "true" }, "S"),
+  h("h1", null, "Sign in"), h("p", { class: "sub" }, "Ops console for SetuHaul staff."), box,
   h("label", null, "Username", user), h("label", null, "Password", pass), submit);
-main.append(form);
+main.append(h("div", { class: "theme-float" }, themeToggle()), form);
 
 function fail(text) {
   clear(box, h("div", { class: "flash err", role: "alert", "data-testid": "flash" }, text));

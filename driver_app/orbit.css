@@ -1,0 +1,327 @@
+/* SetuHaul "Orbit" for the Gradio driver chat. System fonts only, no remote assets.
+   Dark is the default; the light "Daylight" theme follows the device (prefers-color-scheme). */
+:root, .gradio-container, .dark {
+  --o-bg-0:#05070D; --o-bg-1:#0A0F1C; --o-surface:rgba(17,24,39,.58); --o-surface-2:rgba(30,41,59,.55);
+  --o-stroke:rgba(148,163,184,.14); --o-stroke-2:rgba(148,163,184,.28);
+  --o-text:#E6EDF7; --o-text-2:#9AA8BC; --o-text-3:#8494AA;
+  --o-cyan:#22D3EE; --o-indigo:#6366F1; --o-violet:#A78BFA; --o-mint:#34D399; --o-amber:#FBBF24; --o-rose:#FB7185;
+  --o-grad:linear-gradient(135deg,#22D3EE 0%,#6366F1 55%,#A78BFA 100%);
+  --o-glow:0 0 0 1px rgba(34,211,238,.35),0 0 24px rgba(34,211,238,.22);
+  --o-shadow:0 10px 30px rgba(0,0,0,.35); --o-blur:blur(16px) saturate(140%);
+  --o-aurora:.12; --o-grid:.03; --o-bubble-text:#fff;
+  --o-mono:ui-monospace,"SF Mono","Cascadia Mono","Cascadia Code","JetBrains Mono",Consolas,"Roboto Mono","Liberation Mono",Menlo,monospace;
+}
+/* The light theme (prefers-color-scheme) lives in orbit-light.css and is injected through <head>: Gradio rewrites
+   selectors inside @media blocks of css_paths, which breaks :root overrides. */
+
+/* Re-map Gradio's own variables onto the Orbit palette, so every built-in widget follows it. */
+:root, .gradio-container, .dark {
+  --body-background-fill:transparent;
+  --background-fill-primary:transparent;
+  --background-fill-secondary:var(--o-surface-2);
+  --body-text-color:var(--o-text);
+  --body-text-color-subdued:var(--o-text-2);
+  --block-background-fill:transparent;
+  --block-border-color:transparent;
+  --block-border-width:0px;
+  --block-shadow:none;
+  --block-label-text-color:var(--o-text-3);
+  --block-title-text-color:var(--o-text-3);
+  --block-label-background-fill:transparent;
+  --border-color-primary:var(--o-stroke);
+  --border-color-accent:var(--o-cyan);
+  --input-background-fill:color-mix(in srgb, var(--o-bg-1) 70%, transparent);
+  --input-background-fill-focus:color-mix(in srgb, var(--o-bg-1) 85%, transparent);
+  --input-background-fill-hover:color-mix(in srgb, var(--o-bg-1) 80%, transparent);
+  --input-border-color:var(--o-stroke-2);
+  --input-border-color-focus:var(--o-cyan);
+  --input-border-color-hover:var(--o-cyan);
+  --input-shadow:none;
+  --input-shadow-focus:var(--o-glow);
+  --input-placeholder-color:var(--o-text-3);
+  --input-radius:12px;
+  --button-secondary-background-fill:var(--o-surface);
+  --button-secondary-background-fill-hover:var(--o-surface-2);
+  --button-secondary-text-color:var(--o-text);
+  --button-secondary-border-color:var(--o-stroke-2);
+  --button-secondary-border-color-hover:var(--o-cyan);
+  --button-primary-background-fill:var(--o-grad);
+  --button-primary-background-fill-hover:var(--o-grad);
+  --button-primary-text-color:#fff;
+  --button-primary-border-color:transparent;
+  --color-accent:var(--o-cyan);
+  --link-text-color:var(--o-cyan);
+  --link-text-color-hover:var(--o-cyan);
+  --link-text-color-active:var(--o-cyan);
+  --link-text-color-visited:var(--o-violet);
+  --chatbot-body-text-size:15px;
+  --code-background-fill:var(--o-surface-2);
+}
+
+html, body, gradio-app { background:var(--o-bg-0) !important; color:var(--o-text); }
+gradio-app { background:transparent !important; }
+body {
+  min-height:100vh; min-height:100dvh;
+  background:
+    radial-gradient(60% 45% at 0% 0%, rgba(34,211,238,var(--o-aurora)), transparent 70%),
+    radial-gradient(55% 45% at 100% 0%, rgba(167,139,250,var(--o-aurora)), transparent 70%),
+    linear-gradient(rgba(148,163,184,var(--o-grid)) 1px, transparent 1px) 0 0/40px 40px,
+    linear-gradient(90deg, rgba(148,163,184,var(--o-grid)) 1px, transparent 1px) 0 0/40px 40px,
+    var(--o-bg-0) !important;
+  background-attachment:fixed !important;
+  font-family:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+footer, .built-with, .show-api { display:none !important; }
+
+.gradio-container {
+  background:transparent !important;
+  max-width:560px !important; margin:0 auto !important; padding:0 14px 20px !important;
+}
+.gradio-container > .column, .gradio-container .column { gap:14px; }
+.gradio-container .block, .gradio-container .form, .gradio-container .gr-group, .gradio-container .group {
+  background:transparent; border:0; box-shadow:none;
+}
+
+/* Header */
+#orbit-header { padding:0 !important; position:sticky; top:0; z-index:20; margin:0 -14px; }
+.orbit-head {
+  display:flex; align-items:center; gap:10px; padding:12px 16px; min-height:56px;
+  background:var(--o-surface); backdrop-filter:var(--o-blur); -webkit-backdrop-filter:var(--o-blur);
+  border-bottom:1px solid var(--o-stroke);
+}
+.orbit-logo {
+  width:32px; height:32px; border-radius:10px; background:var(--o-grad); color:#fff; font-weight:800;
+  display:grid; place-items:center; font-size:1rem; box-shadow:var(--o-glow);
+}
+.orbit-name { font-weight:650; letter-spacing:-.01em; font-size:1.1rem; color:var(--o-text); }
+.orbit-tag {
+  font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; color:var(--o-text-2);
+  border:1px solid var(--o-stroke-2); border-radius:999px; padding:3px 9px;
+}
+.orbit-online {
+  margin-left:auto; width:9px; height:9px; border-radius:50%; background:var(--o-mint);
+  box-shadow:0 0 0 0 rgba(52,211,153,.6); animation:orbit-pulse 2s infinite;
+}
+@keyframes orbit-pulse { 70% { box-shadow:0 0 0 8px rgba(52,211,153,0); } 100% { box-shadow:0 0 0 0 rgba(52,211,153,0); } }
+
+/* Glass panels: sign-in card, booking ticket. Gradio nests two elements with the same id for a group. */
+.gradio-container .main { padding:0 !important; }
+#signin-card, #chat-card, #signin-card .styler, #chat-card .styler { background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important; }
+#signin-card #signin-card, #booking-card {
+  background:var(--o-surface) !important; backdrop-filter:var(--o-blur); -webkit-backdrop-filter:var(--o-blur);
+  border:1px solid var(--o-stroke) !important; border-radius:20px !important;
+  box-shadow:var(--o-shadow), inset 0 1px 0 rgba(255,255,255,.04) !important;
+  padding:18px !important; animation:orbit-up .18s ease-out;
+}
+#signin-card #signin-card { margin-top:18px; }
+#signin-card .styler { display:flex; flex-direction:column; gap:14px; }
+#signin-card .block { background:transparent !important; padding:0 !important; }
+#chat-card .styler { display:flex; flex-direction:column; gap:12px; }
+.orbit-lead h3 { margin:0 0 4px; font-weight:650; letter-spacing:-.01em; font-size:1.35rem; color:var(--o-text); }
+.orbit-lead p { margin:0; color:var(--o-text-2); font-size:.92rem; }
+@keyframes orbit-up { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+
+/* Labels as eyebrow text */
+.gradio-container label > span, .gradio-container [data-testid="block-info"] {
+  font-size:.72rem !important; text-transform:uppercase; letter-spacing:.12em; color:var(--o-text-3) !important; font-weight:600;
+  background:transparent !important;
+}
+.gradio-container input, .gradio-container textarea { color:var(--o-text) !important; font-size:16px !important; }
+.gradio-container input[type=text], .gradio-container textarea, .gradio-container .container input {
+  border:1px solid var(--o-stroke-2) !important; border-radius:12px !important; min-height:44px;
+}
+.gradio-container input:focus, .gradio-container textarea:focus { box-shadow:var(--o-glow) !important; outline:none; border-color:var(--o-cyan) !important; }
+#code-box input, #code-box textarea, #truck-box input, #truck-box textarea { font-family:var(--o-mono); letter-spacing:.04em; }
+
+/* Buttons */
+.gradio-container button { min-height:44px; transition:transform .15s, box-shadow .15s, border-color .15s; }
+.gradio-container button.primary { background:var(--o-grad) !important; color:#fff !important; border:0 !important; font-weight:600; }
+.gradio-container button.primary:hover { transform:translateY(-1px); box-shadow:var(--o-glow); }
+.gradio-container button:focus-visible { outline:2px solid var(--o-cyan); outline-offset:2px; }
+.gradio-container button:disabled { opacity:.45; box-shadow:none; }
+#signin-btn { width:100%; min-height:52px !important; font-size:1rem !important; }
+#signout-btn { background:transparent !important; border:1px solid var(--o-stroke-2) !important; color:var(--o-text-2) !important; align-self:center; max-width:160px; margin:0 auto; }
+#signout-btn:hover { border-color:var(--o-rose) !important; color:var(--o-rose) !important; }
+
+/* Messages from the app */
+#error-msg .prose { color:var(--o-rose); }
+#error-msg .prose p, #notice-msg .prose p { margin:0; }
+#error-msg .md:not(:empty), #notice-msg .md:not(:empty) { display:block; }
+#error-msg .md:not(:empty) { background:color-mix(in srgb, var(--o-rose) 12%, transparent); border:1px solid color-mix(in srgb, var(--o-rose) 35%, transparent); border-radius:12px; padding:10px 14px; }
+#notice-msg .md:not(:empty) { background:color-mix(in srgb, var(--o-cyan) 10%, transparent); border:1px solid color-mix(in srgb, var(--o-cyan) 30%, transparent); border-radius:12px; padding:10px 14px; color:var(--o-text); font-size:.9rem; }
+
+/* Booking ticket */
+#booking-card .prose { color:var(--o-text); }
+#booking-card p { margin:0 0 10px; }
+#booking-card p strong {
+  display:inline-block; font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; font-weight:700;
+  color:var(--o-amber); background:color-mix(in srgb, var(--o-amber) 14%, transparent);
+  border-radius:999px; padding:4px 10px;
+}
+#booking-card ul { list-style:none; margin:0; padding:10px 0 0; border-top:1px dashed var(--o-stroke-2);
+  display:grid; grid-template-columns:1fr 1fr; gap:12px 16px; }
+#booking-card li { margin:0; padding:0; display:flex; flex-direction:column; gap:2px; font-size:.72rem;
+  text-transform:uppercase; letter-spacing:.12em; color:var(--o-text-3); }
+#booking-card li strong { font-family:var(--o-mono); font-variant-numeric:tabular-nums; font-size:1.05rem; letter-spacing:0;
+  text-transform:none; font-weight:600; color:var(--o-text); overflow-wrap:anywhere; }
+#booking-card li:nth-child(-n+3) { grid-column:1 / -1; }
+#booking-card li:nth-child(3) strong, #booking-card li:nth-child(4) strong {
+  font-size:1.4rem; font-weight:600; color:var(--o-cyan);
+}
+
+/* Chat */
+#orbit-chat { background:transparent !important; border:0 !important; }
+#orbit-chat .bubble-wrap, #orbit-chat .wrapper, #orbit-chat .message-wrap { background:transparent !important; }
+#orbit-chat .message-row { margin:4px 0; }
+#orbit-chat .bubble-wrap, #orbit-chat .wrapper { background:transparent !important; }
+#orbit-chat .message-wrap { padding:4px 0 !important; gap:6px; }
+#orbit-chat .flex-wrap.role { background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important;
+  display:flex; flex-direction:column; gap:6px; max-width:100%; flex:0 1 auto; }
+/* cap the ROW (sized against the chat), not the role inside it: Gradio shrink-wraps the row, so a % cap on the
+   role resolved against the shrunk row and squeezed short bubbles ("YES" wrapped to "YE / S") */
+#orbit-chat .message-row { max-width:88% !important; }
+#orbit-chat .user-row .flex-wrap.role { align-items:flex-end; margin-left:auto; }
+#orbit-chat .bot-row .flex-wrap.role { align-items:flex-start; }
+#orbit-chat .message.panel-full-width {
+  border-radius:18px !important; padding:10px 14px !important; font-size:15px; line-height:1.45; box-shadow:none; width:auto !important;
+  overflow-wrap:break-word; word-break:normal; max-width:100%; /* "anywhere" let short bubbles shrink to 1 char wide */
+}
+#orbit-chat .bot-row .message.panel-full-width {
+  background:var(--o-surface) !important; border:1px solid var(--o-stroke) !important; color:var(--o-text) !important;
+  backdrop-filter:var(--o-blur); -webkit-backdrop-filter:var(--o-blur); border-bottom-left-radius:6px !important;
+}
+#orbit-chat .user-row .message.panel-full-width {
+  background:var(--o-grad) !important; border:0 !important; color:#fff !important; border-bottom-right-radius:6px !important;
+  box-shadow:0 6px 18px rgba(99,102,241,.28);
+}
+#orbit-chat .user-row .message * { color:#fff !important; }
+/* Only the sender label line is small caps cyan: it is rendered as its own first paragraph holding nothing but one bold run
+   (driver_app.app._chat_view). Bold inside the reply stays normal bold at body size. */
+#orbit-chat .bot-row .message p:first-child > strong:only-child {
+  display:block; font-size:.68rem; text-transform:uppercase; letter-spacing:.12em; font-weight:700;
+  color:var(--o-cyan); margin-bottom:3px;
+}
+#orbit-chat .bot-row .message strong { font-weight:700; }
+#orbit-chat .message p + p { margin-top:6px; }
+#orbit-chat .message :not(pre) > code {
+  font-family:var(--o-mono); font-size:1em; padding:.05em .35em; border-radius:6px;
+  background:var(--o-surface-2); border:1px solid var(--o-stroke); color:inherit;
+}
+#orbit-chat .message p { margin:0; }
+#orbit-chat .avatar-container, #orbit-chat .avatar-image { display:none; }
+
+/* Quick actions as pill chips */
+#quick-row { flex-wrap:wrap !important; gap:8px !important; background:transparent !important; }
+#quick-row > * { flex:0 0 auto !important; min-width:0 !important; }
+.orbit-chip {
+  border-radius:999px !important; background:var(--o-surface) !important; border:1px solid var(--o-stroke-2) !important;
+  color:var(--o-text) !important; padding:0 16px !important; font-size:.9rem !important; font-weight:550; width:auto !important;
+  backdrop-filter:var(--o-blur);
+}
+.orbit-chip:hover { border-color:var(--o-cyan) !important; box-shadow:var(--o-glow); }
+
+/* Offered windows: chips (up to 3) or one dropdown + Pick (more). Separate from the action chips above. */
+#opt-chips, #opt-pick { flex-wrap:wrap !important; gap:8px !important; background:transparent !important; align-items:stretch; }
+#opt-chips > *, #opt-pick > * { min-width:0 !important; }
+#opt-chips:not(:has(button:not(.hidden))), #opt-pick:not(:has(button:not(.hidden))) { display:none !important; }
+.orbit-opt {
+  flex:1 1 auto !important; border-radius:14px !important; background:var(--o-surface) !important; color:var(--o-text) !important;
+  border:1px solid var(--o-stroke-2) !important; padding:8px 14px !important; font-size:.9rem !important; font-weight:600;
+  font-variant-numeric:tabular-nums; width:auto !important; text-align:left; backdrop-filter:var(--o-blur);
+}
+.orbit-opt:hover { border-color:var(--o-cyan) !important; box-shadow:var(--o-glow); }
+#opt-pick { flex-wrap:nowrap !important; align-items:center; }
+#opt-pick #opt-dropdown { flex:1 1 auto !important; min-width:0 !important; }
+#opt-dropdown input, #opt-dropdown .wrap, #opt-dropdown .wrap-inner {
+  background:var(--o-surface) !important; color:var(--o-text) !important; border-radius:14px !important;
+  border:1px solid var(--o-stroke-2) !important; box-shadow:none !important;
+}
+#opt-dropdown .options, #opt-dropdown ul.option-list {
+  background:var(--o-bg-1) !important; border:1px solid var(--o-stroke-2) !important; border-radius:14px !important;
+  box-shadow:var(--o-shadow); color:var(--o-text) !important; opacity:1 !important;
+}
+#opt-dropdown li.item { color:var(--o-text) !important; background:transparent !important; font-variant-numeric:tabular-nums; padding:10px 12px; }
+#opt-dropdown li.item:hover, #opt-dropdown li.item.selected, #opt-dropdown li.item[aria-selected=true] { background:var(--o-surface-2) !important; }
+#opt-dropdown input::placeholder { color:var(--o-text-3); opacity:1; }
+#opt-dropdown .dropdown-arrow { fill:var(--o-text-2); }
+#opt-pick-btn { flex:0 0 auto !important; width:auto !important; min-width:84px; height:44px; border-radius:14px !important;
+  background:var(--o-grad) !important; color:#fff !important; border:0 !important; box-shadow:var(--o-glow); }
+
+/* Sticky composer */
+#composer {
+  position:sticky; bottom:0; z-index:15; align-items:center; gap:8px !important; flex-wrap:nowrap !important;
+  padding:10px; margin:0 -4px; border-radius:22px;
+  background:var(--o-surface) !important; backdrop-filter:var(--o-blur); -webkit-backdrop-filter:var(--o-blur);
+  border:1px solid var(--o-stroke) !important; box-shadow:var(--o-shadow);
+}
+#composer .block { padding:0 !important; }
+#msg-box { flex:1 1 auto !important; min-width:0 !important; }
+#msg-box textarea { border-radius:18px !important; padding:11px 14px !important; }
+#send-btn {
+  flex:0 0 48px !important; width:48px !important; min-width:48px !important; max-width:48px !important; height:48px; padding:0 !important;
+  border-radius:50% !important; font-size:0 !important; position:relative; box-shadow:var(--o-glow);
+}
+#send-btn::after {
+  content:""; position:absolute; inset:0; background:#fff;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat;
+}
+
+/* Scrollbars */
+.gradio-container *::-webkit-scrollbar { width:6px; height:6px; }
+.gradio-container *::-webkit-scrollbar-thumb { background:var(--o-stroke-2); border-radius:6px; }
+
+@media (min-width:700px) {
+  .gradio-container { padding-top:18px !important; }
+  #orbit-header { margin:0; border-radius:16px; overflow:hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important; }
+}
+
+/* Fix-ups found in the visual check */
+#orbit-header, #orbit-header .html-container, #orbit-header .prose { padding:0 !important; margin:0 !important; max-width:none !important; width:100%; }
+#orbit-header { margin:0 -14px !important; width:calc(100% + 28px); }
+#orbit-chat .bot.message, #orbit-chat .user.message { background:transparent !important; border:0 !important; padding:0 !important; box-shadow:none !important; }
+#orbit-chat .icon-button-wrapper { display:none !important; }
+.gradio-container .form { background:transparent !important; border:0 !important; box-shadow:none !important; gap:12px; }
+#orbit-chat .message-wrap, #orbit-chat .bubble-wrap { border:0 !important; }
+@media (min-width:700px) { #orbit-header { margin:0 !important; width:100%; } }
+#signin-card :is(.block, label, .form, .input-container, .container, .wrap) { background:transparent !important; box-shadow:none !important; }
+#signin-card #signin-card { overflow:hidden; }
+@media (min-width:700px) { #orbit-header { margin:0 0 4px !important; border:1px solid var(--o-stroke); } }
+.gradio-container textarea, .gradio-container input[type=text] {
+  background:color-mix(in srgb, var(--o-bg-1) 70%, transparent) !important; border:1px solid var(--o-stroke-2) !important;
+  border-radius:12px !important; padding:12px 14px !important; min-height:48px; box-shadow:none;
+}
+#composer textarea { min-height:48px; }
+.gradio-container button.lg, .gradio-container button.sm { border-radius:14px; }
+.gradio-container button.orbit-chip { border-radius:999px !important; }
+
+/* Chat as a bounded glass panel so the first bubble never reads as hidden under the notice */
+#orbit-chat { background:var(--o-surface) !important; border:1px solid var(--o-stroke) !important; border-radius:18px !important; overflow:hidden; padding:6px 10px !important; }
+#orbit-chat .message-wrap { padding:10px 0 !important; }
+#notice-msg { margin-bottom:0; position:relative; z-index:0; }
+
+/* Sign-in "how it works" */
+.orbit-how { list-style:none; margin:18px 4px 0; padding:0; display:grid; gap:10px; color:var(--o-text-2); font-size:.9rem; }
+.orbit-how li { display:flex; align-items:center; gap:12px; }
+.orbit-how b { width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:.78rem; font-family:var(--o-mono);
+  border:1px solid var(--o-stroke-2); color:var(--o-cyan); flex:none; }
+.orbit-orbit { height:120px; margin:10px auto 0; width:120px; border-radius:50%; border:1px dashed var(--o-stroke-2); position:relative; opacity:.7; }
+.orbit-orbit::after { content:""; position:absolute; top:-5px; left:55px; width:10px; height:10px; border-radius:50%; background:var(--o-grad); box-shadow:var(--o-glow); }
+
+/* Typing indicator: the temporary assistant bubble (driver_app.app.TYPING_HTML). Inherits the glass bubble; colours come
+   from the theme variables so dark and light (orbit-light.css) both work. */
+#orbit-chat .o-typing { display:inline-flex; align-items:center; gap:5px; height:20px; padding:0 2px; }
+#orbit-chat .o-typing i {
+  display:block; width:7px; height:7px; border-radius:50%; background:var(--o-cyan); opacity:.55;
+  animation:o-typing-bounce 1.2s infinite ease-in-out;
+}
+#orbit-chat .o-typing i:nth-child(2) { animation-delay:.16s; }
+#orbit-chat .o-typing i:nth-child(3) { animation-delay:.32s; }
+@keyframes o-typing-bounce { 0%,60%,100% { transform:translateY(0); opacity:.45; } 30% { transform:translateY(-5px); opacity:1; } }
+@media (prefers-reduced-motion: reduce) {
+  #orbit-chat .o-typing i { animation:none; opacity:.8; }
+}
+#send-btn[disabled], #send-btn:disabled { opacity:.55; cursor:progress; }

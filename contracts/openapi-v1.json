@@ -1494,7 +1494,7 @@
           "option_buttons": {
             "default": [],
             "items": {
-              "$ref": "#/components/schemas/QuickActionOut"
+              "$ref": "#/components/schemas/OptionButtonOut"
             },
             "title": "Option Buttons",
             "type": "array"
@@ -3268,6 +3268,35 @@
         "title": "OpsMessage",
         "type": "object"
       },
+      "OptionButtonOut": {
+        "additionalProperties": true,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "n": {
+            "default": 0,
+            "title": "N",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "text"
+        ],
+        "title": "OptionButtonOut",
+        "type": "object"
+      },
       "OrderCost": {
         "additionalProperties": true,
         "properties": {
@@ -4713,6 +4742,22 @@
           "start_slot_id"
         ],
         "title": "SlotOption",
+        "type": "object"
+      },
+      "SlotOptionList": {
+        "additionalProperties": true,
+        "description": "Lazy per-item options (BOOK_FIRST_SLOT) or alternatives (REQUESTED_BOOKING) for the approvals screen.",
+        "properties": {
+          "options": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SlotOption"
+            },
+            "title": "Options",
+            "type": "array"
+          }
+        },
+        "title": "SlotOptionList",
         "type": "object"
       },
       "SlotPicker": {
@@ -6276,6 +6321,7 @@
     },
     "/api/v1/ops/approval-queue": {
       "get": {
+        "description": "The queue WITHOUT slot options (those cost a slot search each): the screen fetches them per item, lazily.",
         "operationId": "approval_queue_api_v1_ops_approval_queue_get",
         "parameters": [
           {
@@ -6346,6 +6392,148 @@
           }
         ],
         "summary": "Approval Queue",
+        "tags": [
+          "ops"
+        ]
+      }
+    },
+    "/api/v1/ops/approval-queue/orders/{shipment_id}/options": {
+      "get": {
+        "description": "Ranked free feasible runs for ONE unbooked order (the old embedded `options`). Read-only; reserves nothing.",
+        "operationId": "approval_book_first_options_api_v1_ops_approval_queue_orders__shipment_id__options_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "shipment_id",
+            "required": true,
+            "schema": {
+              "title": "Shipment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlotOptionList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not signed in"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Role, facility, CSRF or Origin refused"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid request"
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "bearerSession": []
+          }
+        ],
+        "summary": "Approval Book First Options",
+        "tags": [
+          "ops"
+        ]
+      }
+    },
+    "/api/v1/ops/approval-queue/requests/{claim_id}/alternatives": {
+      "get": {
+        "description": "Other free feasible runs for ONE requested booking (the old embedded `alternatives`). Read-only.",
+        "operationId": "approval_request_alternatives_api_v1_ops_approval_queue_requests__claim_id__alternatives_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "claim_id",
+            "required": true,
+            "schema": {
+              "title": "Claim Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlotOptionList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not signed in"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Role, facility, CSRF or Origin refused"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid request"
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "bearerSession": []
+          }
+        ],
+        "summary": "Approval Request Alternatives",
         "tags": [
           "ops"
         ]

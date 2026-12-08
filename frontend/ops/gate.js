@@ -35,7 +35,7 @@ function run() {
       clear(found, h("div", { class: "card" }, ...(hits.length ? hits.map((t) => {
         const b = h("button", { class: "secondary", type: "button", "data-testid": "find-open" }, "Open");
         b.addEventListener("click", () => openDetail(t.shipment_id));
-        return h("div", null, h("b", null, t.registration_number || "—"), ` ${t.shipment_id} · ${t.order_reference || ""} · ${t.driver_name || "—"} `,
+        return h("div", null, h("b", { class: "plate" }, t.registration_number || "—"), ` ${t.shipment_id} · ${t.order_reference || ""} · ${t.driver_name || "—"} `,
           pill(t.current_status || ""), " ", b);
       }) : [h("p", { class: "muted" }, `No truck matches “${text}” at this facility.`)])));
     } catch (err) { flashError(err); }
@@ -90,7 +90,7 @@ function run() {
     const cols = [["expected", "Expected"], ["in_yard", "In yard"], ["at_dock", "At dock"], ["leaving", "Leaving"]];
     kids.push(h("div", { class: "cols" }, ...cols.map(([key, text]) => {
       const list = g[key] || [];
-      return h("section", { "aria-label": text, id: "col-" + key, "data-testid": "col-" + key },
+      return h("section", { class: "lane lane-" + key, "aria-label": text, id: "col-" + key, "data-testid": "col-" + key },
         h("h2", null, `${text} · ${list.length}`),
         ...(list.length ? list.map((c) => card(key, c)) : [h("p", { class: "muted" }, "Nobody here.")]),
         key === "leaving" ? h("p", { class: "muted" }, "Closed today: ", h("b", null, g.closed_today ?? 0)) : null);
@@ -100,11 +100,11 @@ function run() {
   }
 
   function card(key, c) {
-    const el = h("article", { class: "card" + (c.gap_flag || c.overrun ? " flag" : ""), "data-shipment": c.shipment_id,
+    const el = h("article", { class: "card gcard" + (c.gap_flag || c.overrun ? " flag" : ""), "data-shipment": c.shipment_id,
       "data-next": c.next_step || "", "data-testid": "gate-card" },
-      h("div", null, h("b", null, c.truck_registration || "—"), ` ${c.shipment_id} `, c.gap_flag ? pill("driver/staff gap", "err") : null),
+      h("div", { class: "gc-head" }, h("b", { class: "plate" }, c.truck_registration || "—"), h("span", { class: "mono sid-sm" }, c.shipment_id), c.gap_flag ? pill("driver/staff gap", "err") : null),
       h("div", { class: "muted" }, `${c.order_reference || ""} · ${c.driver_name || "—"}`));
-    if (c.booked_dock_code) el.append(h("div", null, `Booked ${c.booked_dock_code} · ${time(c.window_start, tz)}–${time(c.window_end, tz)}`));
+    if (c.booked_dock_code) el.append(h("div", { class: "gc-line" }, `Booked ${c.booked_dock_code} · ${time(c.window_start, tz)}–${time(c.window_end, tz)}`));
     if (key === "expected") {
       el.append(h("div", null, `ETA ${c.eta && c.eta.point ? time(c.eta.point, tz) : "—"} · arrive by ${time(c.arrive_by, tz)} `,
         c.minutes_to_window !== null && c.minutes_to_window !== undefined && c.minutes_to_window < 0 ? pill("late", "err") : null));
@@ -144,7 +144,7 @@ function run() {
     const close = h("button", { class: "secondary", type: "button" }, "Close");
     close.addEventListener("click", () => { openCard = null; clear(detail); });
     const el = h("div", { class: "card", id: "card-detail", "data-shipment": c.shipment_id, "data-testid": "card-detail" },
-      h("h2", null, `${c.truck_registration || "—"} · ${c.shipment_id} `, close),
+      h("h2", { class: "detail-title" }, h("span", { class: "plate" }, c.truck_registration || "—"), ` · ${c.shipment_id} `, close),
       h("dl", { class: "kv" }, h("dt", null, "Order"), h("dd", null, c.order_reference || "—"),
         h("dt", null, "Driver"), h("dd", null, c.driver_name || "—"),
         h("dt", null, "Booking"), h("dd", null, c.booked_dock_code

@@ -1,0 +1,10 @@
+{"t": "2026-12-07T12:37:58.656708+00:00", "kind": "ops.login", "ms": 1139.9, "status": 200, "actor": "ops2"}
+{"t": "2026-12-07T12:37:58.685774+00:00", "kind": "ops.login", "ms": 1311.3, "status": 200, "actor": "ops1"}
+{"t": "2026-12-07T12:38:00.729747+00:00", "kind": "ops.gate", "ms": 1103.2, "status": 200, "actor": "ops2", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:38:09.842332+00:00", "kind": "ops.list_approvals", "ms": 10004.6, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:38:10.737644+00:00", "kind": "ops.list_approvals", "ms": 10007.6, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:38:10.816847+00:00", "kind": "ops.gate", "ms": 974.3, "status": 200, "actor": "ops1", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:38:13.961700+00:00", "kind": "ops.gate", "ms": 620.9, "status": 200, "actor": "ops1", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:38:23.407421+00:00", "kind": "ops.list_approvals", "ms": 10021.9, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:38:23.976197+00:00", "kind": "ops.list_approvals", "ms": 10014.3, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:38:24.859861+00:00", "kind": "ops.gate", "ms": 1452.2, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}

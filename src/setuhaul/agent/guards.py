@@ -189,6 +189,22 @@ def strip_reasoning(text: str) -> str:
     return _STRAY_TAG.sub("", out).strip()
 
 
+_OPTION_ID = re.compile(
+    r"(?:\(\s*)?(?:\b(?:option[ _-]?id|option)\b\s*[:=#]?\s*)?`?\bOPT-[A-Za-z0-9_-]+`?(?:\s*\))?", re.I)
+
+
+def strip_option_ids(text: str) -> str:
+    """Remove internal option ids ("(option OPT-...)", "option_id: OPT-...", bare "OPT-...") from a driver reply.
+    They are handles for hold_window only. Narrow on purpose: only the id, its label and its brackets go."""
+    if not text or "OPT-" not in text.upper():
+        return text
+    out = _OPTION_ID.sub("", text)
+    out = re.sub(r"\(\s*\)", "", out)
+    out = re.sub(r"[ \t]+([,.;:!?])", r"\1", out)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    return re.sub(r"[ \t]+\n", "\n", out).strip()
+
+
 def _norm_id(value: str) -> str:
     return re.sub(r"[-_ ]", "", value).upper()
 

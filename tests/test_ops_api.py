@@ -2,6 +2,8 @@
 and the read models. Real PostgreSQL, FakeClock, signed-in TestClient."""
 from __future__ import annotations
 
+import json
+import time
 from datetime import datetime, timedelta
 
 import pytest
@@ -587,11 +589,24 @@ def test_approval_queue(ops, world, clock, settings, ops_engine):
     q = ops.get("/api/ops/approval-queue", facility_id=world.facility_id).json()
     assert {x["shipment_id"] for x in q["book_first"]} == {fresh, other}
     first = next(x for x in q["book_first"] if x["shipment_id"] == fresh)
-    assert first["options"] and first["options"][0]["start_slot_id"] and len(first["options"]) <= settings.max_options_shown
+    assert first["options"] == []  # the list carries no slot searches; options are fetched per item
+    got = ops.get(f"/api/ops/approval-queue/orders/{fresh}/options").json()["options"]
+    assert got and got[0]["start_slot_id"] and len(got) <= settings.max_options_shown
+    with ops_engine.connect() as c:  # same answer the old embedded field had
+        from setuhaul.api.ops import to_plain
+        from setuhaul.ops_views import slot_options
+        old = to_plain(slot_options(c, fresh, clock.now(), settings))
+    keys = ("start_slot_id", "slot_ids", "dock_id", "dock_code", "facility_id", "slot_count", "warnings", "fit_tier")
+    assert [{k: o[k] for k in keys} for o in got] == [{k: o[k] for k in keys} for o in old]
+    first = {**first, "options": got}
     assert first["kind"] == "BOOK_FIRST_SLOT" and first["overdue"] is True
     (r,) = q["requests"]
     assert r["claim_id"] == claim and r["overdue"] is True and r["waiting_min"] >= settings.request_overdue_min
-    assert r["slot_ids"] == [world.slot(0, 9)] and all(world.slot(0, 9) not in a["slot_ids"] for a in r["alternatives"])
+    assert r["slot_ids"] == [world.slot(0, 9)] and r["alternatives"] == []
+    alts = ops.get(f"/api/ops/approval-queue/requests/{claim}/alternatives").json()["options"]
+    assert alts and all(world.slot(0, 9) not in a["slot_ids"] for a in alts)
+    assert ops.get("/api/ops/approval-queue/requests/nope/alternatives").status_code == 404
+    assert ops.get("/api/ops/approval-queue/orders/NOPE/options").status_code == 404
     # oldest first
     assert [x["waiting_min"] for x in q["book_first"]] == sorted((x["waiting_min"] for x in q["book_first"]), reverse=True)
     # the option can be booked straight away
@@ -600,6 +615,34 @@ def test_approval_queue(ops, world, clock, settings, ops_engine):
                     ).status_code == 200
     q = ops.get("/api/ops/approval-queue", facility_id=world.facility_id).json()
     assert fresh not in {x["shipment_id"] for x in q["book_first"]}
+
+
+def test_approval_queue_with_100_orders_runs_no_slot_search(ops, world, monkeypatch):
+    """Load-test bug 1: the list call must never run slot_options (0.35 s CPU each)."""
+    from setuhaul.ops_views import queues
+    world.shipments(100)
+    calls = []
+    real = queues.slot_options
+    monkeypatch.setattr(queues, "slot_options", lambda *a, **k: calls.append(1) or real(*a, **k))
+    t0 = time.perf_counter()
+    q = ops.get("/api/ops/approval-queue", facility_id=world.facility_id).json()
+    took = time.perf_counter() - t0
+    print(f"approval-queue, {len(q['book_first'])} orders: {took:.3f}s, slot_options calls: {len(calls)}")
+    assert len(q["book_first"]) == 100 and calls == [] and took < 3.0
+    assert all(x["options"] == [] for x in q["book_first"])
+    # the per-item endpoint still searches (once, for that one order)
+    one = ops.get(f"/api/ops/approval-queue/orders/{q['book_first'][0]['shipment_id']}/options")
+    assert one.status_code == 200 and len(calls) == 0  # served through ops_views.slot_options, not the patched alias
+
+
+def test_approval_queue_read_has_statement_timeout(ops, world, settings, monkeypatch):
+    """A runaway query is cut off server-side (config ops_read_statement_timeout_ms) and answers 503, not a hang."""
+    from setuhaul import ops_views
+    monkeypatch.setattr(settings, "ops_read_statement_timeout_ms", 100)
+    monkeypatch.setattr(ops_views, "approval_queue", lambda conn, *a, **k: conn.execute(text("SELECT pg_sleep(3)")))
+    t0 = time.perf_counter()
+    r = ops.get("/api/ops/approval-queue", facility_id=world.facility_id)
+    assert r.status_code == 503 and r.json()["detail"]["outcome"] == "READ_TIMEOUT" and time.perf_counter() - t0 < 2.5
 
 
 def test_dock_timeline_shows_runs_and_unfit_alerts(make_world, make_api, clock, settings):

@@ -1,0 +1,138 @@
+{
+ "run_id": "BF-1207-223937",
+ "label": "BF",
+ "generated_at": "2026-12-07T17:14:36.407463+00:00",
+ "window_start": "2026-12-07T17:10:28.667382+00:00",
+ "shipments": 100,
+ "overall": "pass",
+ "checks": {
+  "double_booking": {
+   "status": "pass",
+   "summary": "no slot has more than one active claim",
+   "counts": {
+    "slots_with_multiple_active_claims": 0,
+    "slots_with_multiple_active_appointments": 0,
+    "shipments_with_two_confirmed_bookings": 0,
+    "unique_index_present": 1,
+    "contested_slots": 0
+   },
+   "offenders": {
+    "slot_ids": [],
+    "shipment_ids": []
+   }
+  },
+  "confirmed_by_ops": {
+   "status": "pass",
+   "summary": "every confirmed booking has an ops actor in the audit log",
+   "counts": {
+    "confirmed_claims": 0,
+    "without_ops_actor": 0,
+    "confirm_audit_by_non_ops_actor": 0
+   },
+   "offenders": {
+    "shipment_ids": [],
+    "claim_ids": []
+   }
+  },
+  "holds_resolved": {
+   "status": "pass",
+   "summary": "every hold resolved (grace 120s)",
+   "counts": {
+    "holds_total": 0,
+    "expired": 0,
+    "released": 0,
+    "cancelled": 0,
+    "requested_or_later": 0,
+    "still_held_within_grace": 0,
+    "held_past_expiry": 0
+   },
+   "offenders": {
+    "claim_ids": [],
+    "shipment_ids": []
+   }
+  },
+  "driver_daily_cap": {
+   "status": "pass",
+   "summary": "no driver above 8 slots per local day",
+   "counts": {
+    "cap": 8,
+    "driver_days_checked": 0,
+    "peak_slots_per_driver_day": 0,
+    "over_cap": 0
+   },
+   "offenders": {
+    "driver_days": []
+   }
+  },
+  "orphans_and_consistency": {
+   "status": "pass",
+   "summary": "claims, slots and appointments agree",
+   "counts": {
+    "claims_checked": 0,
+    "missing_shipments": 0,
+    "orphan_claims": 0,
+    "claim_appointment_mismatch": 0,
+    "status_inconsistent": 0,
+    "active_appointment_without_claim": 0
+   },
+   "offenders": {
+    "shipment_ids": [],
+    "claim_ids": [],
+    "appointment_ids": []
+   }
+  },
+  "stages": {
+   "status": "pass",
+   "summary": "stages monotonic; only staff/ops set stages",
+   "counts": {
+    "stage_events": 0,
+    "shipments_with_stages": 0,
+    "driver_reports": 0,
+    "non_monotonic_shipments": 0,
+    "events_set_by_driver": 0,
+    "status_moved_by_report_only": 0
+   },
+   "offenders": {
+    "shipment_ids": []
+   }
+  },
+  "metering_and_traces": {
+   "status": "pass",
+   "summary": "usage and spans present for every shipment; no free text in usage",
+   "counts": {
+    "shipments": 100,
+    "with_usage": 100,
+    "with_spans": 100,
+    "usage_rows": 2454,
+    "span_rows": 20322,
+    "usage_rows_with_free_text": 0
+   },
+   "offenders": {
+    "no_usage_shipment_ids": [],
+    "no_span_shipment_ids": []
+   },
+   "cost": {
+    "total": 0.0,
+    "currency": null,
+    "tokens_in": 0.0,
+    "tokens_out": 0.0,
+    "unpriced_rows": 0,
+    "is_estimate": false,
+    "models": [],
+    "llm_calls_rows": 0
+   }
+  },
+  "escalations": {
+   "status": "pass",
+   "summary": "98 escalations raised",
+   "counts": {
+    "total": 98,
+    "trigger_E10": 98
+   },
+   "offenders": {},
+   "by_trigger": {
+    "E10": 98
+   }
+  }
+ }
+}

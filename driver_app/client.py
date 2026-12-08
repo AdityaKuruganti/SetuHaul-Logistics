@@ -29,6 +29,7 @@ FRIENDLY = {
     "RATE_LIMITED": "You are sending messages too fast. Please wait a moment and try again.",
     "TOO_LONG": "That message is too long. Please shorten it.",
     "INVALID": "That message could not be sent. Please check it and try again.",
+    "SERVICE_OVERLOADED": "The chat is busy right now. Please send your message again in a moment.",
     "BUSY": "The chat is busy right now. Please send your message again in a moment.",
     "FAILED": "Sorry, I could not process that message. Please send it again.",
 }

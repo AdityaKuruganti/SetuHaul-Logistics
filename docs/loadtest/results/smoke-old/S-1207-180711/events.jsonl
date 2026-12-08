@@ -1,0 +1,9 @@
+{"t": "2026-12-07T12:37:57.288557+00:00", "event": "run_start", "label": "S", "orders": 0, "drivers": 10, "customers": 10, "ops": 2, "llm": "loadfake"}
+{"t": "2026-12-07T12:37:57.288919+00:00", "event": "drivers_done", "n": 0}
+{"t": "2026-12-07T12:37:57.289090+00:00", "event": "drain_start"}
+{"t": "2026-12-07T12:37:57.298015+00:00", "event": "customers_no_orders"}
+{"t": "2026-12-07T12:37:57.374103+00:00", "event": "ops_start", "users": 2}
+{"t": "2026-12-07T12:37:57.523833+00:00", "event": "drain_poll", "pending": 0, "confirmed_open": 0}
+{"t": "2026-12-07T12:37:57.524008+00:00", "event": "drain_end", "seconds": 0}
+{"t": "2026-12-07T12:38:24.860476+00:00", "event": "ops_stop"}
+{"t": "2026-12-07T12:38:24.860721+00:00", "event": "run_end"}

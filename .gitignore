@@ -38,3 +38,7 @@ htmlcov/
 !*.hcl.example
 backend.tf
 !.terraform.lock.hcl
+
+# load test secrets
+scripts/loadtest/.secrets.json
+scripts/loadtest/.local/

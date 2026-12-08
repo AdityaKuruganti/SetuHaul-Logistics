@@ -1,0 +1,61 @@
+# Isolated LOAD-TEST stack "loadstk": own subnet 172.30.0.0/16, ports web 8200 / api 8201. No postgres of its own:
+# it uses DB "setuhaul_load_test" on the orbit-pg container (host.docker.internal:5543). It never touches the live DB.
+# Start (run A, stand-in LLM):
+#   COMPOSE_PROJECT_NAME=loadstk LLM_PROVIDER=loadfake SETUHAUL_LOADFAKE_ENABLED=1 docker compose -f docker-compose.load.yml up -d
+# Run B: LLM_PROVIDER=openrouter (no SETUHAUL_LOADFAKE_ENABLED). The key / model id come from .env (never printed).
+# Images setuhaul:load, setuhaul-web:load, setuhaul-driver:load are built from the current tree (tags kept apart from orbit).
+x-app: &app
+  image: setuhaul:load
+  env_file:
+    - path: .env
+      required: false
+  extra_hosts: ["host.docker.internal:host-gateway"]
+  environment: &appenv
+    DATABASE_URL: postgresql+psycopg://setuhaul:setuhaul@host.docker.internal:5543/setuhaul_load_test
+    APP_ENV: development
+    SESSION_SECRET: load-test-session-secret-0123456789-abcdef
+    LLM_PROVIDER: ${LLM_PROVIDER:-loadfake}
+    SETUHAUL_LOADFAKE_ENABLED: ${SETUHAUL_LOADFAKE_ENABLED:-}
+    OTEL_EXPORTER: none
+    # every simulated client shares one source IP (the proxy), so the per-IP portal throttle is lifted for the test
+    TRACKING_LOOKUP_RATE_PER_MIN: ${TRACKING_LOOKUP_RATE_PER_MIN:-100000}
+    HANDOVER_CLIENT_MAX_ATTEMPTS: "1000"
+    WEB_WORKERS: ${WEB_WORKERS:-2}
+
+services:
+  api:
+    <<: *app
+    container_name: loadstk-api-1
+    environment:
+      <<: *appenv
+      APP_ROLE: api
+      FORWARDED_ALLOW_IPS: 172.30.0.10,172.30.0.11
+    ports: ["8201:8000"]
+    command: ["api"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  sweeper:
+    <<: *app
+    container_name: loadstk-sweeper-1
+    command: ["sweeper"]
+  web:
+    image: setuhaul-web:load
+    container_name: loadstk-web-1
+    environment: {API_UPSTREAM: "api:8000"}
+    ports: ["8200:8000"]
+    networks: {default: {ipv4_address: 172.30.0.10}}
+    depends_on: {api: {condition: service_healthy}}
+  driver-chat:
+    image: setuhaul-driver:load
+    container_name: loadstk-driver-chat-1
+    environment: {API_BASE_URL: "http://api:8000", ROOT_PATH: /driver, PORT: "7860"}
+    networks: {default: {ipv4_address: 172.30.0.11}}
+    depends_on: {api: {condition: service_healthy}}
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/16

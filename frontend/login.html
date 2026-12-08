@@ -3,13 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="module" src="/app/shared/theme.js"></script>
 <title>Sign in · SetuHaul</title>
 <link rel="stylesheet" href="/app/shared/base.css">
 <link rel="stylesheet" href="/app/ops/ops.css">
 <script type="module" src="/app/ops/login.js"></script>
 </head>
-<body>
-<header class="top"><strong>SetuHaul</strong></header>
-<main id="main"></main>
+<body class="auth">
+<section class="auth-hero" aria-label="About SetuHaul">
+  <div class="orbit orbit-lg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="brand"><span class="logo-mark" aria-hidden="true">S</span><span class="wordmark">SetuHaul</span></div>
+  <h2 class="gradient-text">Every dock. Every truck. One live view.</h2>
+  <ul>
+    <li><span class="tile-ico"><span class="ico ico-shield" aria-hidden="true"></span></span><span><b>No double bookings</b>Every dock slot is claimed once, by code.</span></li>
+    <li><span class="tile-ico"><span class="ico ico-check" aria-hidden="true"></span></span><span><b>Ops confirms every window</b>Nothing is promised until you approve it.</span></li>
+    <li><span class="tile-ico"><span class="ico ico-activity" aria-hidden="true"></span></span><span><b>Traced end to end</b>Every request and cost is on the record.</span></li>
+  </ul>
+</section>
+<main id="main" class="auth-panel"></main>
 </body>
 </html>

@@ -32,8 +32,8 @@ export function facilityPanel(shipmentId, { onChange } = {}) {
 
     const rows = STEPS.map((s) => {
       const e = done.get(s);
-      return h("tr", { "data-step": s, "data-done": e ? "1" : "0" }, h("td", null, stepLabel(s)),
-        h("td", null, e ? time(e.event_ts, tz) : h("span", { class: "muted" }, "not recorded"),
+      return h("tr", { "data-step": s, "data-done": e ? "1" : "0", class: e ? "step-done" : "step-todo" }, h("td", null, stepLabel(s)),
+        h("td", { class: "mono" }, e ? time(e.event_ts, tz) : h("span", { class: "muted" }, "not recorded"),
           e && e.is_late_entry ? [" ", pill("late entry", "warn")] : null),
         h("td", null, e ? `${e.source} · user ${e.recorded_by}` : "—",
           e && e.late_reason ? [h("br"), h("small", { class: "muted" }, `reason: ${e.late_reason}`)] : null));

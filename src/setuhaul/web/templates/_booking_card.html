@@ -10,6 +10,7 @@
     {% if c.state == 'HELD' and c.expires %}<dt>Held until</dt><dd>{{ c.expires }}</dd>{% endif %}
     {% if c.dock %}<dt>Dock</dt><dd>{{ c.dock }}</dd>{% endif %}
   </dl>
-  {% if c.state in ('HELD', 'REQUESTED') %}<p class="muted">Nothing is confirmed until the ops team confirms it.</p>{% endif %}
+  {% if c.state == 'HELD' %}<p class="muted">Not sent to ops yet. Your time shows here once ops confirms.</p>
+  {% elif c.state == 'REQUESTED' %}<p class="muted">Request sent to ops. Your time shows here once ops confirms.</p>{% endif %}
 </section>
 {% endif %}

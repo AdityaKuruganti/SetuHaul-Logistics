@@ -2,17 +2,18 @@
 import { apiGet, apiPost, ApiError, newIdempotencyKey } from "/app/shared/api.js";
 import { h, clear } from "/app/shared/dom.js";
 import { getConfig } from "/app/shared/config.js";
+import { buildSidebar, mountTopbar } from "/app/shared/shell.js";
 
 export { apiGet, apiPost, h, clear, getConfig };
 
 const OPS_ROLES = ["OPS", "OPS_LEAD"];
 const ALL_ROLES = ["OPS", "OPS_LEAD", "STAFF"];
 const NAV = [
-  { key: "board", label: "Board", href: "/app/ops/board.html", roles: ALL_ROLES },
-  { key: "approvals", label: "Approvals", href: "/app/ops/approvals.html", roles: OPS_ROLES },
-  { key: "timeline", label: "Dock timeline", href: "/app/ops/timeline.html", roles: OPS_ROLES },
-  { key: "gate", label: "Gate and docks", href: "/app/ops/gate.html", roles: ALL_ROLES },
-  { key: "escalations", label: "Escalations", href: "/app/ops/escalations.html", roles: OPS_ROLES },
+  { key: "board", label: "Board", href: "/app/ops/board.html", roles: ALL_ROLES, icon: "board" },
+  { key: "approvals", label: "Approvals", href: "/app/ops/approvals.html", roles: OPS_ROLES, icon: "check" },
+  { key: "timeline", label: "Dock timeline", href: "/app/ops/timeline.html", roles: OPS_ROLES, icon: "timeline" },
+  { key: "gate", label: "Gate and docks", href: "/app/ops/gate.html", roles: ALL_ROLES, icon: "gate" },
+  { key: "escalations", label: "Escalations", href: "/app/ops/escalations.html", roles: OPS_ROLES, icon: "alert" },
 ];
 
 export const idKey = newIdempotencyKey;
@@ -154,21 +155,20 @@ export async function act(run, refresh, extra) {
 
 // ---------------------------------------------------------------------------------------------- page bootstrap
 function buildHeader(me, cfg, active) {
-  const links = NAV.filter((n) => n.roles.includes(me.role));
+  const groups = [{ items: NAV.filter((n) => n.roles.includes(me.role)) }];
   if ((cfg.trace_cost_roles || []).includes(me.role)) {
-    links.push({ key: "traces", label: "Traces", href: "/app/traces/" });
-    links.push({ key: "costs", label: "Cost", href: "/app/traces/costs.html" });
+    groups.push({ eyebrow: "Insights", items: [
+      { key: "traces", label: "Traces", href: "/app/traces/", icon: "activity" },
+      { key: "costs", label: "Cost", href: "/app/traces/costs.html", icon: "coins" },
+      { key: "prices", label: "Price book", href: "/app/traces/prices.html", icon: "tag" },
+    ] });
   }
-  const nav = h("nav", { "aria-label": "Console sections" },
-    ...links.map((n) => h("a", { href: n.href, class: n.key === active ? "active" : null, "data-testid": "nav-" + n.key,
-      "aria-current": n.key === active ? "page" : null }, n.label)));
-  const out = h("button", { type: "button", class: "secondary", "data-testid": "logout" }, "Sign out");
-  out.addEventListener("click", async () => {
+  const onLogout = async () => {
     try { await apiPost("/api/v1/auth/logout", {}); } catch { /* the session may already be gone */ }
     location.assign("/app/login");
-  });
-  return [h("strong", null, "SetuHaul"), nav,
-    h("div", { class: "who" }, h("span", { "data-testid": "who" }, `${me.display_name || me.username} · ${me.role}`), out)];
+  };
+  return buildSidebar({ tag: me.role === "STAFF" ? "STAFF" : "OPS", groups, active, name: me.display_name || me.username,
+    who: `${me.display_name || me.username} · ${me.role}`, onLogout });
 }
 
 /**
@@ -182,6 +182,7 @@ export async function boot({ key, roles }) {
   state.cfg = cfg;
   state.me = me;
   clear(top, ...buildHeader(me, cfg, key));
+  mountTopbar(main, { eyebrow: "Operations", tz: () => state.tz[Object.keys(state.tz)[0]] || (cfg && cfg.default_timezone) });
   flashBox = h("div", { id: "flash-box" });
   if (!roles.includes(me.role)) {
     clear(main, h("div", { class: "flash err", role: "alert", "data-testid": "not-allowed" },
@@ -189,6 +190,10 @@ export async function boot({ key, roles }) {
     return null;
   }
   clear(main, flashBox);
+  try {  // remember the page we came from (Referrer-Policy is no-referrer), and record this one (with its filters) on leave
+    state.prevPage = sessionStorage.getItem("ops_prev_page") || "";
+    addEventListener("pagehide", () => sessionStorage.setItem("ops_prev_page", location.pathname + location.search));
+  } catch { state.prevPage = ""; }
   try {  // a message left by the page we came from (e.g. after deleting a shipment)
     const pending = sessionStorage.getItem("ops_flash");
     if (pending) { sessionStorage.removeItem("ops_flash"); showFlash(true, pending); }
@@ -205,6 +210,7 @@ export async function boot({ key, roles }) {
 
 /** Poll `fn` every console_poll_seconds; skipped while hidden, while a field is focused or a details is open. */
 export function startPolling(fn, root) {
+  document.body.dataset.live = "1";
   const secs = Math.max(2, Number(state.cfg && state.cfg.console_poll_seconds) || 15);
   const tick = () => {
     if (document.hidden) return;

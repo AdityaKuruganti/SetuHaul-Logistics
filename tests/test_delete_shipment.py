@@ -47,6 +47,8 @@ def owned_row_count(world, sid) -> dict[str, int]:
     threads = "(SELECT thread_id FROM chat_threads WHERE shipment_id = :s)"
     for t in ("chat_messages", "message_intake", "thread_controls"):
         out[t] = world.count(t, f"thread_id IN {threads}", s=sid)
+    out["chat_message_options"] = world.count(
+        "chat_message_options", f"message_id IN (SELECT chat_message_id FROM chat_messages WHERE thread_id IN {threads})", s=sid)
     out["notifications"] = world.count("notifications", "outbox_id IN (SELECT id FROM outbox WHERE shipment_id = :s)", s=sid)
     out["shipments"] = world.count("shipments", "shipment_id = :s", s=sid)
     return out
@@ -66,6 +68,8 @@ def populate(world, clock, settings, lead, sid):
         c.execute(text("INSERT INTO chat_messages (chat_message_id, thread_id, sender_type, message_text, message_ts, "
                        "is_duplicate, requires_human_review) VALUES (:m, :t, 'DRIVER', 'hello', :n, false, false)"),
                   {"m": f"MSG-{sid}", "t": thread, "n": NOW})
+        c.execute(text("INSERT INTO chat_message_options (message_id, n, option_id, dock_code, window_start, window_end, "
+                       "slot_count) VALUES (:m, 1, 'OPT-x', 'D1', :n, :n, 2)"), {"m": f"MSG-{sid}", "n": NOW})
         c.execute(text("INSERT INTO thread_controls (thread_id, takeover) VALUES (:t, false)"), {"t": thread})
         c.execute(text("INSERT INTO message_intake (message_id, thread_id, driver_id, client_message_id, status, "
                        "received_at, updated_at) VALUES (:m, :t, :d, :m, 'DONE', :n, :n)"),
@@ -98,7 +102,7 @@ def test_lead_deletes_booked_shipment_everything_goes(world, clock, settings, le
     before = owned_row_count(world, sid)
     for t in ("capacity_claims", "outbox", "chat_threads", "chat_messages", "escalations", "order_tracking_ids",
               "shipment_access_codes", "eta_updates", "handover_attempts", "order_import_rejections", "notifications",
-              "message_intake", "thread_controls", "order_checks"):
+              "message_intake", "thread_controls", "order_checks", "chat_message_options"):
         assert before[t] >= 1, (t, before)
 
     r = lead.post(url_of(sid), body(sid))

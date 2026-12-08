@@ -1,0 +1,96 @@
+/* traces and costs screen styles (owned by the traces agent). Tokens and base components come from shared/base.css. */
+
+/* ---- ids and numbers */
+code{font-family:var(--mono);font-size:.86em;color:var(--link);background:rgba(34,211,238,.08);border:1px solid var(--stroke);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+td code{white-space:nowrap}
+h1 code{font-size:.7em;vertical-align:middle}
+#requests td:nth-child(1),#order-requests td:nth-child(1),#usage td:nth-child(1){white-space:nowrap;font-family:var(--mono);font-size:.82rem;color:var(--text-2)}
+.scroll td a{overflow-wrap:anywhere}
+.pager{display:flex;gap:8px;margin:10px 0}
+.pager:empty{display:none}
+.filters input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--cyan)}
+.filters label:has(input[type=checkbox]){flex-direction:row;align-items:center;gap:10px;min-height:44px}
+.filters>button{align-self:end}
+
+/* ---- list: right-hand panels */
+#latency h3,#cases h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-3);margin:16px 0 6px}
+#latency ul,#cases ol{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:.85rem}
+#cases ol{counter-reset:c}
+#latency li,#cases li{padding:6px 10px;border:1px solid var(--stroke);border-radius:var(--radius-sm);background:var(--surface-2);overflow-wrap:anywhere}
+#latency .scroll,#cases .scroll{border-radius:var(--radius-sm);box-shadow:none}
+#latency td,#latency th,#cases td,#cases th{padding:8px 8px;font-size:.82rem}
+
+/* ---- request view */
+.req-summary{display:grid;gap:6px}
+.req-summary p{margin:4px 0}
+.req-head{font-family:var(--mono);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.time-split{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pill.cat-pill{background:rgba(34,211,238,.13);color:var(--link)}
+.pill.cat-pill.cat-db{background:rgba(251,191,36,.14);color:var(--ink-warn)}
+.pill.cat-pill.cat-llm{background:rgba(52,211,153,.14);color:var(--ink-ok)}
+.pill.cat-pill.cat-tool{background:rgba(167,139,250,.16);color:var(--violet)}
+.pill.cat-pill.cat-wait{background:rgba(148,163,184,.16);color:var(--text-2)}
+.cat-legend span{--lg:#22D3EE}
+.cat-legend .lg-db{--lg:#FBBF24}.cat-legend .lg-llm{--lg:#34D399}.cat-legend .lg-tool{--lg:#A78BFA}.cat-legend .lg-wait{--lg:#94A3B8}
+#waterfall td:first-child{min-width:260px}
+#waterfall td:last-child{min-width:200px;width:34%;vertical-align:middle}
+#waterfall tr:hover .wfbar{filter:brightness(1.15)}
+#waterfall .attrs{background:var(--surface-2);border:1px solid var(--stroke);border-radius:var(--radius-sm);padding:8px 12px;margin-top:4px;gap:4px 14px}
+#waterfall details summary{min-height:32px;font-size:.8rem;color:var(--text-2)}
+tr.errrow td:first-child{box-shadow:inset 3px 0 0 var(--rose)}
+
+/* ---- chat run: graph path as connected chips */
+ol.path{gap:22px;margin:12px 0 4px}
+ol.path li{padding:2px 4px;background:transparent;border:0}
+ol.path li+li::before{left:-20px;width:18px;border-top:2px solid var(--stroke-2)}
+ol.path li+li::after{content:"";position:absolute;left:-8px;top:50%;width:6px;height:6px;border-top:2px solid var(--cyan);border-right:2px solid var(--cyan);transform:translateY(-50%) rotate(45deg)}
+ol.path .pill{font-family:var(--mono);padding:4px 12px;border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.1)}
+
+/* ---- order trace: fulfilment cases as step timelines */
+.case-card b{text-transform:capitalize}
+ol.steps{list-style:none;margin:12px 0 4px;padding:0 0 0 22px;position:relative;display:grid;gap:10px}
+ol.steps::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cyan),var(--violet));opacity:.6;border-radius:2px}
+ol.steps li{position:relative;font-size:.9rem}
+ol.steps li::before{content:"";position:absolute;left:-22px;top:.35em;width:12px;height:12px;border-radius:50%;background:var(--bg-1);border:2px solid var(--mint);box-shadow:0 0 8px rgba(52,211,153,.4)}
+ol.steps li.waiting::before{border-color:var(--amber);box-shadow:0 0 8px rgba(251,191,36,.45)}
+
+/* ---- costs */
+.tiles .kpi b{display:block}
+.tiles .kpi b .pill{-webkit-text-fill-color:currentColor;font-family:var(--sans);font-size:.7rem;vertical-align:middle}
+.kpi b{overflow-wrap:anywhere}
+.kpi .pill.warn,.pill.warn[data-testid=estimated-pill]{background:transparent;border:1px solid currentColor;color:var(--ink-warn)}
+.kpi .delta{overflow-wrap:anywhere;font-family:var(--mono);font-size:.78rem}
+.hbar{grid-template-columns:minmax(80px,140px) 1fr minmax(120px,200px)}
+.hbar .lbl{font-size:.85rem;color:var(--text-2)}
+.hbar .fill{background:linear-gradient(90deg,#22D3EE,#6366F1 60%,#A78BFA);box-shadow:0 0 12px rgba(34,211,238,.3);min-width:2px}
+.hbar:nth-of-type(3n+2) .fill{background:linear-gradient(90deg,#34D399,#059669)}
+.hbar:nth-of-type(3n) .fill{background:linear-gradient(90deg,#FBBF24,#D97706)}
+.hbar .val{font-size:.85rem}
+#by-component h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-3);margin:20px 0 6px}
+#expensive td .muted{font-size:.78rem;margin-top:4px}
+[data-testid=infra]{font-family:var(--mono);font-size:.88rem}
+[data-testid=cost-legend]{font-size:.82rem;max-width:80ch}
+[data-testid=order-total],[data-testid=aws-share]{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.comp-card .pill{margin:3px 4px 3px 0;font-family:var(--mono)}
+
+/* ---- price book */
+.card.price-card form.filters{background:transparent;border:0;padding:0;margin:10px 0 0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.price-card h2{margin:4px 0 0}
+#price-form label{min-width:150px;flex:1 1 150px}
+#price-form label:has(input[type=checkbox]){flex:0 1 auto}
+#prices td:nth-child(10){white-space:nowrap}
+
+@media (max-width:640px){
+  .hbar{grid-template-columns:1fr auto;grid-template-areas:"l v" "t t"}
+  .hbar .lbl{grid-area:l}.hbar .val{grid-area:v}.hbar .track2{grid-area:t}
+  ol.path{gap:20px}
+  #waterfall td:first-child{min-width:220px}
+}
+
+/* ---- layout tuning: wide list on top, side panels as a two-up row beneath */
+.traces-split{grid-template-columns:minmax(0,1fr)}
+.traces-split .grid-2>.card{margin-bottom:12px}
+.costs-split{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#expensive td a{white-space:nowrap}
+@media (max-width:1000px){.costs-split{grid-template-columns:minmax(0,1fr)}}
+[data-theme=light] .pill.cat-pill.cat-tool{color:#6D28D9}

@@ -74,6 +74,24 @@ def test_asking_for_a_person_escalates_e10_without_llm(rig, text):
     assert row["trigger_code"] == "E10" and "DRIVER_ASKED_FOR_PERSON" in row["trigger_detail"]
 
 
+def test_slow_turn_restarts_hold_ttl_when_reply_is_stored(rig):
+    """Bug 5: the LLM takes 4 min after the hold; the driver still gets the full TTL from the reply."""
+    sid = rig.w.shipments(1, eta_hour=7.5)[0]
+    model = scripted(*search_hold(), say(HELD_REPLY))
+    real, seen = model.invoke, []
+
+    def slow(*a, **k):
+        seen.append(1)
+        if len(seen) == 3:  # the call that writes the reply: the hold already exists
+            rig.c.advance(minutes=4)
+        return real(*a, **k)
+
+    model.invoke = slow
+    rig.run(model, sid, "I will be late, find me a slot")
+    exp = rig.one("SELECT expires_at FROM capacity_claims WHERE shipment_id = :s AND status = 'HELD'", s=sid)
+    assert exp == rig.c.now() + timedelta(minutes=rig.s.hold_ttl_min)
+
+
 def test_message_too_long_gets_template_reply_without_llm(rig):
     sid = rig.w.shipments(1)[0]
     model = scripted()
@@ -372,3 +390,19 @@ def test_a_run_produces_the_full_span_tree_without_message_text(rig):
     rows = rig.q("SELECT attributes::text AS a, thread_id FROM usage_events WHERE thread_id = :t", t=f"THR-{rig.driver(sid)}")
     assert rows and not any("9876543210" in r["a"] or "find a slot" in r["a"] for r in rows)
     assert not [s for s in guards if s.attributes["decision"] == "block"]
+
+
+# ------------------------------------------------------------------------------------------------ option ids
+def test_option_ids_in_the_model_reply_never_reach_the_driver_but_hold_still_works(rig):
+    sid = rig.w.shipments(1, eta_hour=7.5)[0]
+    d = rig.driver(sid)
+    leaky = "I found windows. 1. Dock D1, today (option OPT-WyJGQUMtSkFJLTAxIiwiX0] ) 2. option_id: OPT-abc_DEF-12 later."
+    res1 = rig.run(scripted(call("search_window_options"), say(leaky)), sid, "I will be late")
+    assert res1.outcome == "REPLIED" and "OPT-" not in res1.reply
+    stored = rig.one("SELECT message_text FROM chat_messages WHERE thread_id = :t AND sender_type = 'AGENT'", t=f"THR-{d}")
+    assert "OPT-" not in stored and "option" not in stored.lower().replace("windows", "")
+    # the tool result (checkpointer state) still carries the ids, so the next turn can hold one
+    res2 = rig.run(scripted(call("hold_window", first_option), say(HELD_REPLY)), sid, "the first one please",
+                   mid="MSG-OPT-2-" + str(rig.w.n))
+    assert [t["tool"] for t in res2.tool_log] == ["hold_window"] and res2.tool_log[0]["outcome"] != "BLOCKED_BY_GUARD"
+    assert rig.claims(sid, "HELD") == 1

@@ -201,7 +201,8 @@ def test_ops_only_mvp_end_to_end_over_http(make_world, make_api, clock, settings
     # 3. book the first slot for A from the approval queue
     queue = ops.get("/api/ops/approval-queue", facility_id=w.facility_id).json()
     a_item = next(x for x in queue["book_first"] if x["shipment_id"] == ids["A"])
-    first = a_item["options"][0]
+    assert a_item["options"] == []  # lazy: fetched per order
+    first = ops.get(f"/api/ops/approval-queue/orders/{ids['A']}/options").json()["options"][0]
     assert first["dock_code"] == "D1" and at(first["window_start"]) == ist(8, 0)
     r = ops.post("/api/ops/bookings/book-initial", {"shipment_id": ids["A"], "start_slot_id": first["start_slot_id"]})
     assert r.status_code == 200 and r.json()["outcome"] == "CONFIRMED"

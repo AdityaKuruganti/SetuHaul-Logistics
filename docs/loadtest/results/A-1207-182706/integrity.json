@@ -1,0 +1,142 @@
+{
+ "run_id": "A-1207-182706",
+ "label": "A",
+ "generated_at": "2026-12-07T13:37:10.494522+00:00",
+ "window_start": "2026-12-07T12:57:51.641212+00:00",
+ "shipments": 100,
+ "overall": "pass",
+ "checks": {
+  "double_booking": {
+   "status": "pass",
+   "summary": "no slot has more than one active claim (319 claim rows)",
+   "counts": {
+    "slots_with_multiple_active_claims": 0,
+    "slots_with_multiple_active_appointments": 0,
+    "shipments_with_two_confirmed_bookings": 0,
+    "unique_index_present": 1,
+    "contested_slots": 20
+   },
+   "offenders": {
+    "slot_ids": [],
+    "shipment_ids": []
+   }
+  },
+  "confirmed_by_ops": {
+   "status": "pass",
+   "summary": "every confirmed booking has an ops actor in the audit log",
+   "counts": {
+    "confirmed_claims": 0,
+    "without_ops_actor": 0,
+    "confirm_audit_by_non_ops_actor": 0
+   },
+   "offenders": {
+    "shipment_ids": [],
+    "claim_ids": []
+   }
+  },
+  "holds_resolved": {
+   "status": "pass",
+   "summary": "every hold resolved (grace 120s)",
+   "counts": {
+    "holds_total": 319,
+    "expired": 10,
+    "released": 0,
+    "cancelled": 37,
+    "requested_or_later": 309,
+    "still_held_within_grace": 0,
+    "held_past_expiry": 0
+   },
+   "offenders": {
+    "claim_ids": [],
+    "shipment_ids": []
+   }
+  },
+  "driver_daily_cap": {
+   "status": "pass",
+   "summary": "no driver above 8 slots per local day",
+   "counts": {
+    "cap": 8,
+    "driver_days_checked": 81,
+    "peak_slots_per_driver_day": 4,
+    "over_cap": 0
+   },
+   "offenders": {
+    "driver_days": []
+   }
+  },
+  "orphans_and_consistency": {
+   "status": "pass",
+   "summary": "claims, slots and appointments agree (after checker fix)",
+   "counts": {
+    "claims_checked": 319,
+    "claims_with_appointment": 81,
+    "orphan_claims": 0,
+    "claim_appointment_mismatch": 0,
+    "active_appointment_without_claim": 0
+   },
+   "offenders": {
+    "shipment_ids": [],
+    "claim_ids": [],
+    "appointment_ids": []
+   }
+  },
+  "stages": {
+   "status": "pass",
+   "summary": "stages monotonic; only staff/ops set stages",
+   "counts": {
+    "stage_events": 0,
+    "shipments_with_stages": 0,
+    "driver_reports": 19,
+    "non_monotonic_shipments": 0,
+    "events_set_by_driver": 0,
+    "status_moved_by_report_only": 0
+   },
+   "offenders": {
+    "shipment_ids": []
+   }
+  },
+  "metering_and_traces": {
+   "status": "pass",
+   "summary": "usage and spans present for every shipment; no free text in usage",
+   "counts": {
+    "shipments": 100,
+    "with_usage": 100,
+    "with_spans": 100,
+    "usage_rows": 19583,
+    "span_rows": 116229,
+    "usage_rows_with_free_text": 0
+   },
+   "offenders": {
+    "no_usage_shipment_ids": [],
+    "no_span_shipment_ids": []
+   },
+   "cost": {
+    "total": 0.0,
+    "currency": null,
+    "tokens_in": 1200600.0,
+    "tokens_out": 63903.0,
+    "unpriced_rows": 2670,
+    "is_estimate": false,
+    "models": [
+     "loadfake-1"
+    ],
+    "llm_calls_rows": 2670
+   }
+  },
+  "escalations": {
+   "status": "pass",
+   "summary": "16 escalations raised",
+   "counts": {
+    "total": 22,
+    "trigger_E8": 12,
+    "trigger_E9": 10
+   },
+   "offenders": {},
+   "by_trigger": {
+    "E8": 12,
+    "E9": 10
+   }
+  }
+ },
+ "note": "Evaluated at the end of the run (before the load DB was reset for the next run). Original orphans_and_consistency result was 'fail' with 191 'status_inconsistent' = multi-slot claim rows (run_index>0) that carry no appointment; that was a checker false positive (fixed in checks.py: only run_index 0). Re-checked by SQL: REQUESTED claims with an appointment 81, without 191 (all run_index>0); no real inconsistency."
+}

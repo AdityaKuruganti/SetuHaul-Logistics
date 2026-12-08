@@ -54,10 +54,11 @@ function run() {
   function card(e, threads) {
     const ho = e.handoff || {};
     const facts = Object.entries(ho.facts || {});
-    const el = h("div", { class: "card", "data-escalation": e.escalation_id, "data-testid": "escalation-card" },
-      h("div", null, pill(e.trigger_code || "", "err"), " ", h("b", null, ho.summary_code || ""),
+    const safety = e.trigger_code === "E5";
+    const el = h("div", { class: "card item esc " + (safety ? "sev-safety" : "sev-" + (e.status === "OPEN" ? "open" : "taken")), "data-escalation": e.escalation_id, "data-testid": "escalation-card" },
+      h("div", { class: "item-head" }, safety ? h("span", { class: "dot-pulse", "aria-hidden": "true" }) : null, pill(e.trigger_code || "", "err"), " ", h("b", null, ho.summary_code || ""),
         e.shipment_id ? [` · ${e.shipment_id} `, h("span", { class: "muted" }, e.order_reference || "")] : null, " ",
-        pill(e.status || ""), e.assigned_to ? pill(`user ${e.assigned_to}`) : null, h("span", { class: "muted" }, ` open ${hm(e.age_min)}`)),
+        pill(e.status || ""), e.assigned_to ? pill(`user ${e.assigned_to}`) : null, h("span", { class: "age mono" }, ` open ${hm(e.age_min)}`)),
       h("details", { open: true }, h("summary", null, "Hand-off record"),
         h("dl", { class: "kv" }, h("dt", null, "Trigger"), h("dd", null, pretty(e.trigger_detail ?? e.trigger_code)),
           ...facts.flatMap(([k, v]) => [h("dt", null, k), h("dd", null, pretty(v))]),
@@ -65,7 +66,7 @@ function run() {
     const th = threads && threads[e.escalation_id];
     if (th) el.append(thread(th));
 
-    const actions = h("div", { class: "actions" });
+    const actions = h("div", { class: "actions item-actions" });
     if (e.status === "OPEN") {
       const take = takeEscalation(e.escalation_id);
       const b = h("button", { class: "secondary", type: "button", "data-testid": "take" }, "Take");

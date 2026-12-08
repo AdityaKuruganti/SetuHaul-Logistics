@@ -1,4 +1,4 @@
-"""Run one driver message through the graph: thread bookkeeping, a per-thread lock, replay safety, the root trace span.
+"""Run one driver message through the graph: thread bookkeeping, a per-thread lease, replay safety, the root trace span.
 
 `run_turn` is the entry B10 (driver app) and B11 (notification channel) call. The message id must be globally unique
 (it is the chat_messages primary key and the idempotency anchor of every write tool); one is generated when the
@@ -6,18 +6,21 @@ channel has none. Sending the same message id twice returns the first reply and 
 """
 from __future__ import annotations
 
+import logging
 import uuid
 from dataclasses import dataclass, field
 from typing import Any
 
 from sqlalchemy import text
 
-from setuhaul import db
+from setuhaul import db, leases
 from setuhaul.agent.graph import build_graph
 from setuhaul.agent.nodes import Deps
 from setuhaul.agent.state import turn_input
 from setuhaul.metering import record_usage
 from setuhaul.tracing import start_root_span
+
+log = logging.getLogger(__name__)
 
 
 @dataclass
@@ -64,13 +67,11 @@ def run_turn(deps: Deps, graph, *, driver_id: str, thread_id: str, text_in: str,
     engine, clock = deps.engine, deps.clock
     message_id = message_id or f"MSG-D-{uuid.uuid4().hex}"
     ensure_thread(engine, clock, thread_id=thread_id, driver_id=driver_id)
-    with engine.connect() as lock:  # one run at a time per conversation (the checkpoint is per thread)
-        lock.execute(text("SELECT pg_advisory_lock(hashtext(:k))"), {"k": f"chat:{thread_id}"})
-        try:
-            return _run_locked(deps, graph, driver_id, thread_id, text_in, message_id, request_id)
-        finally:
-            lock.execute(text("SELECT pg_advisory_unlock(hashtext(:k))"), {"k": f"chat:{thread_id}"})
-            lock.commit()
+    st = deps.settings
+    # one run at a time per conversation (the checkpoint is per thread): a lease row, not a held connection
+    with leases.lease(engine, f"chat:{thread_id}", ttl_s=st.chat_turn_lease_seconds, wait_s=st.chat_turn_wait_seconds,
+                      poll_ms=st.chat_turn_poll_ms):
+        return _run_locked(deps, graph, driver_id, thread_id, text_in, message_id, request_id)
 
 
 def _run_locked(deps, graph, driver_id, thread_id, text_in, message_id, request_id) -> TurnResult:
@@ -100,8 +101,9 @@ def _run_locked(deps, graph, driver_id, thread_id, text_in, message_id, request_
                 record_usage(conn, clock, component="agent_graph", unit="graph_run", quantity=1,
                              shipment_id=final.get("shipment_id"), thread_id=thread_id,
                              attributes={"graph_run_id": rid, "request_id": rid, "status": outcome})
-        except Exception:  # noqa: BLE001 - metering never breaks a reply
-            pass
+        except Exception:  # noqa: BLE001 - metering never breaks a reply, but is never silent
+            log.error("graph_run metering failed (trace_id=%s request_id=%s thread_id=%s)", final.get("shipment_id"), rid,
+                      thread_id, exc_info=True)
     return TurnResult(reply=final.get("reply"), outcome=outcome, request_id=rid, message_id=message_id,
                       thread_id=thread_id, shipment_id=final.get("shipment_id"), tool_log=list(final.get("tool_log") or []),
                       escalation_id=final.get("escalation_id"))

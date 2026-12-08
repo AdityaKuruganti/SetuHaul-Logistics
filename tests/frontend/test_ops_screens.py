@@ -157,6 +157,9 @@ def test_approvals_reject_needs_reason_and_book_first(page, login, live_url, mak
     assert w.claim(claim)["status"] != "REQUESTED"
     first = page.locator(f'[data-shipment="{s2}"]')
     first.wait_for()
+    assert first.get_by_test_id("book-option").count() == 0  # nothing searched until the card is opened
+    first.get_by_text("Show options").click()
+    first.get_by_test_id("book-option").first.wait_for()
     with page.expect_response(lambda r: r.url.endswith("/bookings/book-initial") and r.request.method == "POST") as resp:
         first.get_by_test_id("book-option").first.click()
     assert resp.value.status == 200

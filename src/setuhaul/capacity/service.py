@@ -703,6 +703,47 @@ def expire_hold_in_tx(conn, clock, settings, *, actor: Actor, claim_id: str) -> 
     return _res(R.EXPIRED, row)
 
 
+def hold_max_total_seconds(settings: Settings) -> int:
+    """Longest total life of a hold since it was created: config, default hold TTL + 5 minutes."""
+    configured = settings.hold_max_total_seconds
+    return int(configured) if configured else settings.hold_ttl_min * 60 + 300
+
+
+def extend_hold_after_reply(engine: Engine, clock: Clock, settings: Settings, *, claim_id: str) -> datetime | None:
+    """Bug 5: the driver gets the full TTL from when they are TOLD about the hold. Called after the reply is stored.
+    One short transaction on the normal claim lock (shipment, then every row of the booking). Only a HELD booking is
+    touched, `expires_at` only ever moves later, and never past `held_at + hold_max_total_seconds`.
+    Returns the new expires_at when it moved, else None (expired/released/not found: never revived)."""
+    cid = _as_uuid(claim_id)
+    if cid is None:
+        return None
+    with db.transaction(engine) as conn:
+        try:
+            claim = _lock_claim(conn, cid)
+        except Refusal:
+            return None
+        if claim["status"] != "HELD" or claim["expires_at"] is None:
+            return None
+        now = clock.now()
+        if now >= claim["expires_at"]:  # already expired (the sweeper may not have run yet): never revive
+            return None
+        held_at = conn.execute(text("SELECT held_at FROM capacity_claims WHERE claim_id = CAST(:c AS uuid)"),
+                               {"c": claim["claim_id"]}).scalar_one_or_none()
+        new = now + timedelta(minutes=settings.hold_ttl_min)
+        if held_at is not None:
+            new = min(new, held_at + timedelta(seconds=hold_max_total_seconds(settings)))
+        if new <= claim["expires_at"]:
+            return None
+        _lock_booking_rows(conn, claim["claim_id"])
+        conn.execute(text("UPDATE capacity_claims SET expires_at = :e, updated_at = :now "
+                          "WHERE booking_ref = CAST(:c AS uuid) AND status = 'HELD'"),
+                     {"e": new, "now": now, "c": claim["claim_id"]})
+        write_audit(conn, clock, action="HOLD_EXTENDED", entity_type="capacity_claim", entity_id=claim["claim_id"],
+                    shipment_id=claim["shipment_id"], actor_type=SYSTEM, actor_ref="agent-respond",
+                    before={"expires_at": claim["expires_at"]}, after={"expires_at": new})
+        return new
+
+
 def request_booking_in_tx(conn, clock, settings, *, actor: Actor, claim_id: str) -> CapacityResult:
     """HELD -> REQUESTED (waiting for ops). Re-checks feasibility with the latest ETA. Creates the appointment
     PENDING_CONFIRMATION; if the shipment already has a booked (CONFIRMED) slot this is a rebook: the new

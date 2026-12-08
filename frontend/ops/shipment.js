@@ -1,5 +1,5 @@
 // Ops shipment page: header, handover code and customer tracking id (viewable by ops, with copy / generate / regenerate).
-import { h, clear, boot, state, dateTime, runText, flashError, queryParam, ensureId, showFlash } from "./core.js";
+import { h, clear, pill, priorityPill, boot, state, dateTime, runText, flashError, queryParam, ensureId, showFlash } from "./core.js";
 import { getShipmentView, cancelBooking } from "./api.js";
 import { deleteShipmentControl } from "./delete-shipment.js";
 import { secretField } from "./secret-field.js";
@@ -16,7 +16,12 @@ async function run() {
     return;
   }
   const holder = h("div");
-  main.append(h("h1", null, `Shipment ${id}`), holder, h("p", null, h("a", { href: "/app/ops/board.html" }, "Back to the board")));
+  // Back: to the console page we came from, with its filters (core.js records it per tab); else the board.
+  const prev = state.prevPage || "";
+  const backTo = /^\/app\/ops\/[a-z-]+\.html(\?[^#]*)?$/.test(prev) && !prev.startsWith("/app/ops/shipment.html")
+    ? prev : "/app/ops/board.html";
+  const back = h("a", { href: backTo, class: "btn secondary back-btn", "data-testid": "back-btn" }, "← Back");
+  main.append(back, h("h1", { class: "hero-title" }, `Shipment ${id}`), holder, h("p", null, h("a", { href: "/app/ops/board.html" }, "Back to the board")));
 
   let view = null;
   // Header line: filled from the tracking panel's own read (no extra audited request).
@@ -55,7 +60,10 @@ async function run() {
     const expiry = view.tracking && view.tracking_expires_at ? [h("p", { class: "muted" }, `Tracking id expires ${dateTime(view.tracking_expires_at, tz)}.`)] : [];
 
     clear(holder,
-      h("div", { class: "card" }, h("dl", { class: "kv" },
+      h("div", { class: "card hero" },
+        h("div", { class: "hero-chips" }, pill(s.current_status || "—", "cyan"), priorityPill(s.priority_code),
+          view.booking ? pill(view.booking.status, view.booking.status === "CONFIRMED" ? "ok" : "warn") : pill("no booking", "outline")),
+        h("dl", { class: "kv" },
         h("dt", null, "Order"), h("dd", null, `${s.order_reference || "—"} · ${s.customer_name || "—"}`),
         h("dt", null, "Tracking id"), h("dd", { "data-testid": "header-tracking" }, trackText()),
         h("dt", null, "Status"), h("dd", null, s.current_status || "—"),
@@ -65,7 +73,7 @@ async function run() {
           h("span", { "data-testid": "booking-window" },
             view.booking ? `${view.booking.dock_code} · ${dateTime(view.booking.window_start, tz)} · ${runText(view.booking, tz)} (${view.booking.status})` : ""),
           " ", bookingActions))),
-      deliveryPanel, codePanel, trackPanel, ...expiry, ...[deleteCard = deleteCard || deletePanel()]);
+      h("div", { class: "grid-2 panels" }, deliveryPanel, codePanel, trackPanel, ...expiry, ...[deleteCard = deleteCard || deletePanel()]));
     deliveryPanel.refresh().then(scrollToDelivery);
     deleteCard.control.setAtFacility(["AT_GATE", "WAITING", "IN_DOCK"].includes(s.current_status));
     // No booking: Suggest best slot (reserves nothing; Book is ops's confirmation). A CONFIRMED booking: Modify / Cancel.

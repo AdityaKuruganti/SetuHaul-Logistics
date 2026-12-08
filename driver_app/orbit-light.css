@@ -1,0 +1,13 @@
+/* Daylight theme: follows the device. Injected into <head> by driver_app.app.HEAD. */
+@media (prefers-color-scheme: light) {
+  html:root, html .gradio-container, html .dark {
+    --o-bg-0:#F3F6FB; --o-bg-1:#FFFFFF; --o-surface:rgba(255,255,255,.72); --o-surface-2:rgba(241,245,249,.9);
+    --o-stroke:rgba(15,23,42,.10); --o-stroke-2:rgba(15,23,42,.18);
+    --o-text:#0B1220; --o-text-2:#475569; --o-text-3:#64748B;
+    --o-cyan:#0891B2; --o-indigo:#4F46E5; --o-violet:#7C3AED; --o-mint:#059669; --o-amber:#B45309; --o-rose:#E11D48;
+    --o-grad:linear-gradient(135deg,#0891B2 0%,#4F46E5 55%,#7C3AED 100%);
+    --o-glow:0 0 0 1px rgba(8,145,178,.35),0 6px 20px rgba(8,145,178,.15);
+    --o-shadow:0 8px 24px rgba(15,23,42,.08);
+    --o-aurora:.06; --o-grid:.015;
+  }
+}

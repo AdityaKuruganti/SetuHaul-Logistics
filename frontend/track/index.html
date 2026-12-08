@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="module" src="/app/shared/theme.js"></script>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>Track your order | SetuHaul</title>
 <link rel="stylesheet" href="/app/shared/base.css">
+<link rel="stylesheet" href="/app/track/track.css">
 </head>
-<body>
-<header class="top"><strong>SetuHaul</strong><a href="/app/track/" id="track-another" class="hidden">Track another order</a></header>
-<main class="page-narrow">
+<body class="portal">
+<header class="top track-top"><span class="track-brand"><span class="track-logo" aria-hidden="true">S</span><strong>SetuHaul</strong></span><a href="/app/track/" id="track-another" class="hidden">Track another order</a></header>
+<main class="page-narrow track-main">
   <div id="track-view"></div>
   <div id="journey-view" aria-live="polite"></div>
 </main>

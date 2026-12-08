@@ -231,7 +231,7 @@ ol.path { margin: 0; padding-left: 1.3rem; display: grid; gap: 6px; max-width: 7
         <li><div><span class="who">Ops</span><br>The order shows as <b>Booking needed</b> on the board. Ops books the first dock slot from the ranked suggestions.</div></li>
         <li><div><span class="who">Carrier, driver or ops</span><br>Pickup is recorded. The ETA is estimated and kept up to date.</div></li>
         <li><div><span class="who">Driver</span><br>Reports a delay or breakdown in chat. The assistant checks booking risk and searches options. Showing options reserves nothing.</div></li>
-        <li><div><span class="who">Driver, then code</span><br>The driver picks an option, which becomes a 10-minute <b>hold</b>, then a booking <b>request</b>. Code checks the slot lock, the driver's daily cap of 8 slots, and the idempotency key.</div></li>
+        <li><div><span class="who">Driver, then code</span><br>The driver picks an option, which becomes a 10-minute <b>hold</b> (counted from when the driver is told, max 15 minutes), then a booking <b>request</b>. Code checks the slot lock, the driver's daily cap of 8 slots, and the idempotency key.</div></li>
         <li><div><span class="who">Ops</span><br>Ops confirms or rejects. Only now is the window "confirmed" to the driver or the customer.</div></li>
         <li><div><span class="who">Gate and dock staff</span><br>They record gate in, dock in, unload and gate out. The slot is completed and freed for the waitlist.</div></li>
       </ol>

@@ -52,6 +52,18 @@ def slot_options(conn: Connection, shipment_id: str, now: datetime, settings: Se
     return out
 
 
+def request_alternatives(conn: Connection, claim_id: str, now: datetime,
+                         settings: Settings) -> list[dict[str, Any]] | None:
+    """Other free feasible runs for ONE REQUESTED booking (its own slots excluded); None if no such request. Reads only."""
+    got = rows(conn, "SELECT c.shipment_id, array_agg(x.slot_id) AS slot_ids FROM capacity_claims c "
+                     "JOIN capacity_claims x ON x.booking_ref = c.booking_ref "
+                     "WHERE c.claim_id::text = :c AND c.run_index = 0 AND c.status = 'REQUESTED' "
+                     "GROUP BY c.shipment_id", c=claim_id)
+    if not got:
+        return None
+    return slot_options(conn, got[0]["shipment_id"], now, settings, exclude_slots=frozenset(got[0]["slot_ids"]))
+
+
 def approval_queue(conn: Connection, now: datetime, settings: Settings, *, facility_id: str | None = None,
                    with_options: bool = True) -> dict[str, list[dict[str, Any]]]:
     """{"book_first": [...], "requests": [...]}, oldest first, each with an overdue flag (request_overdue_min)."""

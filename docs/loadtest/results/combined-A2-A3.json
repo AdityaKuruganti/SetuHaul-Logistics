@@ -1,0 +1,183 @@
+{
+ "orders": 102,
+ "funnel": {
+  "delay_reported": {
+   "reached": 100,
+   "median_s_from_delay": 0.0,
+   "p90_s": 0.0
+  },
+  "options_shown": {
+   "reached": 88,
+   "median_s_from_delay": 84.3,
+   "p90_s": 152.9
+  },
+  "held": {
+   "reached": 83,
+   "median_s_from_delay": 215.5,
+   "p90_s": 331.0
+  },
+  "requested": {
+   "reached": 73,
+   "median_s_from_delay": 296.3,
+   "p90_s": 350.4
+  },
+  "confirmed": {
+   "reached": 62,
+   "median_s_from_delay": 1455.7,
+   "p90_s": 1702.8
+  },
+  "send_to_dock": {
+   "reached": 18,
+   "median_s_from_delay": 1466.7,
+   "p90_s": 1830.2
+  },
+  "dock_in": {
+   "reached": 18,
+   "median_s_from_delay": 1500.6,
+   "p90_s": 1831.9
+  },
+  "unload_start": {
+   "reached": 18,
+   "median_s_from_delay": 1609.0,
+   "p90_s": 1834.0
+  },
+  "unload_end": {
+   "reached": 18,
+   "median_s_from_delay": 1616.9,
+   "p90_s": 1846.2
+  },
+  "gate_in": {
+   "reached": 18,
+   "median_s_from_delay": 1354.6,
+   "p90_s": 1820.6
+  },
+  "gate_out": {
+   "reached": 17,
+   "median_s_from_delay": 1626.8,
+   "p90_s": 1814.4
+  }
+ },
+ "ops_phase_confirm_after_ops_start_s": {
+  "n": 62,
+  "p50": 740.1,
+  "p90": 967.9,
+  "max": 1018.3
+ },
+ "stage_durations": {
+  "gate_in_to_gate_out_s": {
+   "n": 17,
+   "p50": 243.5,
+   "p90": 332.2
+  },
+  "confirmed_to_gate_in_s": {
+   "n": 18,
+   "p50": 88.4,
+   "p90": 752.3
+  }
+ },
+ "ops_requests": {
+  "ops.approve": {
+   "n": 88,
+   "p50": 214.9,
+   "p90": 351.4,
+   "p95": 427.8,
+   "p99": 782.3,
+   "max": 782.3
+  },
+  "ops.gate": {
+   "n": 171,
+   "p50": 79.7,
+   "p90": 137.6,
+   "p95": 238.8,
+   "p99": 331.9,
+   "max": 364.6
+  },
+  "ops.list_approvals": {
+   "n": 163,
+   "p50": 11691.3,
+   "p90": 20740.3,
+   "p95": 25230.4,
+   "p99": 32840.1,
+   "max": 32948.9
+  },
+  "ops.login": {
+   "n": 2,
+   "p50": 634.2,
+   "p90": 634.2,
+   "p95": 634.2,
+   "p99": 634.2,
+   "max": 634.2
+  },
+  "ops.reject": {
+   "n": 7,
+   "p50": 159.0,
+   "p90": 269.5,
+   "p95": 269.5,
+   "p99": 269.5,
+   "max": 269.5
+  },
+  "ops.stage.DOCK_IN": {
+   "n": 18,
+   "p50": 195.7,
+   "p90": 271.5,
+   "p95": 335.3,
+   "p99": 335.3,
+   "max": 335.3
+  },
+  "ops.stage.GATE_IN": {
+   "n": 18,
+   "p50": 173.1,
+   "p90": 478.6,
+   "p95": 625.8,
+   "p99": 625.8,
+   "max": 625.8
+  },
+  "ops.stage.GATE_OUT": {
+   "n": 17,
+   "p50": 150.5,
+   "p90": 190.6,
+   "p95": 207.0,
+   "p99": 207.0,
+   "max": 207.0
+  },
+  "ops.stage.SEND_TO_DOCK": {
+   "n": 18,
+   "p50": 192.5,
+   "p90": 353.6,
+   "p95": 500.7,
+   "p99": 500.7,
+   "max": 500.7
+  },
+  "ops.stage.UNLOAD_END": {
+   "n": 18,
+   "p50": 196.8,
+   "p90": 403.3,
+   "p95": 554.6,
+   "p99": 554.6,
+   "max": 554.6
+  },
+  "ops.stage.UNLOAD_START": {
+   "n": 18,
+   "p50": 159.7,
+   "p90": 268.2,
+   "p95": 281.5,
+   "p99": 281.5,
+   "max": 281.5
+  }
+ },
+ "ops_status_codes": {
+  "ops.approve 200 CONFIRMED": 62,
+  "ops.approve 409 INVALID_STATE": 5,
+  "ops.approve 422 NOT_FEASIBLE": 21,
+  "ops.gate 200": 171,
+  "ops.list_approvals 200": 163,
+  "ops.login 200": 2,
+  "ops.reject 200 REJECTED": 7,
+  "ops.stage.DOCK_IN 200 RECORDED": 18,
+  "ops.stage.GATE_IN 200 RECORDED": 18,
+  "ops.stage.GATE_OUT 200 RECORDED": 17,
+  "ops.stage.SEND_TO_DOCK 200 RECORDED": 18,
+  "ops.stage.UNLOAD_END 200 RECORDED": 18,
+  "ops.stage.UNLOAD_START 200 RECORDED": 18
+ }
+}

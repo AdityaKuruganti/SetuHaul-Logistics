@@ -26,7 +26,11 @@ class Settings(BaseSettings):
 
     # Proposed defaults (minutes unless the name says otherwise).
     hold_ttl_min: int = 10
+    # Total life of a hold since creation, in seconds. The TTL restarts when the driver is told (bug 5) but never
+    # past this. None or 0 = hold_ttl_min + 5 minutes.
+    hold_max_total_seconds: int | None = None
     request_overdue_min: int = 30
+    ops_read_statement_timeout_ms: int = 8000  # server-side cap for ops queue reads (0 = off)
     waitlist_offer_min: int = 3
     arrive_by_buffer_min: int = 10
     cancel_token_min: int = 5
@@ -185,7 +189,7 @@ class Settings(BaseSettings):
     guard_components: list[str] = ["tool_guard", "output_guard"]
 
     # --- B9 (chatbot graph + LLM adapter) --- model ids and keys come from the environment, never from code
-    llm_provider: Literal["openrouter", "bedrock", "fake"] = "openrouter"
+    llm_provider: Literal["openrouter", "bedrock", "fake", "loadfake"] = "openrouter"
     llm_model_id: str | None = None  # LLM_MODEL_ID: the model the chatbot runs on
     llm_eval_model_ids: list[str] = []  # LLM_EVAL_MODEL_IDS (JSON list), the models the scenario evals compare
     openrouter_api_key: SecretStr | None = None  # OPENROUTER_API_KEY; never logged
@@ -224,6 +228,12 @@ class Settings(BaseSettings):
     driver_msg_rate_per_min: int = 10  # driver messages accepted per minute (counted in message_intake)
     thread_lock_wait_s: float = 30.0  # longest a message waits for the earlier messages of its thread
     thread_lock_poll_ms: int = 25
+    # Per-conversation lease (chat_turn_leases): no DB connection is held while a turn runs. The TTL only matters after a
+    # crash (a live turn renews every TTL/3); it should still exceed the slowest LLM call. Wait/poll are the runner's own.
+    chat_turn_lease_seconds: float = 180.0
+    chat_turn_wait_seconds: float = 30.0
+    chat_turn_poll_ms: int = 25
+    api_overloaded_retry_after_s: int = 5  # Retry-After on the 503 the API sends when the DB pool is exhausted
     intake_stale_s: int = 120  # an unfinished intake row older than this no longer blocks later messages
     max_driver_message_chars: int = 2000  # hard cap at intake (the graph has its own, lower, reading limit)
     driver_poll_seconds: int = 10

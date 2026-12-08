@@ -3,7 +3,7 @@
 // "≈" / "estimated" marks cost priced by an assumed rate (price book is_estimate).
 import { apiGet } from "/app/shared/api.js";
 import { clear, h } from "/app/shared/dom.js";
-import { boot, cell, link, money, moneyEst, num, orderLink, pct, problemText, table } from "/app/traces/lib.js";
+import { boot, cell, ncell, link, money, moneyEst, num, orderLink, pct, problemText, table } from "/app/traces/lib.js";
 
 boot("costs", async (main) => {
   const [facilities, customers] = await Promise.all([
@@ -42,7 +42,7 @@ boot("costs", async (main) => {
     const awsEst = (v) => (k.aws_estimated ? v : 0);
     // "LLM <x> + AWS <y>": the estimated mark sits only on the part that is estimated.
     const parts = (llm, llmEst, aws) => ["LLM ", ...moneyEst(llm, llmEst, cur), " + AWS ", ...moneyEst(aws, awsEst(aws), cur)];
-    const tile = (title, value, sub, id) => h("div", { class: "card kpi", "data-testid": id }, h("div", { class: "muted" }, title), h("b", null, value), sub ? h("div", { class: "muted" }, sub) : null);
+    const tile = (title, value, sub, id) => h("div", { class: "card kpi", "data-testid": id }, h("div", { class: "eyebrow" }, title), h("b", null, value), sub ? h("div", { class: "delta" }, sub) : null);
     clear(body,
       h("p", { class: "muted" }, `Window ${String((s.window || {}).start || "").slice(0, 10)} to ${String((s.window || {}).end || "").slice(0, 10)} · currency ${cur}`),
       h("p", { class: "muted", "data-testid": "cost-legend" }, "Cost = LLM tokens (Amazon Bedrock list price) + AWS bill (Cost Explorer, excl. credits and Bedrock). ≈ / estimated = current month projected from month-to-date spend."),
@@ -54,7 +54,7 @@ boot("costs", async (main) => {
         tile("Automation rate", pct(k.automation_rate), "", "kpi-automation"),
         tile("Escalations per 100 orders", num(k.escalations_per_100_orders), "", "kpi-escalations"),
         tile("On-time arrival", pct(k.on_time_rate), "", "kpi-on-time")),
-      h("div", { class: "split" },
+      h("div", { class: "split costs-split" },
         h("section", { class: "card", id: "by-component" }, h("h2", null, "Cost by component"),
           comps.length ? comps.map(([name, c]) => h("div", { class: "hbar", "data-testid": "component-bar" },
             h("span", { class: "lbl" }, name),
@@ -70,8 +70,8 @@ boot("costs", async (main) => {
         h("section", { class: "card", id: "expensive" }, h("h2", null, "Most expensive orders"),
           table(["Order", "Cost", "Trace"], (s.most_expensive_orders || []).map((o) => h("tr", null,
             cell(link("/app/traces/order-cost.html", o.shipment_id, o.shipment_id)),
-            cell(moneyEst(o.cost, o.estimated_cost, cur), h("div", { class: "muted" }, ["LLM ", ...moneyEst(o.llm_cost, 0, cur), " + AWS ", ...moneyEst(o.aws_cost, o.aws_estimated ? o.aws_cost : 0, cur)]), o.unpriced_rows ? h("span", { class: "pill warn" }, " unpriced rows") : null),
-            cell(orderLink(o.shipment_id, "requests")))), "No orders with usage in this window."))));
+            ncell(moneyEst(o.cost, o.estimated_cost, cur), h("div", { class: "muted" }, ["LLM ", ...moneyEst(o.llm_cost, 0, cur), " + AWS ", ...moneyEst(o.aws_cost, o.aws_estimated ? o.aws_cost : 0, cur)]), o.unpriced_rows ? h("span", { class: "pill warn" }, " unpriced rows") : null),
+            cell(orderLink(o.shipment_id, "requests")))), "No orders with usage in this window.", {}, [1]))));
   }
 
   clear(main, h("h1", null, "Cost and effectiveness"),

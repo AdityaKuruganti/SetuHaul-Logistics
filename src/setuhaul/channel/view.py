@@ -6,7 +6,6 @@ It never reads `audit_log` (carry-forward note from B6) and never shows priority
 """
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass, field
 
 from sqlalchemy import Connection, text
@@ -14,6 +13,7 @@ from sqlalchemy import Connection, text
 from setuhaul.agent_tools import common as C
 from setuhaul.auth.handover import DriverSession
 from setuhaul.clock import Clock
+from setuhaul import offers as OFF
 from setuhaul.config import Settings
 
 # Who wrote each message, in plain words for the driver: the AI, a fixed automatic text, or a person.
@@ -43,7 +43,6 @@ STATE_WORDS = {
     "CANCELLED": "Cancelled",
     "REJECTED": "Not accepted by ops",
 }
-_OPTIONS_HINT = re.compile(r"\boption", re.IGNORECASE)
 
 
 @dataclass
@@ -68,13 +67,18 @@ class QuickAction:
 
 
 @dataclass
+class OptionButton(QuickAction):
+    n: int = 0
+
+
+@dataclass
 class ChatView:
     thread_id: str | None
     messages: list[dict] = field(default_factory=list)
     takeover: bool = False
     card: Card | None = None
     actions: list[QuickAction] = field(default_factory=list)
-    option_buttons: list[QuickAction] = field(default_factory=list)
+    option_buttons: list[OptionButton] = field(default_factory=list)
 
 
 def thread_for(conn: Connection, ds: DriverSession) -> str | None:
@@ -118,10 +122,15 @@ def booking_card(conn: Connection, settings: Settings, ds: DriverSession) -> Car
         return Card("NONE", STATE_WORDS["NONE"], ds.shipment_id)
     view, _ = C.current_booking(conn, ship, settings)
     window = None
-    if view.window_start and view.window_end:
-        window = f"{_hm(view.window_start)} to {view.window_end.strftime('%H:%M')}"
+    arrive_by = _hm(view.arrive_by) or None
+    # Window and arrive-by show only once ops has confirmed (HELD / REQUESTED stay in the chat, not on the card).
+    if view.state not in ("HELD", "REQUESTED"):
+        if view.window_start and view.window_end:
+            window = f"{_hm(view.window_start)} to {view.window_end.strftime('%H:%M')}"
+    else:
+        arrive_by = None
     return Card(view.state, STATE_WORDS.get(view.state, view.state.replace("_", " ").capitalize()), ship.shipment_id,
-                ship.order_reference, ship.facility_name, window, _hm(view.arrive_by) or None,
+                ship.order_reference, ship.facility_name, window, arrive_by,
                 view.expires_at.strftime("%H:%M") if view.expires_at else None, view.dock_code, ship.status)
 
 
@@ -150,7 +159,9 @@ def chat_view(engine_conn: Connection, clock: Clock, settings: Settings, ds: Dri
     card = booking_card(engine_conn, settings, ds)
     view = ChatView(thread_id, msgs, takeover_on(engine_conn, thread_id), card,
                     quick_actions(engine_conn, clock, settings, ds, card))
-    if msgs and msgs[-1]["sender"] == "AGENT" and _OPTIONS_HINT.search(msgs[-1]["text"]):
-        view.option_buttons = [QuickAction(f"opt{i}", f"Option {i}", f"Option {i}")
-                               for i in range(1, settings.max_options_shown + 1)]
+    if msgs and msgs[-1]["sender"] == "AGENT":  # only while the offering reply is the latest message
+        view.option_buttons = [
+            OptionButton(f"opt{o['n']}", OFF.button_label(o["n"], o["dock_code"], o["window_start"], o["window_end"], o["timezone"]),
+                         OFF.button_text(o["n"], o["dock_code"], o["window_start"], o["window_end"], o["timezone"]), o["n"])
+            for o in OFF.load(engine_conn, msgs[-1]["id"])]
     return view

@@ -1,0 +1,13 @@
+{
+ "seconds": 60,
+ "requests": 38,
+ "status_counts": {
+  "429": 28,
+  "200": 10
+ },
+ "first_429_at_request": 1,
+ "p50_ms": 57.9,
+ "max_ms": 552.6,
+ "five_xx": 0,
+ "last_429_body_ok": true
+}

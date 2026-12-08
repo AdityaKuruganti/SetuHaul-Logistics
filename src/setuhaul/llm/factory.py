@@ -13,6 +13,12 @@ def build_model(settings: Settings, *, model_id: str | None = None) -> ChatModel
     if provider == "bedrock":
         from setuhaul.llm.bedrock import BedrockModel
         return BedrockModel(settings, model_id=model_id)
+    if provider == "loadfake":  # load tests only: needs its own env switch and is refused in production
+        import os
+        from setuhaul.llm.loadfake import ENABLE_ENV, LoadFakeModel
+        if os.environ.get(ENABLE_ENV) != "1" or settings.app_env == "production":
+            raise ValueError("llm_provider 'loadfake' is disabled: it needs " + ENABLE_ENV + "=1 and a non-production APP_ENV")
+        return LoadFakeModel()
     raise ValueError(f"llm_provider {provider!r} has no real model; use ScriptedFakeModel in tests")
 
 

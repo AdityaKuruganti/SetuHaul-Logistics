@@ -19,6 +19,7 @@ from setuhaul.api import create_app
 from setuhaul.llm import ScriptedFakeModel, say
 from tests.agent_rig import *  # noqa: F401,F403
 from tests.capacity_fixtures import *  # noqa: F401,F403
+from tests.capacity_fixtures import ist
 
 ROOT = Path(__file__).resolve().parents[2]
 XSS = "<img src=x onerror=window.__xss=1>"
@@ -187,3 +188,177 @@ def test_health_routes_and_root_path(stack):
     with TestClient(make_app(client=stack.client, root_path="/driver")) as c:
         assert c.get("/healthz").json() == {"status": "ok"}
         assert c.get("/driver/healthz").status_code == 200
+
+
+# ------------------------------------------------------------------------------------------------ option picker
+def _slots(out):
+    """(action buttons, chips, dropdown, pick) out of a render() result."""
+    from driver_app.app import MAX_BUTTONS, MAX_CHIPS
+    a = 7
+    return out[a:a + MAX_BUTTONS], out[a + MAX_BUTTONS:a + MAX_BUTTONS + MAX_CHIPS], out[a + MAX_BUTTONS + MAX_CHIPS], out[a + MAX_BUTTONS + MAX_CHIPS + 1]
+
+
+def test_two_options_render_as_chips_apart_from_the_action_buttons(stack):
+    from driver_app.app import View
+    opts = [("1 · D1 · Tue 8 Dec 06:00–07:45", "Option 1 (D1, Tue 8 Dec 06:00–07:45)"),
+            ("2 · D2 · Tue 8 Dec 08:00–09:45", "Option 2 (D2, Tue 8 Dec 08:00–09:45)")]
+    out = stack.h.render({}, View(True, buttons=[("Report a delay", "I am delayed")], options=opts))
+    actions, chips, dd, pick = _slots(out)
+    assert actions[0]["value"] == "Report a delay" and actions[0]["visible"] and not actions[1]["visible"]
+    assert [c.get("value") for c in chips[:2]] == [o[0] for o in opts] and chips[2]["visible"] is False
+    assert dd["visible"] is False and pick["visible"] is False
+
+
+def test_no_options_hides_chips_and_dropdown(stack):
+    from driver_app.app import View
+    _, chips, dd, pick = _slots(stack.h.render({}, View(True)))
+    assert not any(c["visible"] for c in chips) and dd["visible"] is False and pick["visible"] is False
+
+
+def test_more_than_three_options_use_dropdown_and_pick_sends_the_choice(stack):
+    from setuhaul.llm import ScriptedFakeModel, call
+    sid, out = signed_in(stack)
+    stack.delegate.model = ScriptedFakeModel([call("search_window_options"),
+                                              call("search_window_options", {"after": ist(11).isoformat()}),
+                                              say("Here are the windows. Which one?"), say("Noted.")])
+    res = stack.h.send("I will be late", out[0], REQ)
+    actions, chips, dd, pick = _slots(res)
+    assert dd["visible"] is True and pick["visible"] is True and not any(c["visible"] for c in chips)
+    labels = [c[0] for c in dd["choices"]]
+    assert len(labels) > 3 and labels[0].startswith("1 · D") and labels[-1].startswith(f"{len(labels)} · D")
+    choice = dd["choices"][4][1]
+    assert choice.startswith("Option 5 (")
+    res2 = stack.h.pick(choice, res[0], REQ)
+    assert choice in [m["content"] for m in res2[4]["value"]]  # the exact text went to the chat
+    assert stack.h.pick("Option 99 (forged)", res2[0], REQ)[0] == res2[0]  # not in the api's list: nothing is sent
+    assert "Option 99" not in flat(stack.h.refresh(res2[0], REQ))
+
+
+# ---- instant send: step 1 (optimistic bubbles) then step 2 (the real send) ----
+SKIP = {"__type__": "update"}  # gr.skip()
+
+
+def _spy_send(stack):
+    calls = []
+    real = stack.client.send
+    stack.client.send = lambda *a, **k: (calls.append(a), real(*a, **k))[1]
+    return calls
+
+
+def test_step1_shows_user_bubble_and_typing_dots_without_calling_the_api(stack):
+    from driver_app.app import TYPING_HTML
+    _, out = signed_in(stack, reply="Hi there")
+    state = out[0]
+    n_before = len(stack.sent)
+    res = stack.h.begin_box("  I am late  ", state)
+    msgs = res[4]["value"]
+    assert msgs[-2] == {"role": "user", "content": "I am late"} and msgs[-1] == {"role": "assistant", "content": TYPING_HTML}
+    assert res[-2]["value"] == "" and res[-1]["interactive"] is False and res[0]["pending"] is True
+    assert len(stack.sent) == n_before  # no API call
+    assert all(v == SKIP for v in stack.h.begin_box("   ", {"token": "x"}))  # empty text: no-op
+
+
+def test_refresh_is_a_noop_while_pending_and_normal_after(stack):
+    _, out = signed_in(stack)
+    state = out[0]
+    stack.h.begin_box("hello", state)
+    res = stack.h.refresh(state, REQ)
+    assert all(v == SKIP for v in res)  # gr.skip() everywhere: bubbles and dots stay
+    state.pop("pending")
+    assert stack.h.refresh(state, REQ)[4] != SKIP
+
+
+def test_step2_replaces_the_optimistic_bubbles_with_the_api_render(stack):
+    _, out = signed_in(stack, reply="Hello, how can I help?")
+    state = out[0]
+    stack.h.begin_box("hello", state)
+    res = stack.h.finish_send(state, REQ)
+    texts = [m["content"] for m in res[4]["value"]]
+    assert "hello" in texts and any("Hello, how can I help?" in t for t in texts)
+    assert not any("o-typing" in t for t in texts)
+    assert res[-1]["interactive"] is True and "pending" not in res[0] and "pending_text" not in res[0]
+    assert res[-2].get("value", None) in (None, "")  # box not refilled
+
+
+def test_error_path_removes_typing_and_restores_the_text_to_the_box(stack):
+    from driver_app.client import ApiError
+    _, out = signed_in(stack)
+    state = out[0]
+
+    def boom(*a, **k):
+        raise ApiError(503, "BUSY", "The chat is busy right now. Please send your message again in a moment.")
+    stack.client.send = boom
+    stack.h.begin_box("please help", state)
+    res = stack.h.finish_send(state, REQ)
+    assert not any("o-typing" in m["content"] for m in res[4]["value"])
+    assert "busy right now" in res[6]
+    assert res[-2]["value"] == "please help" and res[-1]["interactive"] is True and "pending" not in res[0]
+
+
+def test_unexpected_exception_also_clears_the_dots(stack):
+    _, out = signed_in(stack)
+    state = out[0]
+    stack.client.send = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("boom"))
+    stack.h.begin_box("hi", state)
+    res = stack.h.finish_send(state, REQ)
+    assert not any("o-typing" in m["content"] for m in res[4]["value"]) and res[6]
+    assert res[-2]["value"] == "hi" and "pending" not in res[0]
+
+
+def test_second_send_while_pending_is_ignored(stack):
+    _, out = signed_in(stack)
+    state = out[0]
+    calls = _spy_send(stack)
+    assert stack.h.begin_box("one", state)[4] != SKIP
+    again = stack.h.begin_box("two", state)  # Enter-spam / double click
+    assert all(v == SKIP for v in again)
+    stack.h.finish_send(state, REQ)
+    assert len(calls) == 1
+    # controller-level guard: a send already in flight for this token is ignored, not sent twice
+    stack.h.controller._inflight.add(state["token"])
+    view = stack.h.controller.send("three", state, "1.2.3.4")[1]
+    assert view.ignored and len(calls) == 1
+
+
+def test_quick_and_chip_steps_use_the_apis_own_text(stack):
+    from driver_app.app import View
+    _, out = signed_in(stack)
+    state = out[0]
+    res = stack.h.begin_label("Report a delay", state)
+    assert res[4]["value"][-2]["content"] == "Report a delay"
+    assert res[-2] == SKIP  # box untouched for button sends
+    done = stack.h.finish_quick(99)(state, REQ)  # index beyond the api's list: nothing sent, dots gone
+    assert not any("o-typing" in m["content"] for m in done[4]["value"]) and "pending" not in done[0]
+
+
+# ---- a send is only ever started by begin_*: a stale page's misrouted event must not send ----
+def test_finish_without_begin_never_sends(stack):
+    _, out = signed_in(stack)
+    state = out[0]
+    calls = _spy_send(stack)
+    n = len(out)
+    for res in (stack.h.finish_send(state, REQ), stack.h.finish_quick(0)(state, REQ),
+                stack.h.finish_chip(0)(state, REQ), stack.h.finish_pick("Option 1 (x)", state, REQ)):
+        assert len(res) == n + 1 and res[-1]["interactive"] is True
+    assert calls == [] and "pending" not in state
+
+
+def test_begin_then_finish_sends_exactly_once(stack):
+    _, out = signed_in(stack, reply="ok")
+    state = out[0]
+    calls = _spy_send(stack)
+    stack.h.begin_box("hello", state)
+    stack.h.finish_send(state, REQ)
+    assert len(calls) == 1
+    stack.h.finish_send(state, REQ)  # pending was cleared: a repeat does nothing
+    assert len(calls) == 1
+
+
+def test_build_route_and_head_carry_the_same_id_and_reload_script(stack):
+    from driver_app.__main__ import make_app
+    from driver_app.app import BUILD_ID, HEAD
+    with TestClient(make_app(client=stack.client, root_path="/driver")) as c:
+        for path in ("/driver/build", "/build"):
+            r = c.get(path)
+            assert r.status_code == 200 and r.text == BUILD_ID
+    assert f"var id='{BUILD_ID}'" in HEAD and "location.reload()" in HEAD and "/build" in HEAD

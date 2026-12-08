@@ -1,7 +1,7 @@
 // Trace explorer: request list + filters, error/latency panel, fulfilment-case stats.
 import { apiGet } from "/app/shared/api.js";
 import { clear, h } from "/app/shared/dom.js";
-import { boot, cell, ldt, ms, money, num, orderLink, pct, problemText, reqLink, secs, statusPill, table, label } from "/app/traces/lib.js";
+import { boot, cell, ncell, ldt, ms, money, num, orderLink, pct, problemText, reqLink, secs, statusPill, table, label } from "/app/traces/lib.js";
 
 const KINDS = ["http", "chat", "sweeper", "relay", "import"];
 const CASE_TYPES = ["DRIVER_EXCEPTION", "BOOKING_REQUEST", "ESCALATION", "ORDER", "PICKUP"];
@@ -22,7 +22,7 @@ boot("traces", async (main, config) => {
   let page = 0;
   let slowMs = null;
   const listBox = h("div", { id: "requests-box" });
-  const pager = h("p", { id: "pager" });
+  const pager = h("p", { id: "pager", class: "pager" });
   const panel = h("div", { class: "card", id: "latency", "data-testid": "latency-panel" }, h("span", { class: "muted" }, "Loading error and latency panel."));
   const cases = h("div", { class: "card", id: "cases", "data-testid": "cases-panel" }, h("span", { class: "muted" }, "Loading fulfilment cases."));
 
@@ -48,10 +48,10 @@ boot("traces", async (main, config) => {
           cell(ldt(r.started_at)), cell(reqLink(r.request_id)), cell(r.kind), cell(r.route), cell(r.actor_role || ""),
           cell(r.trace_key && r.trace_key !== "none" ? orderLink(r.trace_key) : ""),
           cell(statusPill(r.status, r.error_type)),
-          cell(ms(r.duration_ms), slowMs !== null && Number(r.duration_ms) > slowMs ? h("span", { class: "pill warn" }, "slow") : null),
-          cell(num(r.llm_tokens)),
-          cell(money(r.cost), r.unpriced_rows ? h("span", { class: "pill warn" }, ` ${r.unpriced_rows} unpriced`) : null))),
-        "No requests match these filters.", { id: "requests" }));
+          ncell(ms(r.duration_ms), slowMs !== null && Number(r.duration_ms) > slowMs ? h("span", { class: "pill warn" }, "slow") : null),
+          ncell(num(r.llm_tokens)),
+          ncell(money(r.cost), r.unpriced_rows ? h("span", { class: "pill warn" }, ` ${r.unpriced_rows} unpriced`) : null))),
+        "No requests match these filters.", { id: "requests" }, [7, 8, 9]));
       clear(pager,
         page > 0 ? h("button", { class: "secondary", type: "button", on: { click: () => { page -= 1; loadList(); } } }, "Newer") : null, " ",
         more ? h("button", { class: "secondary", type: "button", on: { click: () => { page += 1; loadList(); } } }, "Older") : null);
@@ -66,7 +66,7 @@ boot("traces", async (main, config) => {
       const routes = p.routes || [];
       clear(panel, h("h2", null, "Errors and latency"),
         routes.length ? [
-          table(["Route", "n", "p50", "p95", "Errors"], routes.map((r) => h("tr", null, cell(r.route), cell(r.requests), cell(ms(r.p50_ms)), cell(ms(r.p95_ms)), cell(pct(r.error_rate))))),
+          table(["Route", "n", "p50", "p95", "Errors"], routes.map((r) => h("tr", null, cell(r.route), ncell(r.requests), ncell(ms(r.p50_ms)), ncell(ms(r.p95_ms)), ncell(pct(r.error_rate)))), "", {}, [1, 2, 3, 4]),
           h("h3", null, "Slowest"),
           h("ul", null, (p.slowest || []).map((r) => h("li", null, reqLink(r.request_id), ` ${r.route} ${ms(r.duration_ms)}`))),
           h("h3", null, "Recent errors"),
@@ -82,9 +82,9 @@ boot("traces", async (main, config) => {
       clear(cases, h("h2", null, "Fulfilment cases (30 days)"),
         table(["Case", "Closed", "Open", "p50", "p95", "Ageing"], CASE_TYPES.map((t) => {
           const s = st[t];
-          return h("tr", null, cell(label(t)), s ? [cell(s.closed), cell(s.open), cell(secs(s.p50_seconds)), cell(secs(s.p95_seconds)), cell(s.ageing_open)]
+          return h("tr", null, cell(label(t)), s ? [ncell(s.closed), ncell(s.open), ncell(secs(s.p50_seconds)), ncell(secs(s.p95_seconds)), ncell(s.ageing_open)]
             : h("td", { colspan: "5", class: "muted" }, "none"));
-        })),
+        }), "", {}, [1, 2, 3, 4, 5]),
         h("h3", null, "Slowest cases"),
         h("ol", null, (st.slowest || []).length ? st.slowest.map((c) => h("li", null, `${label(c.case_type)} `, c.shipment_id ? orderLink(c.shipment_id) : null, `: ${secs(c.total_seconds)}`))
           : [h("li", { class: "muted" }, "No closed cases yet.")]));
@@ -104,7 +104,7 @@ boot("traces", async (main, config) => {
     h("button", { type: "submit", "data-testid": "filter-submit" }, "Filter"));
 
   clear(main, h("h1", null, "Trace explorer"), form,
-    h("div", { class: "split" }, h("section", null, listBox, pager), h("aside", null, panel, cases)));
+    h("div", { class: "split traces-split" }, h("section", null, listBox, pager), h("aside", { class: "grid-2" }, panel, cases)));
   await Promise.all([loadList(), loadPanel(), loadCases()]);
   const every = Math.max(5, Number(config.console_poll_seconds || 15)) * 3000;
   setInterval(() => { if (!document.hidden) loadPanel(); }, every);

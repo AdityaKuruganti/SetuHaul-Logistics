@@ -72,16 +72,16 @@ export function suggestPanel(shipmentId, { facilityId, onBooked, claimId, onCanc
     let s;
     try { s = await getSlotSuggestions(shipmentId, 5); } catch (err) { flashError(err); return; }
     const tz = tzOf((s.options[0] && s.options[0].facility_id) || facilityId);
-    const box = h("details", { class: "card", open: true, "data-keep": "1", "data-testid": "suggest-list" },
+    const box = h("details", { class: "card suggest-list", open: true, "data-keep": "1", "data-testid": "suggest-list" },
       h("summary", null, s.feasible ? `Suggested slots (${s.options.length})` : "No feasible slot"));
     if (!s.feasible) {
       box.append(h("p", { class: "muted", "data-testid": "suggest-none" }, "No feasible slot right now."),
         h("ul", { "data-testid": "suggest-reasons" }, ...(s.reasons || []).map((r) => h("li", null, reasonText(r)))));
     }
     for (const o of s.options) {
-      const row = h("div", { class: "card", "data-testid": "suggest-option", "data-slot": o.start_slot_id },
+      const row = h("div", { class: "card opt-card" + (o.rank === 1 ? " best" : ""), "data-testid": "suggest-option", "data-slot": o.start_slot_id },
         h("div", null, o.rank === 1 ? h("span", { class: "pill ok", "data-testid": "best-badge" }, "Best") : null, " ",
-          h("b", null, `${o.dock_code} · ${dateTime(o.window_start, tz)}`), " ", runText(o, tz)),
+          h("b", { class: "mono" }, `${o.dock_code} · ${dateTime(o.window_start, tz)}`), " ", h("span", { class: "mono" }, runText(o, tz))),
         h("div", { class: "muted" }, `${o.slack_min} min slack · ` + (o.reasons || []).join(", ")
           + ((o.warnings || []).length ? ` · warnings: ${o.warnings.join(", ")}` : "")));
       const b = h("button", { type: "button", "data-testid": "book-suggested" }, "Book this slot");

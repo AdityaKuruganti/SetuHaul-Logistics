@@ -26,7 +26,8 @@
       {% else %}<span class="muted">not picked up</span>{% endif %}</td>
     <td>{% if r.eta %}{{ r.eta.point|lt(tzn) }} <span class="pill">{{ r.eta.confidence }}</span><br><small class="muted">{{ r.eta.source }}</small>{% else %}—{% endif %}</td>
     <td><span class="pill {{ 'ok' if r.booking_status == 'CONFIRMED' }}">{{ r.booking_status }}</span>
-      {% if r.booking %}<br>{{ r.booking.dock_code }} · {{ r.booking.window_start|lt(tzn) }}–{{ r.booking.window_end|lt(tzn) }}{% if r.booking.slot_count > 1 %} ({{ r.booking.slot_count }} slots){% endif %}{% endif %}</td>
+      {% if r.booking and not r.booking.window_start %}<br><small class="muted">awaiting ops</small>{% endif %}
+      {% if r.booking and r.booking.window_start %}<br>{{ r.booking.dock_code }} · {{ r.booking.window_start|lt(tzn) }}–{{ r.booking.window_end|lt(tzn) }}{% if r.booking.slot_count > 1 %} ({{ r.booking.slot_count }} slots){% endif %}{% endif %}</td>
     <td>{% for a in r.alerts %}{{ m.alert_pill(a) }}{% else %}<span class="muted">none</span>{% endfor %}</td>
     <td>{{ r.stage }}</td>
   </tr>

@@ -2,10 +2,10 @@
 
 * De-duplication lives in `message_intake` (UNIQUE message_id, derived from driver + client message id). A repeat of a
   finished message returns the stored reply and runs nothing. `chat_messages` has no unique index (seed duplicates).
-* Order: a message waits for the thread's advisory lock (bounded by `thread_lock_wait_s`) and for every earlier,
+* Order: a message waits for the thread's lease (bounded by `thread_lock_wait_s`) and for every earlier,
   unfinished message of the thread, so messages run in `intake_id` order.
-* No database transaction is open while the graph (and so the LLM) runs; the lock is a session-level advisory lock on a
-  dedicated connection that is idle (not in a transaction) meanwhile.
+* No database connection is held while the graph (and so the LLM) runs; the thread lock is a lease row
+  (`chat_turn_leases`, see `setuhaul.leases`) taken and released in short transactions and renewed by a heartbeat.
 * No booking logic here: the turn is `run(driver_id=, thread_id=, text_in=, message_id=)` from `agent.build_runner`.
 """
 from __future__ import annotations
@@ -19,9 +19,10 @@ from datetime import timedelta
 from typing import Any, Callable
 
 from sqlalchemy import Engine
+from sqlalchemy import exc as sa_exc
 from sqlalchemy import text as sql
 
-from setuhaul import db
+from setuhaul import db, leases
 from setuhaul.channel.orchestrator import resolve_thread
 from setuhaul.clock import Clock
 from setuhaul.config import Settings
@@ -80,45 +81,42 @@ def _set_status(engine: Engine, clock: Clock, message_id: str, status: str, repl
                       "any": only_from is None, "from": list(only_from or ())})
 
 
+class _Held:
+    """The thread lease this process holds (a row, not a connection) and its heartbeat."""
+
+    def __init__(self, engine: Engine, key: str, holder: str, beat):
+        self.engine, self.key, self.holder, self.beat = engine, key, holder, beat
+
+
 def _acquire(engine: Engine, settings: Settings, thread_id: str, intake_id: int, now) -> Any | None:
-    """The thread lock on a dedicated connection once no earlier message of the thread is still unfinished; None on
-    timeout. The connection is never left inside a transaction."""
+    """The thread lease once no earlier message of the thread is still unfinished; None on timeout. Only short
+    transactions: no connection is held while the turn runs."""
     key = f"thread:{thread_id}"
-    lock = engine.connect()
-    deadline = time.monotonic() + settings.thread_lock_wait_s
     stale = now - timedelta(seconds=settings.intake_stale_s)
+
+    def no_earlier(eng) -> bool:
+        with eng.connect() as c:
+            return c.execute(sql(
+                "SELECT 1 FROM message_intake WHERE thread_id = :t AND intake_id < :i "
+                "AND status IN ('RECEIVED','PROCESSING') AND updated_at > :stale LIMIT 1"),
+                {"t": thread_id, "i": intake_id, "stale": stale}).first() is None
+
     try:
-        while True:
-            got = lock.execute(sql("SELECT pg_try_advisory_lock(hashtext(:k))"), {"k": key}).scalar_one()
-            if got:
-                earlier = lock.execute(sql(
-                    "SELECT 1 FROM message_intake WHERE thread_id = :t AND intake_id < :i "
-                    "AND status IN ('RECEIVED','PROCESSING') AND updated_at > :stale LIMIT 1"),
-                    {"t": thread_id, "i": intake_id, "stale": stale}).first()
-                if earlier is None:
-                    lock.commit()
-                    return lock
-                lock.execute(sql("SELECT pg_advisory_unlock(hashtext(:k))"), {"k": key})
-            lock.commit()
-            if time.monotonic() > deadline:
-                lock.close()
-                return None
-            time.sleep(settings.thread_lock_poll_ms / 1000)
-    except BaseException:
-        lock.invalidate()  # closes the DB session, which drops any advisory lock it took: a thread never stays BUSY
-        lock.close()
-        raise
+        holder = leases.acquire(engine, key, ttl_s=settings.chat_turn_lease_seconds, wait_s=settings.thread_lock_wait_s,
+                                poll_ms=settings.thread_lock_poll_ms, ready=no_earlier)
+    except leases.LeaseBusy:
+        return None
+    beat = leases._Heartbeat(engine, key, holder, settings.chat_turn_lease_seconds)
+    beat.thread.start()
+    return _Held(engine, key, holder, beat)
 
 
-def _release(lock, thread_id: str) -> None:
+def _release(lock: _Held, thread_id: str) -> None:
+    lock.beat.stop.set()
     try:
-        lock.execute(sql("SELECT pg_advisory_unlock(hashtext(:k))"), {"k": f"thread:{thread_id}"})
-        lock.commit()
-    except BaseException:
-        lock.invalidate()
-        raise
-    finally:
-        lock.close()
+        leases.release(lock.engine, lock.key, lock.holder)
+    except Exception:  # noqa: BLE001 - the TTL frees it; never mask the turn's own result
+        log.error("thread lease release failed (thread %s); it will expire", thread_id, exc_info=True)
 
 
 def submit(engine: Engine, clock: Clock, settings: Settings, run: Callable[..., Any], *, driver_id: str,
@@ -166,6 +164,17 @@ def submit(engine: Engine, clock: Clock, settings: Settings, run: Callable[..., 
             try:
                 res = run(driver_id=driver_id, thread_id=thread_id, text_in=body, message_id=message_id,
                           request_id=request_id)
+            except leases.LeaseBusy:  # another run of this conversation is still going: same outcome as an intake wait
+                _set_status(engine, clock, message_id, "RECEIVED")
+                return IntakeResult("BUSY", reply=settings.driver_reply_busy, message_id=message_id, thread_id=thread_id,
+                                    shipment_id=shipment_id)
+            except sa_exc.TimeoutError:  # DB pool exhausted: let the API answer 503 + Retry-After; a redelivery is queued again
+                log.error("driver turn: database pool exhausted (thread %s)", thread_id)
+                try:
+                    _set_status(engine, clock, message_id, "RECEIVED")
+                except Exception:  # noqa: BLE001
+                    pass
+                raise
             except Exception:  # noqa: BLE001 - the driver gets a plain retry message; the cause is in the logs/spans
                 log.exception("driver turn failed (thread %s)", thread_id)
                 _set_status(engine, clock, message_id, "FAILED")

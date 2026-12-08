@@ -16,7 +16,7 @@ Conversational delay-exception service for truck drivers, with a deterministic c
 | 3 | Agent style | **Tool-calling agent**: the LLM picks tools and writes replies | Messy, multi-turn driver language. All slot decisions sit inside the tools, in code. |
 | 4 | LLM | **Provider-agnostic** adapter | The model can be swapped without touching tools or guardrails. |
 | 5 | What a driver holds | A **time window** (e.g. 18:00–19:00), not a dock. The window is a **run** of consecutive slots on one dock, long enough for the unload plus a 5-min turnover buffer (see #20) | Ops assigns the dock. Internally the hold pins one run, with one claim row per slot, so the DB can enforce "one claim per slot". |
-| 6 | Hold model | Showing options reserves nothing. An explicit pick creates a **short TTL hold** | Holds don't block capacity for drivers who never decide, and the driver still gets a fair chance to commit. |
+| 6 | Hold model | Showing options reserves nothing. An explicit pick creates a **short TTL hold**: 10 min, counted from when the driver is told (max 15 min) | Holds don't block capacity for drivers who never decide, and the driver still gets a fair chance to commit. |
 | 7 | Who confirms | **SetuHaul ops team** confirms or rejects, assigns the dock, and can **reroute to another facility** | Human authority over final dock and facility allocation. |
 | 8 | Contention policy | **First valid hold wins.** Priority shapes option *ranking*. The system never pre-empts on its own. **Ops can reschedule** a lower-priority booking to make room for a priority load, always giving the moved driver a confirmed alternative | Simple, provable and fair for automation. Ranking scarce capacity when rules conflict stays a human decision. |
 | 9 | Extras in scope | Ops console, waiting list, facility scheduling tool (used by agent **and** ops) | Covers the brief's optional extension and the "option disappears" scenario. |
@@ -419,16 +419,16 @@ sequenceDiagram
         AG->>CAP: hold_window(SHP-B, 18:00–19:00, idem_key B-3)
     end
 
-    Note over CAP,DB: Each hold is ONE transaction<br/>1. re-check feasibility against latest ETA, rules, dock events<br/>2. SELECT a compatible free slot in the window<br/>   FOR UPDATE SKIP LOCKED LIMIT 1<br/>3. INSERT capacity_claims (HELD, expires_at = now + 10 min)<br/>Partial unique index: one active claim per slot
+    Note over CAP,DB: Each hold is ONE transaction<br/>1. re-check feasibility against latest ETA, rules, dock events<br/>2. SELECT a compatible free slot in the window<br/>   FOR UPDATE SKIP LOCKED LIMIT 1<br/>3. INSERT capacity_claims (HELD, expires_at = now + 10 min, restarted when the driver is told, max 15 min from creation)<br/>Partial unique index: one active claim per slot
 
     CAP->>DB: txn A locks slot D2 18:00 and inserts claim C1
     DB-->>CAP: COMMIT
     CAP->>DB: txn B finds no unlocked free slot in window
     DB-->>CAP: 0 rows, ROLLBACK
-    CAP-->>AG: A gets HELD (C1, expires in 10 min)
+    CAP-->>AG: A gets HELD (C1, expires 10 min after the driver is told, max 15 min)
     CAP-->>AG: B gets WINDOW_TAKEN + fresh alternatives
 
-    AG-->>A: "18:00–19:00 is held for you for 10 minutes. It is NOT confirmed yet. Shall I send it to SetuHaul ops?"
+    AG-->>A: "18:00–19:00 is held for you for 10 minutes from this message, max 15 minutes. It is NOT confirmed yet. Shall I send it to SetuHaul ops?"
     AG-->>B: "Another truck took the last 18:00–19:00 place a moment ago. 19:00–20:00 is open, or I can put you on the waiting list for 18:00."
     B->>AG: "Put me on the waiting list"
     AG->>CAP: join_waitlist(SHP-B, 18:00–19:00)
@@ -588,7 +588,7 @@ stateDiagram-v2
     SHOWN: Shown — nothing reserved
     WAITLISTED: Waiting list — reserves nothing
     OFFERED: Offered — time-boxed
-    HELD: Held — 10 min TTL
+    HELD: Held — 10 min TTL from when the driver is told, max 15 min
     REQUESTED: Requested — waiting for ops
     CONFIRMED: Confirmed by ops
     IN_PROGRESS: At dock / unloading
@@ -647,7 +647,7 @@ stateDiagram-v2
 |---|---|---|---|---|
 | Shown | conversation state (option set + read time) | No | Agent → `search_window_options` | "These windows fit. Nothing is reserved yet." |
 | Waitlisted / Offered | `waitlist_entries` | No / No (offer converts to a hold on accept) | Driver; sweeper moves offers on | "You're 1st in line" / "It's free, accept within 3 min?" |
-| Held | `capacity_claims` | **Yes** | Driver pick → capacity service | "Held for 10 min, not confirmed yet." |
+| Held | `capacity_claims` | **Yes** | Driver pick → capacity service | "Held for 10 min from this reply (max 15 min), not confirmed yet." |
 | Requested | `capacity_claims` + `appointments` = `PENDING_CONFIRMATION` | **Yes** | Driver → capacity service | "Sent to SetuHaul ops, waiting for confirmation." |
 | Confirmed | `appointments` = `CONFIRMED` (initial booking source `PLANNER`, rebooks `DRIVER_CHAT`) | **Yes** | **Ops only**: initial booking, confirm, reassign, reroute, priority reschedule | "Confirmed: Dock D4, 18:00, be at the gate by 17:50." If moved: the new slot and the reason |
 | In progress / Completed | `appointments`, `facility_checkins` | Yes / No | Gate / dock staff or ops in the Gate and docks section (gate-in, dock-in, unload end); driver reports are kept beside them but never move the stage | "Go to Dock D4." / "Unloading recorded as done." |
@@ -756,7 +756,8 @@ Prices live in a versioned `price_book` (unit, price, effective from). A price c
 
 | Setting | Proposed | Note |
 |---|---|---|
-| Hold TTL | 10 min | Long enough to decide, short enough not to strand capacity during a spike |
+| Hold TTL | 10 min (`hold_ttl_min`), counted from when the driver is told | Long enough to decide, short enough not to strand capacity during a spike |
+| Hold maximum | 15 min from creation (`hold_max_total_seconds`; default hold TTL + 5 min) | Caps the restart, so a hold cannot be kept alive indefinitely |
 | Pending ops confirmation before escalation | 30 min | Flags it for ops. It never auto-cancels a booking |
 | Waiting-list offer window | 3 min | Then the next driver in line is offered the window |
 | Arrive-by buffer | 10 min before window start | Shown with every confirmation |
@@ -765,6 +766,9 @@ Prices live in a versioned `price_book` (unit, price, effective from). A price c
 | Handover code validity | Until gate-out + 120 min (`handover_code_grace_min`) | Proposed; confirm with the client |
 | Handover sign-in lockout | 5 failed attempts within 15 min (`handover_code_max_attempts`, `handover_code_lockout_window_min`), per code and per client and truck | Stops guessing of the 6-digit code |
 | Driver message rate | 10 messages per minute (`driver_msg_rate_per_min`) | Limits runaway chat loops and their cost |
+| Chat turn lease | 180 s (`chat_turn_lease_seconds`); a second message waits up to 30 s (`chat_turn_wait_seconds`), polling every 25 ms (`chat_turn_poll_ms`) | One run at a time per conversation. No DB connection is held while the LLM runs |
+| Overload response | 503 `SERVICE_OVERLOADED` with `Retry-After` 5 s (`api_overloaded_retry_after_s`) | Sent when the DB pool is exhausted; the driver sees "chat is busy, please send again" |
+| Approval list read timeout | 8000 ms (`ops_read_statement_timeout_ms`) | Past it the list returns 503 `READ_TIMEOUT`. Slot options load per card, not in the list |
 | LLM model (AWS) | `amazon.nova-pro-v1:0` (`llm_model_id`) | Chosen 2026-12-06; see the section below. Changing it is configuration |
 | Agent history sent per call | 40 messages (`agent_history_messages`), after history cleaning | Earlier hand-offs and escalation calls are removed first |
 | LLM calls per driver message | 8 (`agent_max_iterations`) | Past this the turn escalates as AGENT_UNRESOLVED |
@@ -870,7 +874,7 @@ This round covers viewable codes, ops slot choice, one scoring engine, the drive
 - **Manual picker**: `GET .../slot-picker?day=` lists the free OPEN slots per dock for one local day. Ops can pick any run from 1 to 8 slots. A taken slot returns 409 `SLOT_NOT_FREE` and the list refreshes.
 - **Modify** is `assign-dock` with `slot_count`: one locked transaction moves the booking to the new run and releases the old one. Confirm takes only a start slot, so it cannot change the length.
 - **Cancel** needs a written reason and is refused (409 `INVALID_STATE`) once unloading has started or finished. It frees every slot of the run. It sends the driver no message (Q15).
-- The Board's Booking column shows the booking date, dock, window and run length.
+- The Board's Booking column shows the booking date, dock, window and run length. Until ops confirms, it shows "Awaiting ops" with no dock or time.
 - Read-only suggestion endpoints: `GET .../shipments/{id}/slot-suggestions` and `GET /api/v1/ops/orders/{order_reference}/slot-suggestions`. The second returns 404 `ORDER_NOT_FOUND` or 409 `ORDER_REFERENCE_AMBIGUOUS`.
 
 ### One scoring engine for ops and the driver bot
@@ -907,7 +911,7 @@ This round covers viewable codes, ops slot choice, one scoring engine, the drive
 
 | Release | Who or what | Result |
 |---|---|---|
-| Hold passes 10 min (`hold_ttl_min`) | Sweeper | HELD → EXPIRED; slots free |
+| Hold passes 10 min after the driver is told, or 15 min from creation (`hold_ttl_min`, `hold_max_total_seconds`) | Sweeper | HELD → EXPIRED; slots free |
 | Driver lets go of a hold | Driver | HELD → RELEASED |
 | Ops rejects a request | Ops | REQUESTED → REJECTED |
 | Ops cancels (written reason) | Ops | CANCELLED; whole run freed; no driver message |
@@ -1057,6 +1061,26 @@ Each message is labelled by who wrote it. The labels are set in one place, `src/
 
 - `price_book` has no prices seeded. Cost screens show no money for LLM calls until a Nova Pro price is entered as a versioned row.
 - The OpenRouter key is optional on AWS. It is needed only if `llm_provider` is set to `openrouter`.
+
+## Design changes made during the build (2026-12-07)
+
+This round covers the hold clock, one run per chat conversation, and the approvals list. The rules below are the ones the code follows.
+
+### Hold clock
+
+- A pick is a 10 min hold. The clock starts when the agent's reply telling the driver about the hold is stored, not when the pick is made (`hold_ttl_min`, 10).
+- The clock is capped at `hold_max_total_seconds` (default 15 min, which is the hold TTL plus 5 min), counted from creation. The sweeper expires the hold at whichever comes first.
+
+### One run per conversation
+
+- Each chat turn takes a lease row in `chat_turn_leases` (migration 0020) for its conversation, so only one run is active per conversation. This replaces the Postgres advisory lock that was held on a connection.
+- No DB connection is held while the LLM runs. The lease lasts `chat_turn_lease_seconds` (180). A second message waits up to `chat_turn_wait_seconds` (30), polling every `chat_turn_poll_ms` (25). If it is still busy after that, the message is kept and the driver is told the chat is busy and to send again; the lease holder renews it every 60 s, and a crashed holder's lease is taken over once it expires.
+- When the DB pool is exhausted, the API answers 503 `SERVICE_OVERLOADED` with `Retry-After` (`api_overloaded_retry_after_s`, 5). The driver sees "chat is busy, please send again."
+
+### Approvals list
+
+- The approval list does not compute slot options for each item. It shows the queue, and each card loads its options on demand: `GET /api/v1/ops/approval-queue/orders/{shipment_id}/options` for an order, and `GET /api/v1/ops/approval-queue/requests/{claim_id}/alternatives` for a booking request.
+- The list read has a statement timeout (`ops_read_statement_timeout_ms`, 8000 ms). Past it the API returns 503 `READ_TIMEOUT`.
 
 ## Data model as built (B1)
 

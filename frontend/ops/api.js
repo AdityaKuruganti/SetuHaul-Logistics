@@ -14,7 +14,10 @@ const B = "/api/v1/ops";
 // ----- reads
 export const getBoard = (p) => apiGet(`${B}/board${qs(p)}`);
 export const getApprovalQueue = (p) => apiGet(`${B}/approval-queue${qs(p)}`);
-export const getShipmentView = (id) => apiGet(`${B}/views/shipment/${enc(id)}`);
+// Slot searches are costly: the queue lists items only; options/alternatives are fetched per item, when a card is opened.
+export const getBookFirstOptions = (shipmentId) => apiGet(`${B}/approval-queue/orders/${enc(shipmentId)}/options`);
+export const getRequestAlternatives = (claimId) => apiGet(`${B}/approval-queue/requests/${enc(claimId)}/alternatives`);
+export const getShipmentView =(id) => apiGet(`${B}/views/shipment/${enc(id)}`);
 export const getTimeline = (p) => apiGet(`${B}/timeline${qs(p)}`);
 export const getGate = (facilityId) => apiGet(`${B}/facility/${enc(facilityId)}/gate`);
 export const findTruck = (q, facilityId) => apiGet(`${B}/facility/find${qs({ q, facility_id: facilityId })}`);

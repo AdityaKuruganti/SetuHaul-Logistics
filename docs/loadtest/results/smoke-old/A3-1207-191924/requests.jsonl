@@ -1,0 +1,725 @@
+{"t": "2026-12-07T13:49:25.905535+00:00", "kind": "portal.signin", "ms": 130.1, "status": 200, "shipment_id": "LTA212071907039", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:25.935061+00:00", "kind": "ops.login", "ms": 223.1, "status": 200, "actor": "ops2"}
+{"t": "2026-12-07T13:49:25.945269+00:00", "kind": "portal.signin", "ms": 154.5, "status": 200, "shipment_id": "LTA212071907025", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:25.976653+00:00", "kind": "portal.signin", "ms": 157.4, "status": 200, "shipment_id": "LTA212071907026", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:26.005660+00:00", "kind": "portal.cross_probe", "ms": 99.3, "status": 404, "shipment_id": "LTA212071907039", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:26.013241+00:00", "kind": "portal.signin", "ms": 165.7, "status": 200, "shipment_id": "LTA212071907003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:26.027688+00:00", "kind": "ops.login", "ms": 453.6, "status": 200, "actor": "ops1"}
+{"t": "2026-12-07T13:49:26.030772+00:00", "kind": "portal.cross_probe", "ms": 83.8, "status": 404, "shipment_id": "LTA212071907025", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:26.089680+00:00", "kind": "portal.cross_probe", "ms": 112.3, "status": 404, "shipment_id": "LTA212071907026", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:26.107064+00:00", "kind": "ops.gate", "ms": 57.4, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T13:49:26.133659+00:00", "kind": "portal.cross_probe", "ms": 119.8, "status": 404, "shipment_id": "LTA212071907003", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:26.144282+00:00", "kind": "portal.signin", "ms": 193.0, "status": 200, "shipment_id": "LTA212071907023", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:26.170505+00:00", "kind": "portal.signin", "ms": 150.3, "status": 200, "shipment_id": "LTA212071907032", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:26.245462+00:00", "kind": "portal.cross_probe", "ms": 100.5, "status": 404, "shipment_id": "LTA212071907023", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:26.266520+00:00", "kind": "portal.cross_probe", "ms": 95.6, "status": 404, "shipment_id": "LTA212071907032", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:27.049896+00:00", "kind": "portal.signin", "ms": 183.3, "status": 200, "shipment_id": "LTA212071907094", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:27.149693+00:00", "kind": "portal.cross_probe", "ms": 98.3, "status": 404, "shipment_id": "LTA212071907094", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:28.243208+00:00", "kind": "portal.signin", "ms": 217.7, "status": 200, "shipment_id": "LTA212071907063", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:28.275372+00:00", "kind": "portal.signin", "ms": 249.5, "status": 200, "shipment_id": "LTA212071907052", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:28.381556+00:00", "kind": "portal.cross_probe", "ms": 137.8, "status": 404, "shipment_id": "LTA212071907063", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:28.401692+00:00", "kind": "portal.cross_probe", "ms": 125.6, "status": 404, "shipment_id": "LTA212071907052", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:28.874458+00:00", "kind": "portal.signin", "ms": 159.1, "status": 200, "shipment_id": "LTA212071907062", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:28.973305+00:00", "kind": "portal.cross_probe", "ms": 98.3, "status": 404, "shipment_id": "LTA212071907062", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:29.195227+00:00", "kind": "portal.signin", "ms": 232.3, "status": 200, "shipment_id": "LTA212071907069", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:29.230381+00:00", "kind": "portal.signin", "ms": 252.6, "status": 200, "shipment_id": "LTA212071907082", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:29.316376+00:00", "kind": "portal.signin", "ms": 197.5, "status": 200, "shipment_id": "LTA212071907037", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:29.337702+00:00", "kind": "portal.cross_probe", "ms": 106.7, "status": 404, "shipment_id": "LTA212071907082", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:29.345546+00:00", "kind": "portal.cross_probe", "ms": 149.8, "status": 404, "shipment_id": "LTA212071907069", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:29.437695+00:00", "kind": "portal.cross_probe", "ms": 120.6, "status": 404, "shipment_id": "LTA212071907037", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:30.292924+00:00", "kind": "portal.signin", "ms": 128.4, "status": 200, "shipment_id": "LTA212071907078", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:30.421442+00:00", "kind": "portal.cross_probe", "ms": 127.8, "status": 404, "shipment_id": "LTA212071907078", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:30.689579+00:00", "kind": "portal.signin", "ms": 137.3, "status": 200, "shipment_id": "LTA212071907036", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:30.777466+00:00", "kind": "portal.cross_probe", "ms": 87.4, "status": 404, "shipment_id": "LTA212071907036", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:31.207547+00:00", "kind": "portal.signin", "ms": 135.9, "status": 200, "shipment_id": "LTA212071907005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:31.297505+00:00", "kind": "portal.cross_probe", "ms": 89.4, "status": 404, "shipment_id": "LTA212071907005", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:31.662595+00:00", "kind": "portal.signin", "ms": 141.6, "status": 200, "shipment_id": "LTA212071907017", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:31.731072+00:00", "kind": "portal.signin", "ms": 164.6, "status": 200, "shipment_id": "LTA212071907079", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:31.781666+00:00", "kind": "portal.cross_probe", "ms": 118.6, "status": 404, "shipment_id": "LTA212071907017", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:31.845665+00:00", "kind": "portal.cross_probe", "ms": 113.9, "status": 404, "shipment_id": "LTA212071907079", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:32.138015+00:00", "kind": "portal.signin", "ms": 163.8, "status": 200, "shipment_id": "LTA212071907042", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:32.204889+00:00", "kind": "portal.signin", "ms": 188.2, "status": 200, "shipment_id": "LTA212071907070", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:32.245888+00:00", "kind": "portal.cross_probe", "ms": 107.1, "status": 404, "shipment_id": "LTA212071907042", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:32.310551+00:00", "kind": "portal.signin", "ms": 185.0, "status": 200, "shipment_id": "LTA212071907012", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:32.341690+00:00", "kind": "portal.cross_probe", "ms": 136.1, "status": 404, "shipment_id": "LTA212071907070", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:32.367777+00:00", "kind": "portal.cross_probe", "ms": 56.6, "status": 404, "shipment_id": "LTA212071907012", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:32.437250+00:00", "kind": "portal.signin", "ms": 192.0, "status": 200, "shipment_id": "LTA212071907066", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:32.495337+00:00", "kind": "portal.cross_probe", "ms": 57.5, "status": 404, "shipment_id": "LTA212071907066", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:32.704626+00:00", "kind": "portal.signin", "ms": 152.6, "status": 200, "shipment_id": "LTA212071907086", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:32.773058+00:00", "kind": "portal.signin", "ms": 158.6, "status": 200, "shipment_id": "LTA212071907008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:32.849870+00:00", "kind": "portal.cross_probe", "ms": 144.7, "status": 404, "shipment_id": "LTA212071907086", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:32.870273+00:00", "kind": "portal.cross_probe", "ms": 96.4, "status": 404, "shipment_id": "LTA212071907008", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:33.125126+00:00", "kind": "portal.signin", "ms": 246.5, "status": 200, "shipment_id": "LTA212071907021", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:33.252375+00:00", "kind": "portal.signin", "ms": 241.0, "status": 200, "shipment_id": "LTA212071907097", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:33.333911+00:00", "kind": "portal.signin", "ms": 228.3, "status": 200, "shipment_id": "LTA212071907018", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:33.469536+00:00", "kind": "portal.cross_probe", "ms": 134.9, "status": 404, "shipment_id": "LTA212071907018", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:33.521326+00:00", "kind": "portal.cross_probe", "ms": 395.6, "status": 404, "shipment_id": "LTA212071907021", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:33.549709+00:00", "kind": "portal.cross_probe", "ms": 296.8, "status": 404, "shipment_id": "LTA212071907097", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:33.809463+00:00", "kind": "portal.signin", "ms": 165.1, "status": 200, "shipment_id": "LTA212071907064", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:33.862027+00:00", "kind": "portal.signin", "ms": 153.4, "status": 200, "shipment_id": "LTA212071907011", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:33.979710+00:00", "kind": "portal.signin", "ms": 180.1, "status": 200, "shipment_id": "LTA212071907038", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:34.001290+00:00", "kind": "portal.cross_probe", "ms": 191.1, "status": 404, "shipment_id": "LTA212071907064", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:34.017650+00:00", "kind": "portal.cross_probe", "ms": 154.9, "status": 404, "shipment_id": "LTA212071907011", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:34.114101+00:00", "kind": "portal.signin", "ms": 173.0, "status": 200, "shipment_id": "LTA212071907056", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:34.125790+00:00", "kind": "portal.cross_probe", "ms": 145.6, "status": 404, "shipment_id": "LTA212071907038", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:34.186354+00:00", "kind": "portal.cross_probe", "ms": 71.7, "status": 404, "shipment_id": "LTA212071907056", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:34.305071+00:00", "kind": "portal.signin", "ms": 227.3, "status": 200, "shipment_id": "LTA212071907057", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:34.437720+00:00", "kind": "portal.cross_probe", "ms": 131.9, "status": 404, "shipment_id": "LTA212071907057", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:34.442106+00:00", "kind": "portal.signin", "ms": 184.4, "status": 200, "shipment_id": "LTA212071907099", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:34.547016+00:00", "kind": "portal.signin", "ms": 175.5, "status": 200, "shipment_id": "LTA212071907076", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:34.605442+00:00", "kind": "portal.cross_probe", "ms": 162.6, "status": 404, "shipment_id": "LTA212071907099", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:34.714730+00:00", "kind": "portal.signin", "ms": 265.7, "status": 200, "shipment_id": "LTA212071907053", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:34.726266+00:00", "kind": "portal.cross_probe", "ms": 178.5, "status": 404, "shipment_id": "LTA212071907076", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:34.777921+00:00", "kind": "portal.signin", "ms": 301.0, "status": 200, "shipment_id": "LTA212071907087", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:34.841782+00:00", "kind": "portal.cross_probe", "ms": 126.3, "status": 404, "shipment_id": "LTA212071907053", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:34.866381+00:00", "kind": "portal.cross_probe", "ms": 87.8, "status": 404, "shipment_id": "LTA212071907087", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:35.732098+00:00", "kind": "portal.signin", "ms": 235.7, "status": 200, "shipment_id": "LTA212071907073", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:35.740596+00:00", "kind": "portal.signin", "ms": 153.5, "status": 200, "shipment_id": "LTA212071907050", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:35.833780+00:00", "kind": "portal.cross_probe", "ms": 101.1, "status": 404, "shipment_id": "LTA212071907073", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:35.889684+00:00", "kind": "portal.cross_probe", "ms": 148.4, "status": 404, "shipment_id": "LTA212071907050", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:35.953512+00:00", "kind": "portal.signin", "ms": 166.2, "status": 200, "shipment_id": "LTA212071907055", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:36.020159+00:00", "kind": "portal.cross_probe", "ms": 66.2, "status": 404, "shipment_id": "LTA212071907055", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:36.124690+00:00", "kind": "ops.list_approvals", "ms": 10017.4, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T13:49:36.187446+00:00", "kind": "ops.list_approvals", "ms": 10017.7, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T13:49:36.379522+00:00", "kind": "ops.gate", "ms": 191.8, "status": 200, "actor": "ops1", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T13:49:36.458208+00:00", "kind": "portal.signin", "ms": 249.4, "status": 200, "shipment_id": "LTA212071907077", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:36.762285+00:00", "kind": "portal.cross_probe", "ms": 303.3, "status": 404, "shipment_id": "LTA212071907077", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:36.874368+00:00", "kind": "portal.signin", "ms": 225.9, "status": 200, "shipment_id": "LTA212071907029", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:36.882195+00:00", "kind": "portal.signin", "ms": 445.4, "status": 200, "shipment_id": "LTA212071907093", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:36.947410+00:00", "kind": "portal.cross_probe", "ms": 72.3, "status": 404, "shipment_id": "LTA212071907029", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:37.005978+00:00", "kind": "portal.cross_probe", "ms": 122.9, "status": 404, "shipment_id": "LTA212071907093", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:37.099392+00:00", "kind": "portal.poll", "ms": 203.9, "status": 200, "shipment_id": "LTA212071907026", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:37.187550+00:00", "kind": "portal.signin", "ms": 130.1, "status": 200, "shipment_id": "LTA212071907016", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:37.309435+00:00", "kind": "portal.cross_probe", "ms": 121.4, "status": 404, "shipment_id": "LTA212071907016", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:37.402815+00:00", "kind": "portal.signin", "ms": 160.0, "status": 200, "shipment_id": "LTA212071907046", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:37.440189+00:00", "kind": "portal.cross_probe", "ms": 36.7, "status": 404, "shipment_id": "LTA212071907046", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:37.975015+00:00", "kind": "ops.gate", "ms": 85.1, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T13:49:38.488443+00:00", "kind": "portal.signin", "ms": 446.7, "status": 200, "shipment_id": "LTA212071907027", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:38.666227+00:00", "kind": "portal.cross_probe", "ms": 177.0, "status": 404, "shipment_id": "LTA212071907027", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:38.985232+00:00", "kind": "portal.signin", "ms": 419.1, "status": 200, "shipment_id": "LTA212071907071", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:39.128574+00:00", "kind": "portal.signin", "ms": 452.5, "status": 200, "shipment_id": "LTA212071907061", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:39.248397+00:00", "kind": "portal.signin", "ms": 527.1, "status": 200, "shipment_id": "LTA212071907048", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:39.278141+00:00", "kind": "portal.signin", "ms": 498.9, "status": 200, "shipment_id": "LTA212071907068", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:39.285699+00:00", "kind": "portal.cross_probe", "ms": 299.6, "status": 404, "shipment_id": "LTA212071907071", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:39.352226+00:00", "kind": "portal.signin", "ms": 480.8, "status": 200, "shipment_id": "LTA212071907001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:39.373473+00:00", "kind": "portal.cross_probe", "ms": 244.3, "status": 404, "shipment_id": "LTA212071907061", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:39.425280+00:00", "kind": "portal.signin", "ms": 558.5, "status": 200, "shipment_id": "LTA212071907033", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:39.538081+00:00", "kind": "portal.cross_probe", "ms": 289.0, "status": 404, "shipment_id": "LTA212071907048", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:39.557749+00:00", "kind": "portal.cross_probe", "ms": 278.9, "status": 404, "shipment_id": "LTA212071907068", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:39.691920+00:00", "kind": "portal.cross_probe", "ms": 339.0, "status": 404, "shipment_id": "LTA212071907001", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:39.700943+00:00", "kind": "portal.cross_probe", "ms": 275.1, "status": 404, "shipment_id": "LTA212071907033", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:39.810651+00:00", "kind": "portal.poll", "ms": 645.1, "status": 200, "shipment_id": "LTA212071907094", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:40.008013+00:00", "kind": "portal.signin", "ms": 361.7, "status": 200, "shipment_id": "LTA212071907096", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:40.179818+00:00", "kind": "portal.cross_probe", "ms": 171.0, "status": 404, "shipment_id": "LTA212071907096", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:40.279930+00:00", "kind": "portal.signin", "ms": 476.7, "status": 200, "shipment_id": "LTA212071907010", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:40.399994+00:00", "kind": "portal.poll", "ms": 425.6, "status": 200, "shipment_id": "LTA212071907063", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:40.441874+00:00", "kind": "portal.cross_probe", "ms": 161.1, "status": 404, "shipment_id": "LTA212071907010", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:40.536933+00:00", "kind": "portal.signin", "ms": 429.5, "status": 200, "shipment_id": "LTA212071907088", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:40.583150+00:00", "kind": "portal.signin", "ms": 337.5, "status": 200, "shipment_id": "LTA212071907040", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:40.695414+00:00", "kind": "portal.cross_probe", "ms": 157.7, "status": 404, "shipment_id": "LTA212071907088", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:40.735706+00:00", "kind": "portal.cross_probe", "ms": 152.1, "status": 404, "shipment_id": "LTA212071907040", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:41.157536+00:00", "kind": "portal.poll", "ms": 264.0, "status": 200, "shipment_id": "LTA212071907039", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:41.759947+00:00", "kind": "portal.signin", "ms": 255.6, "status": 200, "shipment_id": "LTA212071907051", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:41.945469+00:00", "kind": "portal.cross_probe", "ms": 184.8, "status": 404, "shipment_id": "LTA212071907051", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:42.432940+00:00", "kind": "portal.signin", "ms": 378.5, "status": 200, "shipment_id": "LTA212071907098", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:42.479130+00:00", "kind": "portal.poll", "ms": 375.7, "status": 200, "shipment_id": "LTA212071907003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:42.500434+00:00", "kind": "portal.poll", "ms": 336.5, "status": 200, "shipment_id": "LTA212071907036", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:42.516098+00:00", "kind": "portal.poll", "ms": 286.9, "status": 200, "shipment_id": "LTA212071907005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:42.557853+00:00", "kind": "portal.cross_probe", "ms": 124.5, "status": 404, "shipment_id": "LTA212071907098", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:42.854367+00:00", "kind": "portal.poll", "ms": 443.5, "status": 200, "shipment_id": "LTA212071907032", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:43.094248+00:00", "kind": "portal.signin", "ms": 471.2, "status": 200, "shipment_id": "LTA212071907095", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:43.206077+00:00", "kind": "portal.signin", "ms": 366.1, "status": 200, "shipment_id": "LTA212071907034", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:43.278980+00:00", "kind": "portal.signin", "ms": 374.5, "status": 200, "shipment_id": "LTA212071907091", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:43.400350+00:00", "kind": "portal.signin", "ms": 477.1, "status": 200, "shipment_id": "LTA212071907019", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:43.505511+00:00", "kind": "portal.cross_probe", "ms": 410.4, "status": 404, "shipment_id": "LTA212071907095", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:43.586199+00:00", "kind": "portal.signin", "ms": 604.4, "status": 200, "shipment_id": "LTA212071907030", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:43.620029+00:00", "kind": "portal.cross_probe", "ms": 413.1, "status": 404, "shipment_id": "LTA212071907034", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:43.650251+00:00", "kind": "portal.poll", "ms": 651.6, "status": 200, "shipment_id": "LTA212071907012", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:44.008159+00:00", "kind": "portal.cross_probe", "ms": 728.6, "status": 404, "shipment_id": "LTA212071907091", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:44.023282+00:00", "kind": "portal.signin", "ms": 845.7, "status": 200, "shipment_id": "LTA212071907044", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:44.177500+00:00", "kind": "portal.cross_probe", "ms": 776.4, "status": 404, "shipment_id": "LTA212071907019", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:44.202702+00:00", "kind": "portal.poll", "ms": 920.3, "status": 200, "shipment_id": "LTA212071907025", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:44.255204+00:00", "kind": "portal.cross_probe", "ms": 668.1, "status": 404, "shipment_id": "LTA212071907030", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:44.293712+00:00", "kind": "portal.signin", "ms": 1056.0, "status": 200, "shipment_id": "LTA212071907080", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:44.490588+00:00", "kind": "portal.cross_probe", "ms": 465.8, "status": 404, "shipment_id": "LTA212071907044", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:44.604203+00:00", "kind": "portal.poll", "ms": 1125.0, "status": 200, "shipment_id": "LTA212071907017", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:44.639670+00:00", "kind": "portal.signin", "ms": 923.6, "status": 200, "shipment_id": "LTA212071907006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:44.682276+00:00", "kind": "portal.signin", "ms": 977.7, "status": 200, "shipment_id": "LTA212071907007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:44.737043+00:00", "kind": "portal.poll", "ms": 654.0, "status": 200, "shipment_id": "LTA212071907086", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:44.938998+00:00", "kind": "portal.poll", "ms": 857.2, "status": 200, "shipment_id": "LTA212071907008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:44.961714+00:00", "kind": "portal.cross_probe", "ms": 667.1, "status": 404, "shipment_id": "LTA212071907080", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:45.011909+00:00", "kind": "portal.signin", "ms": 899.2, "status": 200, "shipment_id": "LTA212071907022", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:45.038207+00:00", "kind": "portal.signin", "ms": 912.0, "status": 200, "shipment_id": "LTA212071907058", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:45.210022+00:00", "kind": "portal.poll", "ms": 862.9, "status": 200, "shipment_id": "LTA212071907037", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:45.285658+00:00", "kind": "portal.signin", "ms": 809.8, "status": 200, "shipment_id": "LTA212071907014", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:45.409784+00:00", "kind": "portal.signin", "ms": 904.2, "status": 200, "shipment_id": "LTA212071907043", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:45.437324+00:00", "kind": "portal.poll", "ms": 850.7, "status": 200, "shipment_id": "LTA212071907064", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:45.505734+00:00", "kind": "portal.cross_probe", "ms": 865.6, "status": 404, "shipment_id": "LTA212071907006", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:45.553324+00:00", "kind": "portal.signin", "ms": 972.4, "status": 200, "shipment_id": "LTA212071907067", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:45.585541+00:00", "kind": "portal.cross_probe", "ms": 902.5, "status": 404, "shipment_id": "LTA212071907007", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:45.617482+00:00", "kind": "portal.cross_probe", "ms": 604.9, "status": 404, "shipment_id": "LTA212071907022", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:45.694380+00:00", "kind": "portal.cross_probe", "ms": 655.4, "status": 404, "shipment_id": "LTA212071907058", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:45.711363+00:00", "kind": "portal.poll", "ms": 1054.9, "status": 200, "shipment_id": "LTA212071907011", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:45.745570+00:00", "kind": "portal.cross_probe", "ms": 459.1, "status": 404, "shipment_id": "LTA212071907014", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:45.769384+00:00", "kind": "portal.signin", "ms": 836.0, "status": 200, "shipment_id": "LTA212071907041", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:45.777905+00:00", "kind": "portal.cross_probe", "ms": 367.4, "status": 404, "shipment_id": "LTA212071907043", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:46.073453+00:00", "kind": "portal.poll", "ms": 602.2, "status": 200, "shipment_id": "LTA212071907042", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:46.080881+00:00", "kind": "portal.cross_probe", "ms": 527.1, "status": 404, "shipment_id": "LTA212071907067", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:46.167030+00:00", "kind": "portal.cross_probe", "ms": 397.1, "status": 404, "shipment_id": "LTA212071907041", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:46.179344+00:00", "kind": "portal.signin", "ms": 663.8, "status": 200, "shipment_id": "LTA212071907002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:46.369778+00:00", "kind": "portal.signin", "ms": 683.1, "status": 200, "shipment_id": "LTA212071907035", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:46.477541+00:00", "kind": "portal.poll", "ms": 620.3, "status": 200, "shipment_id": "LTA212071907087", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:46.530351+00:00", "kind": "portal.poll", "ms": 612.8, "status": 200, "shipment_id": "LTA212071907069", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:46.690136+00:00", "kind": "portal.cross_probe", "ms": 510.3, "status": 404, "shipment_id": "LTA212071907002", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:46.773834+00:00", "kind": "portal.cross_probe", "ms": 403.3, "status": 404, "shipment_id": "LTA212071907035", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:46.852628+00:00", "kind": "portal.poll", "ms": 801.4, "status": 200, "shipment_id": "LTA212071907023", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:46.931272+00:00", "kind": "portal.poll", "ms": 831.7, "status": 200, "shipment_id": "LTA212071907078", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:47.237206+00:00", "kind": "portal.signin", "ms": 396.9, "status": 200, "shipment_id": "LTA212071907015", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:47.252954+00:00", "kind": "portal.signin", "ms": 508.4, "status": 200, "shipment_id": "LTA212071907024", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:47.283560+00:00", "kind": "portal.poll", "ms": 406.0, "status": 200, "shipment_id": "LTA212071907079", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:47.403396+00:00", "kind": "portal.signin", "ms": 596.9, "status": 200, "shipment_id": "LTA212071907059", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:47.486052+00:00", "kind": "portal.poll", "ms": 355.7, "status": 200, "shipment_id": "LTA212071907052", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:47.502519+00:00", "kind": "portal.cross_probe", "ms": 248.8, "status": 404, "shipment_id": "LTA212071907024", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:47.522297+00:00", "kind": "portal.cross_probe", "ms": 284.3, "status": 404, "shipment_id": "LTA212071907015", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:47.704602+00:00", "kind": "portal.poll", "ms": 410.1, "status": 200, "shipment_id": "LTA212071907076", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:47.734047+00:00", "kind": "portal.cross_probe", "ms": 330.2, "status": 404, "shipment_id": "LTA212071907059", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:47.952842+00:00", "kind": "portal.signin", "ms": 241.1, "status": 200, "shipment_id": "LTA212071907028", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:47.979693+00:00", "kind": "ops.list_approvals", "ms": 10004.4, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T13:49:48.008527+00:00", "kind": "portal.signin", "ms": 444.1, "status": 200, "shipment_id": "LTA212071907081", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:48.031073+00:00", "kind": "portal.poll", "ms": 255.4, "status": 200, "shipment_id": "LTA212071907018", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:48.057645+00:00", "kind": "portal.cross_probe", "ms": 103.9, "status": 404, "shipment_id": "LTA212071907028", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:48.222039+00:00", "kind": "portal.cross_probe", "ms": 212.8, "status": 404, "shipment_id": "LTA212071907081", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:48.237847+00:00", "kind": "portal.signin", "ms": 473.1, "status": 200, "shipment_id": "LTA212071907083", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:48.245343+00:00", "kind": "portal.poll", "ms": 434.0, "status": 200, "shipment_id": "LTA212071907077", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:48.406136+00:00", "kind": "portal.cross_probe", "ms": 167.6, "status": 404, "shipment_id": "LTA212071907083", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:48.471114+00:00", "kind": "ops.list_approvals", "ms": 10011.9, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T13:49:48.554320+00:00", "kind": "ops.gate", "ms": 83.0, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T13:49:48.959634+00:00", "kind": "portal.poll", "ms": 352.0, "status": 200, "shipment_id": "LTA212071907021", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:49.016628+00:00", "kind": "portal.signin", "ms": 217.2, "status": 200, "shipment_id": "LTA212071907049", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:49.120524+00:00", "kind": "portal.poll", "ms": 245.5, "status": 200, "shipment_id": "LTA212071907097", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:49.132531+00:00", "kind": "portal.poll", "ms": 391.8, "status": 200, "shipment_id": "LTA212071907062", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:49.141803+00:00", "kind": "portal.cross_probe", "ms": 124.4, "status": 404, "shipment_id": "LTA212071907049", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:49.429440+00:00", "kind": "portal.signin", "ms": 310.3, "status": 200, "shipment_id": "LTA212071907072", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:49.540155+00:00", "kind": "portal.signin", "ms": 479.6, "status": 200, "shipment_id": "LTA212071907090", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:49.553886+00:00", "kind": "portal.poll", "ms": 529.8, "status": 200, "shipment_id": "LTA212071907082", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:49.586292+00:00", "kind": "portal.poll", "ms": 405.1, "status": 200, "shipment_id": "LTA212071907056", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:49.643073+00:00", "kind": "portal.signin", "ms": 260.4, "status": 200, "shipment_id": "LTA212071907045", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:49.714907+00:00", "kind": "portal.poll", "ms": 365.3, "status": 200, "shipment_id": "LTA212071907099", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:49.753926+00:00", "kind": "portal.cross_probe", "ms": 323.8, "status": 404, "shipment_id": "LTA212071907072", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:49.802389+00:00", "kind": "portal.cross_probe", "ms": 261.3, "status": 404, "shipment_id": "LTA212071907090", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:49.811608+00:00", "kind": "portal.cross_probe", "ms": 167.6, "status": 404, "shipment_id": "LTA212071907045", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:49.998143+00:00", "kind": "portal.poll", "ms": 175.5, "status": 200, "shipment_id": "LTA212071907038", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:50.246561+00:00", "kind": "portal.poll", "ms": 248.3, "status": 200, "shipment_id": "LTA212071907066", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:50.282716+00:00", "kind": "portal.poll", "ms": 188.8, "status": 200, "shipment_id": "LTA212071907071", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:50.414140+00:00", "kind": "ops.gate", "ms": 310.9, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T13:49:50.576399+00:00", "kind": "portal.signin", "ms": 456.3, "status": 200, "shipment_id": "LTA212071907013", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:50.640617+00:00", "kind": "portal.poll", "ms": 431.2, "status": 200, "shipment_id": "LTA212071907029", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:50.756782+00:00", "kind": "portal.poll", "ms": 463.8, "status": 200, "shipment_id": "LTA212071907026", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:50.798622+00:00", "kind": "portal.cross_probe", "ms": 221.3, "status": 404, "shipment_id": "LTA212071907013", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:50.846346+00:00", "kind": "portal.poll", "ms": 525.3, "status": 200, "shipment_id": "LTA212071907068", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:50.887536+00:00", "kind": "portal.poll", "ms": 502.1, "status": 200, "shipment_id": "LTA212071907070", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:51.178804+00:00", "kind": "portal.signin", "ms": 538.4, "status": 200, "shipment_id": "LTA212071907085", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:51.506567+00:00", "kind": "portal.poll", "ms": 497.9, "status": 200, "shipment_id": "LTA212071907027", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:51.555458+00:00", "kind": "portal.poll", "ms": 448.3, "status": 200, "shipment_id": "LTA212071907010", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:51.603288+00:00", "kind": "portal.cross_probe", "ms": 423.3, "status": 404, "shipment_id": "LTA212071907085", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:51.611635+00:00", "kind": "portal.poll", "ms": 900.3, "status": 200, "shipment_id": "LTA212071907057", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:51.632256+00:00", "kind": "portal.signin", "ms": 360.1, "status": 200, "shipment_id": "LTA212071907089", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:51.788957+00:00", "kind": "portal.cross_probe", "ms": 155.8, "status": 404, "shipment_id": "LTA212071907089", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:51.833694+00:00", "kind": "portal.signin", "ms": 399.2, "status": 200, "shipment_id": "LTA212071907092", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:51.930296+00:00", "kind": "portal.signin", "ms": 324.1, "status": 200, "shipment_id": "LTA212071907047", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:51.949486+00:00", "kind": "portal.cross_probe", "ms": 114.6, "status": 404, "shipment_id": "LTA212071907092", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:52.177788+00:00", "kind": "portal.cross_probe", "ms": 246.8, "status": 404, "shipment_id": "LTA212071907047", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:52.222758+00:00", "kind": "portal.poll", "ms": 297.5, "status": 200, "shipment_id": "LTA212071907016", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:52.264591+00:00", "kind": "portal.signin", "ms": 520.8, "status": 200, "shipment_id": "LTA212071907074", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:52.400487+00:00", "kind": "portal.cross_probe", "ms": 135.2, "status": 404, "shipment_id": "LTA212071907074", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:52.417594+00:00", "kind": "portal.poll", "ms": 567.2, "status": 200, "shipment_id": "LTA212071907001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:52.466173+00:00", "kind": "portal.signin", "ms": 216.9, "status": 200, "shipment_id": "LTA212071907060", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:52.617777+00:00", "kind": "portal.cross_probe", "ms": 151.1, "status": 404, "shipment_id": "LTA212071907060", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:52.684983+00:00", "kind": "portal.poll", "ms": 160.8, "status": 200, "shipment_id": "LTA212071907055", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:52.874778+00:00", "kind": "portal.poll", "ms": 152.6, "status": 200, "shipment_id": "LTA212071907050", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:52.942044+00:00", "kind": "portal.signin", "ms": 185.4, "status": 200, "shipment_id": "LTA212071907009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:53.057680+00:00", "kind": "portal.cross_probe", "ms": 114.8, "status": 404, "shipment_id": "LTA212071907009", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:53.107149+00:00", "kind": "portal.signin", "ms": 223.7, "status": 200, "shipment_id": "LTA212071907084", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:53.209378+00:00", "kind": "portal.cross_probe", "ms": 101.7, "status": 404, "shipment_id": "LTA212071907084", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:53.272814+00:00", "kind": "portal.signin", "ms": 185.0, "status": 200, "shipment_id": "LTA212071907054", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:53.302631+00:00", "kind": "portal.signin", "ms": 535.7, "status": 200, "shipment_id": "LTA212071907065", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:53.339977+00:00", "kind": "portal.cross_probe", "ms": 66.5, "status": 404, "shipment_id": "LTA212071907054", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:53.384483+00:00", "kind": "portal.cross_probe", "ms": 81.1, "status": 404, "shipment_id": "LTA212071907065", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:53.461267+00:00", "kind": "portal.poll", "ms": 402.3, "status": 200, "shipment_id": "LTA212071907053", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:53.682717+00:00", "kind": "portal.signin", "ms": 239.9, "status": 200, "shipment_id": "LTA212071907075", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:53.702214+00:00", "kind": "portal.poll", "ms": 286.3, "status": 200, "shipment_id": "LTA212071907040", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:53.793827+00:00", "kind": "portal.cross_probe", "ms": 110.2, "status": 404, "shipment_id": "LTA212071907075", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:53.831825+00:00", "kind": "portal.signin", "ms": 495.9, "status": 200, "shipment_id": "LTA212071907000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:53.910686+00:00", "kind": "portal.cross_probe", "ms": 78.1, "status": 404, "shipment_id": "LTA212071907000", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:54.342836+00:00", "kind": "portal.poll", "ms": 149.8, "status": 200, "shipment_id": "LTA212071907093", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:54.689620+00:00", "kind": "portal.poll", "ms": 347.7, "status": 200, "shipment_id": "LTA212071907033", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:54.716282+00:00", "kind": "portal.poll", "ms": 297.5, "status": 200, "shipment_id": "LTA212071907091", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:55.076990+00:00", "kind": "portal.poll", "ms": 268.9, "status": 200, "shipment_id": "LTA212071907036", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:55.262816+00:00", "kind": "portal.signin", "ms": 697.4, "status": 200, "shipment_id": "LTA212071907031", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:55.304107+00:00", "kind": "portal.poll", "ms": 295.4, "status": 200, "shipment_id": "LTA212071907088", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:55.316474+00:00", "kind": "portal.signin", "ms": 279.8, "status": 200, "shipment_id": "LTA212071907020", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:55.465297+00:00", "kind": "portal.cross_probe", "ms": 202.0, "status": 404, "shipment_id": "LTA212071907031", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:55.467726+00:00", "kind": "portal.poll", "ms": 359.8, "status": 200, "shipment_id": "LTA212071907073", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:55.487107+00:00", "kind": "portal.poll", "ms": 402.9, "status": 200, "shipment_id": "LTA212071907096", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:55.557522+00:00", "kind": "portal.cross_probe", "ms": 240.3, "status": 404, "shipment_id": "LTA212071907020", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:55.702966+00:00", "kind": "portal.signin", "ms": 680.4, "status": 200, "shipment_id": "LTA212071907004", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:55.752360+00:00", "kind": "portal.poll", "ms": 392.4, "status": 200, "shipment_id": "LTA212071907046", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:55.823090+00:00", "kind": "portal.poll", "ms": 398.9, "status": 200, "shipment_id": "LTA212071907003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:55.842062+00:00", "kind": "portal.cross_probe", "ms": 138.2, "status": 404, "shipment_id": "LTA212071907004", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T13:49:55.844467+00:00", "kind": "portal.poll", "ms": 423.5, "status": 200, "shipment_id": "LTA212071907012", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:55.859500+00:00", "kind": "portal.poll", "ms": 589.7, "status": 200, "shipment_id": "LTA212071907037", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:56.016760+00:00", "kind": "portal.poll", "ms": 258.9, "status": 200, "shipment_id": "LTA212071907006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:56.388173+00:00", "kind": "portal.poll", "ms": 243.7, "status": 200, "shipment_id": "LTA212071907048", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:56.510316+00:00", "kind": "portal.poll", "ms": 364.7, "status": 200, "shipment_id": "LTA212071907064", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:56.759856+00:00", "kind": "portal.poll", "ms": 604.7, "status": 200, "shipment_id": "LTA212071907025", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:56.839505+00:00", "kind": "portal.poll", "ms": 263.6, "status": 200, "shipment_id": "LTA212071907017", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:56.965190+00:00", "kind": "portal.poll", "ms": 251.0, "status": 200, "shipment_id": "LTA212071907034", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:57.139151+00:00", "kind": "portal.poll", "ms": 182.1, "status": 200, "shipment_id": "LTA212071907014", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:57.203735+00:00", "kind": "portal.poll", "ms": 187.4, "status": 200, "shipment_id": "LTA212071907080", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:57.567981+00:00", "kind": "portal.poll", "ms": 441.5, "status": 200, "shipment_id": "LTA212071907063", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:57.597822+00:00", "kind": "portal.poll", "ms": 164.3, "status": 200, "shipment_id": "LTA212071907051", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:57.670054+00:00", "kind": "portal.poll", "ms": 226.0, "status": 200, "shipment_id": "LTA212071907094", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:57.929271+00:00", "kind": "portal.poll", "ms": 436.9, "status": 200, "shipment_id": "LTA212071907039", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:58.015959+00:00", "kind": "portal.poll", "ms": 135.0, "status": 200, "shipment_id": "LTA212071907061", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:58.589260+00:00", "kind": "portal.poll", "ms": 267.7, "status": 200, "shipment_id": "LTA212071907011", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:58.605435+00:00", "kind": "portal.poll", "ms": 274.1, "status": 200, "shipment_id": "LTA212071907098", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:59.025243+00:00", "kind": "portal.poll", "ms": 354.6, "status": 200, "shipment_id": "LTA212071907030", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:59.187430+00:00", "kind": "portal.poll", "ms": 245.0, "status": 200, "shipment_id": "LTA212071907067", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:49:59.311094+00:00", "kind": "ops.list_approvals", "ms": 10006.5, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T13:49:59.438046+00:00", "kind": "ops.gate", "ms": 126.8, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T13:49:59.964664+00:00", "kind": "portal.poll", "ms": 193.1, "status": 200, "shipment_id": "LTA212071907078", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:00.086790+00:00", "kind": "portal.poll", "ms": 216.1, "status": 200, "shipment_id": "LTA212071907086", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:00.406219+00:00", "kind": "portal.poll", "ms": 211.8, "status": 200, "shipment_id": "LTA212071907019", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:00.424856+00:00", "kind": "ops.list_approvals", "ms": 10010.1, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T13:50:00.478674+00:00", "kind": "portal.poll", "ms": 237.6, "status": 200, "shipment_id": "LTA212071907076", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:00.674655+00:00", "kind": "portal.poll", "ms": 176.1, "status": 200, "shipment_id": "LTA212071907099", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:00.845678+00:00", "kind": "portal.poll", "ms": 247.9, "status": 200, "shipment_id": "LTA212071907022", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:01.064614+00:00", "kind": "portal.poll", "ms": 209.6, "status": 200, "shipment_id": "LTA212071907026", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:01.234563+00:00", "kind": "portal.poll", "ms": 635.9, "status": 200, "shipment_id": "LTA212071907095", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:01.247952+00:00", "kind": "portal.poll", "ms": 365.0, "status": 200, "shipment_id": "LTA212071907029", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:01.261062+00:00", "kind": "portal.poll", "ms": 393.7, "status": 200, "shipment_id": "LTA212071907041", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:01.328354+00:00", "kind": "portal.poll", "ms": 672.7, "status": 200, "shipment_id": "LTA212071907005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:01.401766+00:00", "kind": "portal.poll", "ms": 381.0, "status": 200, "shipment_id": "LTA212071907058", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:01.430500+00:00", "kind": "portal.poll", "ms": 406.7, "status": 200, "shipment_id": "LTA212071907049", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:01.508945+00:00", "kind": "portal.poll", "ms": 425.8, "status": 200, "shipment_id": "LTA212071907043", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:01.543652+00:00", "kind": "portal.poll", "ms": 267.3, "status": 200, "shipment_id": "LTA212071907028", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:01.688856+00:00", "kind": "portal.poll", "ms": 515.1, "status": 200, "shipment_id": "LTA212071907077", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:01.746656+00:00", "kind": "portal.poll", "ms": 440.3, "status": 200, "shipment_id": "LTA212071907024", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:01.772209+00:00", "kind": "portal.poll", "ms": 270.3, "status": 200, "shipment_id": "LTA212071907097", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:01.861456+00:00", "kind": "portal.poll", "ms": 195.2, "status": 200, "shipment_id": "LTA212071907007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:01.931592+00:00", "kind": "portal.poll", "ms": 476.3, "status": 200, "shipment_id": "LTA212071907069", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:02.224377+00:00", "kind": "portal.poll", "ms": 173.1, "status": 200, "shipment_id": "LTA212071907038", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:02.525340+00:00", "kind": "ops.gate", "ms": 118.7, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T13:50:02.598601+00:00", "kind": "portal.poll", "ms": 208.3, "status": 200, "shipment_id": "LTA212071907079", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:02.697720+00:00", "kind": "portal.poll", "ms": 274.5, "status": 200, "shipment_id": "LTA212071907087", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:03.200579+00:00", "kind": "portal.poll", "ms": 731.7, "status": 200, "shipment_id": "LTA212071907052", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:03.258457+00:00", "kind": "portal.poll", "ms": 682.4, "status": 200, "shipment_id": "LTA212071907032", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:03.563864+00:00", "kind": "portal.poll", "ms": 798.8, "status": 200, "shipment_id": "LTA212071907008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:03.667681+00:00", "kind": "portal.poll", "ms": 811.8, "status": 200, "shipment_id": "LTA212071907055", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:03.731512+00:00", "kind": "portal.poll", "ms": 797.7, "status": 200, "shipment_id": "LTA212071907044", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:03.826332+00:00", "kind": "portal.poll", "ms": 847.1, "status": 200, "shipment_id": "LTA212071907023", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:03.972453+00:00", "kind": "portal.poll", "ms": 907.6, "status": 200, "shipment_id": "LTA212071907068", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:04.259367+00:00", "kind": "portal.poll", "ms": 728.6, "status": 200, "shipment_id": "LTA212071907054", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:04.401355+00:00", "kind": "portal.poll", "ms": 362.0, "status": 200, "shipment_id": "LTA212071907035", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:04.482830+00:00", "kind": "portal.poll", "ms": 355.8, "status": 200, "shipment_id": "LTA212071907089", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:04.906324+00:00", "kind": "portal.poll", "ms": 367.5, "status": 200, "shipment_id": "LTA212071907074", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:04.980147+00:00", "kind": "portal.poll", "ms": 424.3, "status": 200, "shipment_id": "LTA212071907021", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:05.372503+00:00", "kind": "portal.poll", "ms": 474.5, "status": 200, "shipment_id": "LTA212071907059", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:05.455608+00:00", "kind": "portal.poll", "ms": 532.3, "status": 200, "shipment_id": "LTA212071907072", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:05.506892+00:00", "kind": "portal.poll", "ms": 337.5, "status": 200, "shipment_id": "LTA212071907071", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:05.549970+00:00", "kind": "portal.poll", "ms": 365.0, "status": 200, "shipment_id": "LTA212071907002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:05.579267+00:00", "kind": "portal.poll", "ms": 881.3, "status": 200, "shipment_id": "LTA212071907070", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:05.638333+00:00", "kind": "portal.poll", "ms": 831.8, "status": 200, "shipment_id": "LTA212071907018", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:05.878378+00:00", "kind": "portal.poll", "ms": 252.6, "status": 200, "shipment_id": "LTA212071907085", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:06.072272+00:00", "kind": "portal.poll", "ms": 270.9, "status": 200, "shipment_id": "LTA212071907042", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:06.265505+00:00", "kind": "portal.poll", "ms": 379.2, "status": 200, "shipment_id": "LTA212071907062", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:06.802185+00:00", "kind": "portal.poll", "ms": 304.0, "status": 200, "shipment_id": "LTA212071907045", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:06.828203+00:00", "kind": "portal.poll", "ms": 864.3, "status": 200, "shipment_id": "LTA212071907003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:06.878415+00:00", "kind": "portal.poll", "ms": 255.5, "status": 200, "shipment_id": "LTA212071907083", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:07.030842+00:00", "kind": "portal.poll", "ms": 978.4, "status": 200, "shipment_id": "LTA212071907012", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:07.253226+00:00", "kind": "portal.poll", "ms": 204.5, "status": 200, "shipment_id": "LTA212071907015", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:07.406528+00:00", "kind": "portal.poll", "ms": 215.2, "status": 200, "shipment_id": "LTA212071907053", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:07.701465+00:00", "kind": "portal.poll", "ms": 238.3, "status": 200, "shipment_id": "LTA212071907013", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:07.879353+00:00", "kind": "portal.poll", "ms": 642.3, "status": 200, "shipment_id": "LTA212071907027", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:07.921167+00:00", "kind": "portal.poll", "ms": 388.8, "status": 200, "shipment_id": "LTA212071907010", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:08.166333+00:00", "kind": "portal.poll", "ms": 455.2, "status": 200, "shipment_id": "LTA212071907056", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:08.223050+00:00", "kind": "portal.poll", "ms": 282.8, "status": 200, "shipment_id": "LTA212071907082", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:08.423318+00:00", "kind": "portal.poll", "ms": 265.2, "status": 200, "shipment_id": "LTA212071907081", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:08.660365+00:00", "kind": "portal.poll", "ms": 358.5, "status": 200, "shipment_id": "LTA212071907033", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:08.689400+00:00", "kind": "portal.poll", "ms": 343.0, "status": 200, "shipment_id": "LTA212071907016", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:08.738857+00:00", "kind": "portal.poll", "ms": 373.2, "status": 200, "shipment_id": "LTA212071907090", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:08.739432+00:00", "kind": "portal.poll", "ms": 717.6, "status": 200, "shipment_id": "LTA212071907084", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:08.811411+00:00", "kind": "portal.poll", "ms": 1033.4, "status": 200, "shipment_id": "LTA212071907063", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:08.870021+00:00", "kind": "portal.poll", "ms": 265.5, "status": 200, "shipment_id": "LTA212071907057", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:09.071530+00:00", "kind": "portal.poll", "ms": 247.9, "status": 200, "shipment_id": "LTA212071907065", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:09.099751+00:00", "kind": "portal.poll", "ms": 230.5, "status": 200, "shipment_id": "LTA212071907075", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:09.349169+00:00", "kind": "portal.poll", "ms": 185.3, "status": 200, "shipment_id": "LTA212071907066", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:09.356826+00:00", "kind": "portal.poll", "ms": 150.9, "status": 200, "shipment_id": "LTA212071907014", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:09.481032+00:00", "kind": "portal.poll", "ms": 601.7, "status": 200, "shipment_id": "LTA212071907064", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:09.569458+00:00", "kind": "portal.poll", "ms": 213.1, "status": 200, "shipment_id": "LTA212071907080", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:09.731397+00:00", "kind": "portal.poll", "ms": 203.4, "status": 200, "shipment_id": "LTA212071907009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:09.820474+00:00", "kind": "portal.poll", "ms": 226.7, "status": 200, "shipment_id": "LTA212071907060", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:09.910437+00:00", "kind": "portal.poll", "ms": 612.5, "status": 200, "shipment_id": "LTA212071907094", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:10.146401+00:00", "kind": "portal.poll", "ms": 294.0, "status": 200, "shipment_id": "LTA212071907051", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:10.152663+00:00", "kind": "portal.poll", "ms": 328.6, "status": 200, "shipment_id": "LTA212071907037", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:10.386890+00:00", "kind": "portal.poll", "ms": 163.3, "status": 200, "shipment_id": "LTA212071907092", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:10.469710+00:00", "kind": "portal.poll", "ms": 205.4, "status": 200, "shipment_id": "LTA212071907050", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:10.512424+00:00", "kind": "portal.poll", "ms": 658.2, "status": 200, "shipment_id": "LTA212071907047", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:10.762551+00:00", "kind": "portal.poll", "ms": 481.2, "status": 200, "shipment_id": "LTA212071907004", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:11.067468+00:00", "kind": "portal.poll", "ms": 151.8, "status": 200, "shipment_id": "LTA212071907093", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:11.317033+00:00", "kind": "portal.poll", "ms": 188.0, "status": 200, "shipment_id": "LTA212071907034", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:11.448837+00:00", "kind": "portal.poll", "ms": 244.5, "status": 200, "shipment_id": "LTA212071907039", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:11.976076+00:00", "kind": "portal.poll", "ms": 573.3, "status": 200, "shipment_id": "LTA212071907095", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:11.989621+00:00", "kind": "portal.poll", "ms": 689.4, "status": 200, "shipment_id": "LTA212071907000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:12.030742+00:00", "kind": "portal.poll", "ms": 581.6, "status": 200, "shipment_id": "LTA212071907001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:12.228284+00:00", "kind": "portal.poll", "ms": 512.1, "status": 200, "shipment_id": "LTA212071907088", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:12.272944+00:00", "kind": "portal.poll", "ms": 446.3, "status": 200, "shipment_id": "LTA212071907049", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:12.279920+00:00", "kind": "portal.poll", "ms": 367.7, "status": 200, "shipment_id": "LTA212071907025", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:12.376492+00:00", "kind": "ops.list_approvals", "ms": 10016.6, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T13:50:12.389740+00:00", "kind": "portal.poll", "ms": 414.8, "status": 200, "shipment_id": "LTA212071907091", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:12.444395+00:00", "kind": "portal.poll", "ms": 1042.3, "status": 200, "shipment_id": "LTA212071907046", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:12.529462+00:00", "kind": "ops.list_approvals", "ms": 10003.7, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T13:50:12.568343+00:00", "kind": "ops.gate", "ms": 191.6, "status": 200, "actor": "ops2", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T13:50:12.618145+00:00", "kind": "portal.poll", "ms": 166.3, "status": 200, "shipment_id": "LTA212071907086", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:12.940435+00:00", "kind": "portal.poll", "ms": 195.2, "status": 200, "shipment_id": "LTA212071907076", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:12.994815+00:00", "kind": "portal.poll", "ms": 188.6, "status": 200, "shipment_id": "LTA212071907040", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:13.636641+00:00", "kind": "portal.poll", "ms": 238.9, "status": 200, "shipment_id": "LTA212071907019", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:13.802088+00:00", "kind": "portal.poll", "ms": 195.0, "status": 200, "shipment_id": "LTA212071907020", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:14.005642+00:00", "kind": "portal.poll", "ms": 232.7, "status": 200, "shipment_id": "LTA212071907099", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:14.080109+00:00", "kind": "portal.poll", "ms": 316.2, "status": 200, "shipment_id": "LTA212071907024", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:14.550583+00:00", "kind": "portal.poll", "ms": 386.8, "status": 200, "shipment_id": "LTA212071907030", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:14.601811+00:00", "kind": "portal.poll", "ms": 665.4, "status": 200, "shipment_id": "LTA212071907079", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:14.741032+00:00", "kind": "portal.poll", "ms": 503.5, "status": 200, "shipment_id": "LTA212071907036", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:15.182329+00:00", "kind": "portal.poll", "ms": 863.9, "status": 200, "shipment_id": "LTA212071907098", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:15.251435+00:00", "kind": "portal.poll", "ms": 410.9, "status": 200, "shipment_id": "LTA212071907048", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:15.288956+00:00", "kind": "ops.gate", "ms": 233.2, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T13:50:15.474617+00:00", "kind": "portal.poll", "ms": 349.4, "status": 200, "shipment_id": "LTA212071907097", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:15.869047+00:00", "kind": "portal.poll", "ms": 675.8, "status": 200, "shipment_id": "LTA212071907073", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:15.973354+00:00", "kind": "portal.poll", "ms": 592.2, "status": 200, "shipment_id": "LTA212071907007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:15.999980+00:00", "kind": "portal.poll", "ms": 603.5, "status": 200, "shipment_id": "LTA212071907061", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:16.301628+00:00", "kind": "portal.poll", "ms": 894.9, "status": 200, "shipment_id": "LTA212071907031", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:16.435840+00:00", "kind": "portal.poll", "ms": 1018.6, "status": 200, "shipment_id": "LTA212071907096", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:16.449407+00:00", "kind": "portal.poll", "ms": 990.2, "status": 200, "shipment_id": "LTA212071907022", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:16.552959+00:00", "kind": "portal.poll", "ms": 1066.0, "status": 200, "shipment_id": "LTA212071907011", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:16.665494+00:00", "kind": "portal.poll", "ms": 788.9, "status": 200, "shipment_id": "LTA212071907029", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:16.763014+00:00", "kind": "portal.poll", "ms": 918.4, "status": 200, "shipment_id": "LTA212071907078", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:16.973680+00:00", "kind": "portal.poll", "ms": 1042.1, "status": 200, "shipment_id": "LTA212071907006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:17.092615+00:00", "kind": "portal.poll", "ms": 977.6, "status": 200, "shipment_id": "LTA212071907005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:17.155809+00:00", "kind": "portal.poll", "ms": 749.2, "status": 200, "shipment_id": "LTA212071907032", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:17.159915+00:00", "kind": "portal.poll", "ms": 979.4, "status": 200, "shipment_id": "LTA212071907044", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:17.330825+00:00", "kind": "portal.poll", "ms": 888.2, "status": 200, "shipment_id": "LTA212071907017", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:17.589426+00:00", "kind": "portal.poll", "ms": 1082.3, "status": 200, "shipment_id": "LTA212071907087", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:17.631037+00:00", "kind": "portal.poll", "ms": 1028.8, "status": 200, "shipment_id": "LTA212071907069", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:18.038548+00:00", "kind": "portal.poll", "ms": 1502.1, "status": 200, "shipment_id": "LTA212071907035", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:18.087154+00:00", "kind": "portal.poll", "ms": 1364.5, "status": 200, "shipment_id": "LTA212071907038", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:18.088382+00:00", "kind": "portal.poll", "ms": 1350.4, "status": 200, "shipment_id": "LTA212071907067", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:18.246625+00:00", "kind": "portal.poll", "ms": 1624.1, "status": 200, "shipment_id": "LTA212071907054", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:18.249437+00:00", "kind": "portal.poll", "ms": 1332.5, "status": 200, "shipment_id": "LTA212071907052", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:18.326996+00:00", "kind": "portal.poll", "ms": 759.7, "status": 200, "shipment_id": "LTA212071907015", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:18.672355+00:00", "kind": "portal.poll", "ms": 1101.4, "status": 200, "shipment_id": "LTA212071907008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:18.865017+00:00", "kind": "portal.poll", "ms": 534.0, "status": 200, "shipment_id": "LTA212071907089", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:19.010572+00:00", "kind": "portal.poll", "ms": 636.7, "status": 200, "shipment_id": "LTA212071907062", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:19.095555+00:00", "kind": "portal.poll", "ms": 811.4, "status": 200, "shipment_id": "LTA212071907028", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:19.162467+00:00", "kind": "portal.poll", "ms": 630.0, "status": 200, "shipment_id": "LTA212071907085", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:19.213450+00:00", "kind": "portal.poll", "ms": 923.9, "status": 200, "shipment_id": "LTA212071907043", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:19.735027+00:00", "kind": "portal.poll", "ms": 742.1, "status": 200, "shipment_id": "LTA212071907053", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:19.877379+00:00", "kind": "portal.poll", "ms": 533.3, "status": 200, "shipment_id": "LTA212071907072", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:20.255722+00:00", "kind": "portal.poll", "ms": 738.7, "status": 200, "shipment_id": "LTA212071907018", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:20.487976+00:00", "kind": "portal.poll", "ms": 688.1, "status": 200, "shipment_id": "LTA212071907057", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:20.653919+00:00", "kind": "portal.poll", "ms": 869.4, "status": 200, "shipment_id": "LTA212071907026", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:20.773415+00:00", "kind": "portal.poll", "ms": 965.5, "status": 200, "shipment_id": "LTA212071907082", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:20.933057+00:00", "kind": "portal.poll", "ms": 825.1, "status": 200, "shipment_id": "LTA212071907058", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:21.154478+00:00", "kind": "portal.poll", "ms": 985.8, "status": 200, "shipment_id": "LTA212071907068", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:21.345343+00:00", "kind": "portal.poll", "ms": 906.1, "status": 200, "shipment_id": "LTA212071907023", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:21.492271+00:00", "kind": "portal.poll", "ms": 1063.4, "status": 200, "shipment_id": "LTA212071907041", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:21.760943+00:00", "kind": "portal.poll", "ms": 1276.3, "status": 200, "shipment_id": "LTA212071907013", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:21.805496+00:00", "kind": "portal.poll", "ms": 1130.6, "status": 200, "shipment_id": "LTA212071907077", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:22.171237+00:00", "kind": "portal.poll", "ms": 1087.5, "status": 200, "shipment_id": "LTA212071907064", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:22.197954+00:00", "kind": "portal.poll", "ms": 1255.9, "status": 200, "shipment_id": "LTA212071907074", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:22.204084+00:00", "kind": "portal.poll", "ms": 1138.6, "status": 200, "shipment_id": "LTA212071907059", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:22.344680+00:00", "kind": "portal.poll", "ms": 1225.5, "status": 200, "shipment_id": "LTA212071907002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:22.542496+00:00", "kind": "portal.poll", "ms": 991.7, "status": 200, "shipment_id": "LTA212071907080", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:22.626485+00:00", "kind": "portal.poll", "ms": 997.0, "status": 200, "shipment_id": "LTA212071907051", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:22.844227+00:00", "kind": "portal.poll", "ms": 1114.5, "status": 200, "shipment_id": "LTA212071907066", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:22.881374+00:00", "kind": "portal.poll", "ms": 1286.6, "status": 200, "shipment_id": "LTA212071907075", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:23.015131+00:00", "kind": "portal.poll", "ms": 954.8, "status": 200, "shipment_id": "LTA212071907094", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:23.119923+00:00", "kind": "portal.poll", "ms": 564.2, "status": 200, "shipment_id": "LTA212071907095", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:23.427767+00:00", "kind": "portal.poll", "ms": 575.5, "status": 200, "shipment_id": "LTA212071907070", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:23.731518+00:00", "kind": "portal.poll", "ms": 744.8, "status": 200, "shipment_id": "LTA212071907090", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:23.765138+00:00", "kind": "portal.poll", "ms": 537.5, "status": 200, "shipment_id": "LTA212071907014", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:23.940524+00:00", "kind": "portal.poll", "ms": 742.9, "status": 200, "shipment_id": "LTA212071907012", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:24.028250+00:00", "kind": "ops.list_approvals", "ms": 10005.8, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T13:50:24.315064+00:00", "kind": "portal.poll", "ms": 1015.3, "status": 200, "shipment_id": "LTA212071907050", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:24.701213+00:00", "kind": "portal.poll", "ms": 1080.2, "status": 200, "shipment_id": "LTA212071907040", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:24.703090+00:00", "kind": "portal.poll", "ms": 1072.4, "status": 200, "shipment_id": "LTA212071907071", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:24.719436+00:00", "kind": "ops.gate", "ms": 691.0, "status": 200, "actor": "ops1", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T13:50:24.745620+00:00", "kind": "portal.poll", "ms": 1037.5, "status": 200, "shipment_id": "LTA212071907045", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:24.746495+00:00", "kind": "portal.poll", "ms": 1111.8, "status": 200, "shipment_id": "LTA212071907046", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:24.762963+00:00", "kind": "portal.poll", "ms": 1102.0, "status": 200, "shipment_id": "LTA212071907076", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:25.252771+00:00", "kind": "portal.poll", "ms": 1576.9, "status": 200, "shipment_id": "LTA212071907055", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:25.306051+00:00", "kind": "ops.list_approvals", "ms": 10016.8, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T13:50:25.362979+00:00", "kind": "portal.poll", "ms": 1602.8, "status": 200, "shipment_id": "LTA212071907056", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:25.381697+00:00", "kind": "portal.poll", "ms": 1490.4, "status": 200, "shipment_id": "LTA212071907092", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:25.577465+00:00", "kind": "portal.poll", "ms": 1660.9, "status": 200, "shipment_id": "LTA212071907021", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:25.589678+00:00", "kind": "portal.poll", "ms": 1513.2, "status": 200, "shipment_id": "LTA212071907009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:25.709883+00:00", "kind": "portal.poll", "ms": 1478.1, "status": 200, "shipment_id": "LTA212071907049", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:25.884413+00:00", "kind": "portal.poll", "ms": 1696.2, "status": 200, "shipment_id": "LTA212071907081", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:26.011177+00:00", "kind": "portal.poll", "ms": 1784.2, "status": 200, "shipment_id": "LTA212071907027", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:26.026113+00:00", "kind": "portal.poll", "ms": 1747.8, "status": 200, "shipment_id": "LTA212071907088", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:26.352649+00:00", "kind": "portal.poll", "ms": 1380.9, "status": 200, "shipment_id": "LTA212071907084", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:26.369732+00:00", "kind": "portal.poll", "ms": 953.2, "status": 200, "shipment_id": "LTA212071907060", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:26.433078+00:00", "kind": "portal.poll", "ms": 1409.1, "status": 200, "shipment_id": "LTA212071907086", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:26.987541+00:00", "kind": "ops.gate", "ms": 664.0, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T13:50:27.131435+00:00", "kind": "portal.poll", "ms": 1549.2, "status": 200, "shipment_id": "LTA212071907020", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:27.171459+00:00", "kind": "portal.poll", "ms": 1843.6, "status": 200, "shipment_id": "LTA212071907042", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:27.258206+00:00", "kind": "portal.poll", "ms": 1369.2, "status": 200, "shipment_id": "LTA212071907000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:27.297214+00:00", "kind": "portal.poll", "ms": 1321.3, "status": 200, "shipment_id": "LTA212071907034", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:27.414226+00:00", "kind": "portal.poll", "ms": 1207.7, "status": 200, "shipment_id": "LTA212071907083", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:27.613756+00:00", "kind": "portal.poll", "ms": 1514.0, "status": 200, "shipment_id": "LTA212071907010", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:27.798466+00:00", "kind": "portal.poll", "ms": 1439.9, "status": 200, "shipment_id": "LTA212071907037", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:27.831049+00:00", "kind": "portal.poll", "ms": 1617.4, "status": 200, "shipment_id": "LTA212071907063", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:28.000943+00:00", "kind": "portal.poll", "ms": 1519.4, "status": 200, "shipment_id": "LTA212071907065", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:28.183424+00:00", "kind": "portal.poll", "ms": 1625.6, "status": 200, "shipment_id": "LTA212071907073", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:28.306973+00:00", "kind": "portal.poll", "ms": 1766.6, "status": 200, "shipment_id": "LTA212071907003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:28.573970+00:00", "kind": "portal.poll", "ms": 1790.6, "status": 200, "shipment_id": "LTA212071907047", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:28.702401+00:00", "kind": "portal.poll", "ms": 1722.3, "status": 200, "shipment_id": "LTA212071907099", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:28.928361+00:00", "kind": "portal.poll", "ms": 1251.8, "status": 200, "shipment_id": "LTA212071907031", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:29.038839+00:00", "kind": "portal.poll", "ms": 1355.9, "status": 200, "shipment_id": "LTA212071907006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:29.058833+00:00", "kind": "portal.poll", "ms": 2012.2, "status": 200, "shipment_id": "LTA212071907097", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:29.269012+00:00", "kind": "portal.poll", "ms": 2129.0, "status": 200, "shipment_id": "LTA212071907007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:29.319342+00:00", "kind": "portal.poll", "ms": 1611.0, "status": 200, "shipment_id": "LTA212071907011", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:29.352894+00:00", "kind": "portal.poll", "ms": 1440.4, "status": 200, "shipment_id": "LTA212071907033", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:29.419369+00:00", "kind": "portal.poll", "ms": 1395.1, "status": 200, "shipment_id": "LTA212071907032", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:29.610250+00:00", "kind": "portal.poll", "ms": 1609.0, "status": 200, "shipment_id": "LTA212071907001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:29.976929+00:00", "kind": "portal.poll", "ms": 1396.4, "status": 200, "shipment_id": "LTA212071907016", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:30.111123+00:00", "kind": "portal.poll", "ms": 2000.5, "status": 200, "shipment_id": "LTA212071907029", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:30.208390+00:00", "kind": "portal.poll", "ms": 1318.2, "status": 200, "shipment_id": "LTA212071907091", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:30.341130+00:00", "kind": "portal.poll", "ms": 1805.2, "status": 200, "shipment_id": "LTA212071907030", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:30.418765+00:00", "kind": "portal.poll", "ms": 1363.6, "status": 200, "shipment_id": "LTA212071907039", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:30.516977+00:00", "kind": "portal.poll", "ms": 1375.8, "status": 200, "shipment_id": "LTA212071907019", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:30.784919+00:00", "kind": "portal.poll", "ms": 1726.7, "status": 200, "shipment_id": "LTA212071907008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:31.118173+00:00", "kind": "portal.poll", "ms": 1859.8, "status": 200, "shipment_id": "LTA212071907038", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:31.133322+00:00", "kind": "portal.poll", "ms": 1611.5, "status": 200, "shipment_id": "LTA212071907025", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:31.316239+00:00", "kind": "portal.poll", "ms": 1406.5, "status": 200, "shipment_id": "LTA212071907015", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:31.367290+00:00", "kind": "portal.poll", "ms": 1398.7, "status": 200, "shipment_id": "LTA212071907017", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:31.540716+00:00", "kind": "portal.poll", "ms": 2113.0, "status": 200, "shipment_id": "LTA212071907004", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:31.710121+00:00", "kind": "portal.poll", "ms": 1162.1, "status": 200, "shipment_id": "LTA212071907024", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:31.735751+00:00", "kind": "portal.poll", "ms": 1135.4, "status": 200, "shipment_id": "LTA212071907093", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:31.836850+00:00", "kind": "portal.poll", "ms": 906.0, "status": 200, "shipment_id": "LTA212071907098", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:31.894087+00:00", "kind": "portal.poll", "ms": 674.3, "status": 200, "shipment_id": "LTA212071907036", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:32.230039+00:00", "kind": "portal.poll", "ms": 456.2, "status": 200, "shipment_id": "LTA212071907041", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:32.463864+00:00", "kind": "portal.poll", "ms": 552.4, "status": 200, "shipment_id": "LTA212071907067", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:32.963352+00:00", "kind": "portal.poll", "ms": 480.5, "status": 200, "shipment_id": "LTA212071907057", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:33.023279+00:00", "kind": "portal.poll", "ms": 471.4, "status": 200, "shipment_id": "LTA212071907052", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:33.866542+00:00", "kind": "portal.poll", "ms": 782.0, "status": 200, "shipment_id": "LTA212071907058", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:33.891072+00:00", "kind": "portal.poll", "ms": 896.9, "status": 200, "shipment_id": "LTA212071907078", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:34.009798+00:00", "kind": "portal.poll", "ms": 1217.0, "status": 200, "shipment_id": "LTA212071907079", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:34.075882+00:00", "kind": "portal.poll", "ms": 900.5, "status": 200, "shipment_id": "LTA212071907062", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:34.281414+00:00", "kind": "portal.poll", "ms": 963.4, "status": 200, "shipment_id": "LTA212071907059", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:34.304480+00:00", "kind": "portal.poll", "ms": 1206.8, "status": 200, "shipment_id": "LTA212071907022", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:34.316585+00:00", "kind": "portal.poll", "ms": 1001.2, "status": 200, "shipment_id": "LTA212071907044", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:34.599614+00:00", "kind": "portal.poll", "ms": 726.6, "status": 200, "shipment_id": "LTA212071907053", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:34.660297+00:00", "kind": "portal.poll", "ms": 580.4, "status": 200, "shipment_id": "LTA212071907061", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:35.384964+00:00", "kind": "portal.poll", "ms": 1223.2, "status": 200, "shipment_id": "LTA212071907012", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:35.631143+00:00", "kind": "portal.poll", "ms": 1320.2, "status": 200, "shipment_id": "LTA212071907054", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:35.720057+00:00", "kind": "portal.poll", "ms": 1344.1, "status": 200, "shipment_id": "LTA212071907085", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:35.902610+00:00", "kind": "portal.poll", "ms": 1554.1, "status": 200, "shipment_id": "LTA212071907080", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:36.013943+00:00", "kind": "portal.poll", "ms": 1220.7, "status": 200, "shipment_id": "LTA212071907048", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:36.046000+00:00", "kind": "portal.poll", "ms": 1003.4, "status": 200, "shipment_id": "LTA212071907096", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:36.063304+00:00", "kind": "portal.poll", "ms": 1257.6, "status": 200, "shipment_id": "LTA212071907075", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:36.339209+00:00", "kind": "portal.poll", "ms": 1192.4, "status": 200, "shipment_id": "LTA212071907002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:36.545526+00:00", "kind": "ops.list_approvals", "ms": 10011.0, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T13:50:36.640752+00:00", "kind": "portal.poll", "ms": 953.0, "status": 200, "shipment_id": "LTA212071907013", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:36.712744+00:00", "kind": "portal.poll", "ms": 807.8, "status": 200, "shipment_id": "LTA212071907050", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:36.743568+00:00", "kind": "portal.poll", "ms": 942.5, "status": 200, "shipment_id": "LTA212071907051", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:36.892525+00:00", "kind": "portal.poll", "ms": 970.9, "status": 200, "shipment_id": "LTA212071907005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:37.005160+00:00", "kind": "ops.list_approvals", "ms": 10017.3, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T13:50:37.098693+00:00", "kind": "portal.poll", "ms": 784.3, "status": 200, "shipment_id": "LTA212071907035", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:37.251518+00:00", "kind": "portal.poll", "ms": 905.7, "status": 200, "shipment_id": "LTA212071907043", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:37.370168+00:00", "kind": "portal.poll", "ms": 1425.9, "status": 200, "shipment_id": "LTA212071907087", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:37.410373+00:00", "kind": "ops.gate", "ms": 864.7, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T13:50:37.450103+00:00", "kind": "portal.poll", "ms": 862.3, "status": 200, "shipment_id": "LTA212071907026", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:37.935950+00:00", "kind": "portal.poll", "ms": 1172.7, "status": 200, "shipment_id": "LTA212071907069", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:38.016716+00:00", "kind": "portal.poll", "ms": 973.2, "status": 200, "shipment_id": "LTA212071907089", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:38.067877+00:00", "kind": "portal.poll", "ms": 1170.5, "status": 200, "shipment_id": "LTA212071907064", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:38.101219+00:00", "kind": "portal.poll", "ms": 617.6, "status": 200, "shipment_id": "LTA212071907021", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:38.119747+00:00", "kind": "portal.poll", "ms": 693.4, "status": 200, "shipment_id": "LTA212071907074", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:38.431449+00:00", "kind": "portal.poll", "ms": 871.8, "status": 200, "shipment_id": "LTA212071907072", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:38.531663+00:00", "kind": "portal.poll", "ms": 819.9, "status": 200, "shipment_id": "LTA212071907028", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:38.536677+00:00", "kind": "portal.poll", "ms": 775.5, "status": 200, "shipment_id": "LTA212071907034", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:38.707690+00:00", "kind": "portal.poll", "ms": 1030.5, "status": 200, "shipment_id": "LTA212071907066", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:38.879828+00:00", "kind": "portal.poll", "ms": 913.9, "status": 200, "shipment_id": "LTA212071907027", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:39.315039+00:00", "kind": "portal.poll", "ms": 1179.3, "status": 200, "shipment_id": "LTA212071907018", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:39.568606+00:00", "kind": "portal.poll", "ms": 1358.0, "status": 200, "shipment_id": "LTA212071907010", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:39.702543+00:00", "kind": "portal.poll", "ms": 1716.6, "status": 200, "shipment_id": "LTA212071907077", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:39.930880+00:00", "kind": "portal.poll", "ms": 1540.3, "status": 200, "shipment_id": "LTA212071907090", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:39.968288+00:00", "kind": "portal.poll", "ms": 1581.7, "status": 200, "shipment_id": "LTA212071907068", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:40.533426+00:00", "kind": "ops.gate", "ms": 1418.9, "status": 200, "actor": "ops2", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T13:50:40.898222+00:00", "kind": "portal.poll", "ms": 1344.5, "status": 200, "shipment_id": "LTA212071907023", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:41.001566+00:00", "kind": "portal.poll", "ms": 2589.9, "status": 200, "shipment_id": "LTA212071907003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:41.057764+00:00", "kind": "portal.poll", "ms": 1613.5, "status": 200, "shipment_id": "LTA212071907006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:41.129461+00:00", "kind": "portal.poll", "ms": 1553.3, "status": 200, "shipment_id": "LTA212071907073", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:41.162961+00:00", "kind": "portal.poll", "ms": 1864.7, "status": 200, "shipment_id": "LTA212071907094", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:41.533421+00:00", "kind": "portal.poll", "ms": 1849.2, "status": 200, "shipment_id": "LTA212071907083", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:41.570627+00:00", "kind": "portal.poll", "ms": 1801.3, "status": 200, "shipment_id": "LTA212071907082", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:41.865836+00:00", "kind": "portal.poll", "ms": 1985.3, "status": 200, "shipment_id": "LTA212071907040", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:42.039608+00:00", "kind": "portal.poll", "ms": 2028.5, "status": 200, "shipment_id": "LTA212071907046", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:42.228346+00:00", "kind": "portal.poll", "ms": 1994.4, "status": 200, "shipment_id": "LTA212071907009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:42.391455+00:00", "kind": "portal.poll", "ms": 1959.4, "status": 200, "shipment_id": "LTA212071907084", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:42.604363+00:00", "kind": "portal.poll", "ms": 2254.2, "status": 200, "shipment_id": "LTA212071907095", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:42.695497+00:00", "kind": "portal.poll", "ms": 1536.1, "status": 200, "shipment_id": "LTA212071907055", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:43.054800+00:00", "kind": "portal.poll", "ms": 2580.9, "status": 200, "shipment_id": "LTA212071907099", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:43.332214+00:00", "kind": "portal.poll", "ms": 2827.9, "status": 200, "shipment_id": "LTA212071907049", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:43.333345+00:00", "kind": "portal.poll", "ms": 2043.6, "status": 200, "shipment_id": "LTA212071907033", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:43.362027+00:00", "kind": "portal.poll", "ms": 1491.6, "status": 200, "shipment_id": "LTA212071907007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:43.530916+00:00", "kind": "portal.poll", "ms": 2215.9, "status": 200, "shipment_id": "LTA212071907092", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:43.563343+00:00", "kind": "portal.poll", "ms": 1738.1, "status": 200, "shipment_id": "LTA212071907076", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:43.677232+00:00", "kind": "portal.poll", "ms": 1651.3, "status": 200, "shipment_id": "LTA212071907070", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:43.791283+00:00", "kind": "portal.poll", "ms": 1386.4, "status": 200, "shipment_id": "LTA212071907091", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:44.733560+00:00", "kind": "portal.poll", "ms": 2435.9, "status": 200, "shipment_id": "LTA212071907024", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:44.749501+00:00", "kind": "portal.poll", "ms": 1975.9, "status": 200, "shipment_id": "LTA212071907081", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:44.805419+00:00", "kind": "portal.poll", "ms": 2166.9, "status": 200, "shipment_id": "LTA212071907063", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:44.907843+00:00", "kind": "portal.poll", "ms": 2070.7, "status": 200, "shipment_id": "LTA212071907060", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:45.043014+00:00", "kind": "portal.poll", "ms": 1908.0, "status": 200, "shipment_id": "LTA212071907045", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:45.126295+00:00", "kind": "portal.poll", "ms": 2108.0, "status": 200, "shipment_id": "LTA212071907036", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:45.189527+00:00", "kind": "portal.poll", "ms": 2032.7, "status": 200, "shipment_id": "LTA212071907041", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:45.429235+00:00", "kind": "portal.poll", "ms": 2251.1, "status": 200, "shipment_id": "LTA212071907042", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:45.546112+00:00", "kind": "portal.poll", "ms": 2412.2, "status": 200, "shipment_id": "LTA212071907014", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:45.686611+00:00", "kind": "portal.poll", "ms": 2049.7, "status": 200, "shipment_id": "LTA212071907097", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:46.133938+00:00", "kind": "portal.poll", "ms": 2175.6, "status": 200, "shipment_id": "LTA212071907098", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:46.228615+00:00", "kind": "portal.poll", "ms": 2314.9, "status": 200, "shipment_id": "LTA212071907001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:46.399952+00:00", "kind": "portal.poll", "ms": 2362.3, "status": 200, "shipment_id": "LTA212071907037", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:46.461688+00:00", "kind": "portal.poll", "ms": 2262.6, "status": 200, "shipment_id": "LTA212071907086", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:46.522404+00:00", "kind": "portal.poll", "ms": 2655.6, "status": 200, "shipment_id": "LTA212071907019", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:47.000907+00:00", "kind": "portal.poll", "ms": 2735.6, "status": 200, "shipment_id": "LTA212071907004", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:47.166356+00:00", "kind": "portal.poll", "ms": 2715.3, "status": 200, "shipment_id": "LTA212071907044", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:47.469595+00:00", "kind": "portal.poll", "ms": 2846.1, "status": 200, "shipment_id": "LTA212071907071", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:47.534478+00:00", "kind": "portal.poll", "ms": 2674.8, "status": 200, "shipment_id": "LTA212071907031", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:47.700391+00:00", "kind": "portal.poll", "ms": 2985.9, "status": 200, "shipment_id": "LTA212071907011", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:48.076490+00:00", "kind": "portal.poll", "ms": 2516.4, "status": 200, "shipment_id": "LTA212071907022", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:48.096981+00:00", "kind": "ops.list_approvals", "ms": 10014.3, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T13:50:48.131661+00:00", "kind": "portal.poll", "ms": 3216.1, "status": 200, "shipment_id": "LTA212071907008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:48.419367+00:00", "kind": "portal.poll", "ms": 3260.3, "status": 200, "shipment_id": "LTA212071907088", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:48.456204+00:00", "kind": "portal.poll", "ms": 3198.9, "status": 200, "shipment_id": "LTA212071907056", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:48.520077+00:00", "kind": "portal.poll", "ms": 2541.6, "status": 200, "shipment_id": "LTA212071907058", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:48.794265+00:00", "kind": "portal.poll", "ms": 3253.6, "status": 200, "shipment_id": "LTA212071907047", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:48.817169+00:00", "kind": "portal.poll", "ms": 2608.5, "status": 200, "shipment_id": "LTA212071907012", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:48.883963+00:00", "kind": "ops.gate", "ms": 786.6, "status": 200, "actor": "ops1", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T13:50:48.977575+00:00", "kind": "portal.poll", "ms": 2740.2, "status": 200, "shipment_id": "LTA212071907054", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:49.085379+00:00", "kind": "portal.poll", "ms": 3059.6, "status": 200, "shipment_id": "LTA212071907000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:49.113875+00:00", "kind": "portal.poll", "ms": 2647.6, "status": 200, "shipment_id": "LTA212071907065", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:49.241919+00:00", "kind": "portal.poll", "ms": 2729.1, "status": 200, "shipment_id": "LTA212071907093", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:49.292872+00:00", "kind": "portal.poll", "ms": 2618.8, "status": 200, "shipment_id": "LTA212071907085", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:49.711503+00:00", "kind": "portal.poll", "ms": 2572.5, "status": 200, "shipment_id": "LTA212071907032", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:49.726029+00:00", "kind": "portal.poll", "ms": 2656.2, "status": 200, "shipment_id": "LTA212071907038", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:49.980305+00:00", "kind": "portal.poll", "ms": 3398.4, "status": 200, "shipment_id": "LTA212071907020", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:50.328564+00:00", "kind": "portal.poll", "ms": 3275.6, "status": 200, "shipment_id": "LTA212071907016", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:50.436881+00:00", "kind": "portal.poll", "ms": 2871.2, "status": 200, "shipment_id": "LTA212071907017", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:50.449554+00:00", "kind": "portal.poll", "ms": 2890.2, "status": 200, "shipment_id": "LTA212071907059", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:50.543847+00:00", "kind": "ops.list_approvals", "ms": 10010.1, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T13:50:50.838669+00:00", "kind": "portal.poll", "ms": 2910.3, "status": 200, "shipment_id": "LTA212071907005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:50.839408+00:00", "kind": "portal.poll", "ms": 3120.2, "status": 200, "shipment_id": "LTA212071907062", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:50.873554+00:00", "kind": "portal.poll", "ms": 3267.1, "status": 200, "shipment_id": "LTA212071907067", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:50.912409+00:00", "kind": "portal.poll", "ms": 2583.4, "status": 200, "shipment_id": "LTA212071907080", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:51.199453+00:00", "kind": "portal.poll", "ms": 1762.5, "status": 200, "shipment_id": "LTA212071907039", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:51.324153+00:00", "kind": "portal.poll", "ms": 1797.1, "status": 200, "shipment_id": "LTA212071907029", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:51.411089+00:00", "kind": "portal.poll", "ms": 3166.2, "status": 200, "shipment_id": "LTA212071907030", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:51.428938+00:00", "kind": "portal.poll", "ms": 1872.1, "status": 200, "shipment_id": "LTA212071907057", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:51.481652+00:00", "kind": "portal.poll", "ms": 1844.9, "status": 200, "shipment_id": "LTA212071907025", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:51.571497+00:00", "kind": "portal.poll", "ms": 1735.9, "status": 200, "shipment_id": "LTA212071907048", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:51.748721+00:00", "kind": "ops.gate", "ms": 683.8, "status": 200, "actor": "ops1", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T13:50:52.170352+00:00", "kind": "portal.poll", "ms": 1414.4, "status": 200, "shipment_id": "LTA212071907066", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:52.503913+00:00", "kind": "portal.poll", "ms": 2394.7, "status": 200, "shipment_id": "LTA212071907072", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:52.683312+00:00", "kind": "portal.poll", "ms": 2223.0, "status": 200, "shipment_id": "LTA212071907028", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:52.739235+00:00", "kind": "portal.poll", "ms": 2562.5, "status": 200, "shipment_id": "LTA212071907018", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:53.027787+00:00", "kind": "portal.poll", "ms": 2060.6, "status": 200, "shipment_id": "LTA212071907087", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:53.166844+00:00", "kind": "portal.poll", "ms": 2162.4, "status": 200, "shipment_id": "LTA212071907051", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:53.251939+00:00", "kind": "portal.poll", "ms": 2002.4, "status": 200, "shipment_id": "LTA212071907015", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:53.471255+00:00", "kind": "portal.poll", "ms": 2075.1, "status": 200, "shipment_id": "LTA212071907052", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:53.758083+00:00", "kind": "portal.poll", "ms": 2746.1, "status": 200, "shipment_id": "LTA212071907068", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:53.997573+00:00", "kind": "portal.poll", "ms": 2467.1, "status": 200, "shipment_id": "LTA212071907064", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:54.196089+00:00", "kind": "portal.poll", "ms": 2451.8, "status": 200, "shipment_id": "LTA212071907053", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:54.233021+00:00", "kind": "portal.poll", "ms": 2833.1, "status": 200, "shipment_id": "LTA212071907023", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:54.499745+00:00", "kind": "portal.poll", "ms": 2636.3, "status": 200, "shipment_id": "LTA212071907078", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:54.557708+00:00", "kind": "portal.poll", "ms": 2842.5, "status": 200, "shipment_id": "LTA212071907079", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:54.628385+00:00", "kind": "portal.poll", "ms": 2764.3, "status": 200, "shipment_id": "LTA212071907013", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:54.711652+00:00", "kind": "portal.poll", "ms": 2833.8, "status": 200, "shipment_id": "LTA212071907027", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:55.352816+00:00", "kind": "portal.poll", "ms": 3548.5, "status": 200, "shipment_id": "LTA212071907021", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:55.456485+00:00", "kind": "portal.poll", "ms": 3437.2, "status": 200, "shipment_id": "LTA212071907075", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:55.492994+00:00", "kind": "portal.poll", "ms": 3259.2, "status": 200, "shipment_id": "LTA212071907046", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:55.876855+00:00", "kind": "portal.poll", "ms": 3732.8, "status": 200, "shipment_id": "LTA212071907010", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:56.282306+00:00", "kind": "portal.poll", "ms": 3699.9, "status": 200, "shipment_id": "LTA212071907002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:56.622074+00:00", "kind": "portal.poll", "ms": 3682.4, "status": 200, "shipment_id": "LTA212071907026", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:56.930519+00:00", "kind": "portal.poll", "ms": 4126.5, "status": 200, "shipment_id": "LTA212071907069", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:56.995151+00:00", "kind": "portal.poll", "ms": 3944.1, "status": 200, "shipment_id": "LTA212071907083", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:57.439627+00:00", "kind": "portal.poll", "ms": 4274.0, "status": 200, "shipment_id": "LTA212071907035", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:57.469739+00:00", "kind": "portal.poll", "ms": 3916.1, "status": 200, "shipment_id": "LTA212071907043", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:57.781402+00:00", "kind": "portal.poll", "ms": 4025.0, "status": 200, "shipment_id": "LTA212071907089", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:57.891141+00:00", "kind": "portal.poll", "ms": 3660.9, "status": 200, "shipment_id": "LTA212071907074", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:57.892055+00:00", "kind": "portal.poll", "ms": 3883.2, "status": 200, "shipment_id": "LTA212071907096", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:58.260109+00:00", "kind": "portal.poll", "ms": 3984.8, "status": 200, "shipment_id": "LTA212071907061", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:58.549984+00:00", "kind": "portal.poll", "ms": 4202.8, "status": 200, "shipment_id": "LTA212071907006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:58.733708+00:00", "kind": "portal.poll", "ms": 4541.9, "status": 200, "shipment_id": "LTA212071907090", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:58.997002+00:00", "kind": "portal.poll", "ms": 4523.6, "status": 200, "shipment_id": "LTA212071907034", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:59.346379+00:00", "kind": "portal.poll", "ms": 4684.0, "status": 200, "shipment_id": "LTA212071907076", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:59.351045+00:00", "kind": "portal.poll", "ms": 4847.3, "status": 200, "shipment_id": "LTA212071907070", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:59.643004+00:00", "kind": "portal.poll", "ms": 4878.8, "status": 200, "shipment_id": "LTA212071907049", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:50:59.945995+00:00", "kind": "portal.poll", "ms": 4861.4, "status": 200, "shipment_id": "LTA212071907099", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:00.053356+00:00", "kind": "portal.poll", "ms": 4902.1, "status": 200, "shipment_id": "LTA212071907033", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:00.171004+00:00", "kind": "portal.poll", "ms": 4276.0, "status": 200, "shipment_id": "LTA212071907024", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:00.508041+00:00", "kind": "portal.poll", "ms": 4601.6, "status": 200, "shipment_id": "LTA212071907097", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:00.834028+00:00", "kind": "portal.poll", "ms": 4909.7, "status": 200, "shipment_id": "LTA212071907081", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:01.035328+00:00", "kind": "portal.poll", "ms": 5045.3, "status": 200, "shipment_id": "LTA212071907095", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:01.165692+00:00", "kind": "portal.poll", "ms": 4498.3, "status": 200, "shipment_id": "LTA212071907050", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:01.610073+00:00", "kind": "portal.poll", "ms": 4940.1, "status": 200, "shipment_id": "LTA212071907094", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:01.656962+00:00", "kind": "portal.poll", "ms": 5075.3, "status": 200, "shipment_id": "LTA212071907063", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:01.757421+00:00", "kind": "ops.list_approvals", "ms": 10008.2, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T13:51:01.880125+00:00", "kind": "portal.poll", "ms": 5197.7, "status": 200, "shipment_id": "LTA212071907098", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:01.950224+00:00", "kind": "portal.poll", "ms": 5092.3, "status": 200, "shipment_id": "LTA212071907073", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:02.237776+00:00", "kind": "portal.poll", "ms": 5123.3, "status": 200, "shipment_id": "LTA212071907003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:02.350013+00:00", "kind": "portal.poll", "ms": 4841.1, "status": 200, "shipment_id": "LTA212071907084", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:02.486230+00:00", "kind": "portal.poll", "ms": 5209.5, "status": 200, "shipment_id": "LTA212071907040", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:02.730921+00:00", "kind": "portal.poll", "ms": 5357.7, "status": 200, "shipment_id": "LTA212071907055", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:02.818323+00:00", "kind": "portal.poll", "ms": 5429.7, "status": 200, "shipment_id": "LTA212071907007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:02.904658+00:00", "kind": "portal.poll", "ms": 4956.0, "status": 200, "shipment_id": "LTA212071907077", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:02.926308+00:00", "kind": "portal.poll", "ms": 4772.3, "status": 200, "shipment_id": "LTA212071907009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:03.226644+00:00", "kind": "portal.poll", "ms": 4831.6, "status": 200, "shipment_id": "LTA212071907044", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:03.295318+00:00", "kind": "ops.list_approvals", "ms": 10015.0, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T13:51:03.357723+00:00", "kind": "portal.poll", "ms": 4631.3, "status": 200, "shipment_id": "LTA212071907037", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:03.396042+00:00", "kind": "portal.poll", "ms": 4597.4, "status": 200, "shipment_id": "LTA212071907022", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:03.767687+00:00", "kind": "portal.poll", "ms": 4620.3, "status": 200, "shipment_id": "LTA212071907088", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:03.873615+00:00", "kind": "ops.gate", "ms": 578.1, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T13:51:03.965225+00:00", "kind": "portal.poll", "ms": 4375.9, "status": 200, "shipment_id": "LTA212071907000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:04.042199+00:00", "kind": "portal.poll", "ms": 4162.6, "status": 200, "shipment_id": "LTA212071907014", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:04.272606+00:00", "kind": "portal.poll", "ms": 4203.1, "status": 200, "shipment_id": "LTA212071907019", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:04.326649+00:00", "kind": "portal.poll", "ms": 4181.4, "status": 200, "shipment_id": "LTA212071907042", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:04.539674+00:00", "kind": "portal.poll", "ms": 3827.0, "status": 200, "shipment_id": "LTA212071907082", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:04.645729+00:00", "kind": "portal.poll", "ms": 3806.5, "status": 200, "shipment_id": "LTA212071907036", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:04.726225+00:00", "kind": "portal.poll", "ms": 3770.7, "status": 200, "shipment_id": "LTA212071907067", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:04.917144+00:00", "kind": "portal.poll", "ms": 3952.5, "status": 200, "shipment_id": "LTA212071907086", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:05.334364+00:00", "kind": "portal.poll", "ms": 4110.1, "status": 200, "shipment_id": "LTA212071907011", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:05.633187+00:00", "kind": "portal.poll", "ms": 3997.7, "status": 200, "shipment_id": "LTA212071907048", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:05.697496+00:00", "kind": "portal.poll", "ms": 3999.3, "status": 200, "shipment_id": "LTA212071907056", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:05.910038+00:00", "kind": "portal.poll", "ms": 4368.0, "status": 200, "shipment_id": "LTA212071907032", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:06.222392+00:00", "kind": "ops.gate", "ms": 832.5, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T13:51:06.351391+00:00", "kind": "portal.poll", "ms": 4408.6, "status": 200, "shipment_id": "LTA212071907060", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:06.538539+00:00", "kind": "portal.poll", "ms": 3671.6, "status": 200, "shipment_id": "LTA212071907091", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:06.713316+00:00", "kind": "portal.poll", "ms": 3310.6, "status": 200, "shipment_id": "LTA212071907016", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:06.735711+00:00", "kind": "portal.poll", "ms": 3945.5, "status": 200, "shipment_id": "LTA212071907065", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:07.100229+00:00", "kind": "portal.poll", "ms": 3942.4, "status": 200, "shipment_id": "LTA212071907092", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:07.676823+00:00", "kind": "portal.poll", "ms": 4207.9, "status": 200, "shipment_id": "LTA212071907030", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:07.810276+00:00", "kind": "portal.poll", "ms": 4308.7, "status": 200, "shipment_id": "LTA212071907041", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:07.918740+00:00", "kind": "portal.poll", "ms": 4343.5, "status": 200, "shipment_id": "LTA212071907071", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:08.360612+00:00", "kind": "portal.poll", "ms": 4680.1, "status": 200, "shipment_id": "LTA212071907045", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:08.525903+00:00", "kind": "portal.poll", "ms": 4395.3, "status": 200, "shipment_id": "LTA212071907080", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:08.839005+00:00", "kind": "portal.poll", "ms": 3919.9, "status": 200, "shipment_id": "LTA212071907057", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:08.921876+00:00", "kind": "portal.poll", "ms": 4262.6, "status": 200, "shipment_id": "LTA212071907059", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:08.948137+00:00", "kind": "portal.poll", "ms": 3958.5, "status": 200, "shipment_id": "LTA212071907031", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:09.317665+00:00", "kind": "portal.poll", "ms": 4019.4, "status": 200, "shipment_id": "LTA212071907068", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:09.545605+00:00", "kind": "portal.poll", "ms": 4185.9, "status": 200, "shipment_id": "LTA212071907052", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:09.601333+00:00", "kind": "portal.poll", "ms": 4407.9, "status": 200, "shipment_id": "LTA212071907093", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:09.772821+00:00", "kind": "portal.poll", "ms": 4489.5, "status": 200, "shipment_id": "LTA212071907058", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:10.334518+00:00", "kind": "portal.poll", "ms": 5059.7, "status": 200, "shipment_id": "LTA212071907001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:10.639140+00:00", "kind": "portal.poll", "ms": 5283.0, "status": 200, "shipment_id": "LTA212071907064", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:10.926099+00:00", "kind": "portal.poll", "ms": 4951.7, "status": 200, "shipment_id": "LTA212071907017", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T13:51:11.032109+00:00", "kind": "portal.poll", "ms": 5407.6, "status": 200, "shipment_id": "LTA212071907012", "state": "on_track/on_the_way/window_pending"}

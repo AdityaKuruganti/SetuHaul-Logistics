@@ -27,7 +27,21 @@ function run() {
     setQuery(f);
     load();
   });
-  main.append(h("h1", null, "Orders and pickups"), form, rows);
+  const kpis = h("div", { class: "tiles board-kpis", "data-testid": "board-kpis" });
+  main.append(h("h1", null, "Orders and pickups"), kpis, form, rows);
+
+  /** KPI strip from the rows already loaded (no extra call). */
+  function renderKpis(list) {
+    const status = (r) => r.booking_status || "NOT_BOOKED";
+    const needed = list.filter((r) => (r.alerts || []).includes("VALID_NOT_BOOKED")).length;
+    const booked = list.filter((r) => ["CONFIRMED", "IN_PROGRESS"].includes(status(r))).length;
+    const pending = list.filter((r) => ["REQUESTED", "HELD"].includes(status(r))).length;
+    const flagged = list.filter((r) => (r.alerts || []).some((a) => a !== "VALID_NOT_BOOKED")).length;
+    const tile = (text, value, note) => h("div", { class: "kpi" }, h("span", { class: "eyebrow" }, text), h("b", null, String(value)),
+      h("span", { class: "delta" }, note));
+    clear(kpis, tile("Orders", list.length, "on this view"), tile("Booking needed", needed, "valid, no slot yet"),
+      tile("Booked", booked, "confirmed by ops"), tile("Requested / held", pending, "awaiting ops"), tile("With alerts", flagged, "need attention"));
+  }
 
   async function load() {
     try {
@@ -38,6 +52,7 @@ function run() {
   }
 
   function render(list) {
+    renderKpis(list);
     const body = h("tbody");
     for (const r of list) body.append(row(r));
     if (!list.length) body.append(h("tr", null, field("td", { class: "muted" }, { colspan: isLead ? 9 : 8 }, "No orders match.")));
@@ -63,10 +78,11 @@ function run() {
     const check = r.check || {};
     const id = ensureId(r.shipment_id);
     const idCell = !isStaff && id ? h("a", { href: "/app/ops/shipment.html?id=" + enc(id) }, r.shipment_id) : r.shipment_id;
-    const first = h("td", null, h("b", null, idCell), h("br"),
-      h("span", { class: "muted" }, `${r.order_reference || ""} · ${r.customer_name || ""}`), h("br"),
-      priorityPill(r.priority_code), check.priority_defaulted ? pill("priority defaulted", "warn") : null);
-    if (!isStaff) first.append(h("br"), trackingLine(r));
+    const first = h("td", { class: "c-order" },
+      h("div", { class: "id-line" }, h("b", { class: "sid" }, idCell), priorityPill(r.priority_code),
+        check.priority_defaulted ? pill("priority defaulted", "warn") : null),
+      h("div", { class: "sub muted" }, `${r.order_reference || ""} · ${r.customer_name || ""}`));
+    if (!isStaff) first.append(h("div", { class: "trk" }, trackingLine(r)));
     if (!isStaff && id) first.append(secretsDetails(id, tz));  // handover code + tracking id, read when opened
     const checkCell = h("td", null);
     if (check.result === "VALID") checkCell.append(pill("valid", "ok"));
@@ -76,22 +92,29 @@ function run() {
     }
     const pk = r.pickup || {};
     const pickup = h("td", null, `planned ${dateTime(pk.planned_ts, tz)}`, h("br"));
-    if (pk.actual_ts) pickup.append(`actual ${dateTime(pk.actual_ts, tz)} `, pill(pk.source || "seed"));
+    if (pk.actual_ts) pickup.append(`actual ${dateTime(pk.actual_ts, tz)}`, h("div", null, pill(pk.source || "seed")));
     else if (!isStaff && ["PLANNED", "ASSIGNED"].includes(r.stage) && check.result === "VALID") pickup.append(pickupForm(r));
     else pickup.append(h("span", { class: "muted" }, "not picked up"));
     const eta = r.eta
-      ? h("td", null, time(r.eta.point, tz) + " ", pill(r.eta.confidence), h("br"), h("small", { class: "muted" }, r.eta.source))
+      ? h("td", null, time(r.eta.point, tz), h("div", null, pill(r.eta.confidence)), h("small", { class: "muted" }, r.eta.source))
       : h("td", null, "—");
     const bk = r.booking;
     const booking = h("td", null, pill(r.booking_status || "NOT_BOOKED", r.booking_status === "CONFIRMED" ? "ok" : ""));
-    if (bk) booking.append(h("br"), `${bk.dock_code} · ${dateTime(bk.window_start, tz)} · ${runText(bk, tz)}`);
+    if (bk && ["REQUESTED", "HELD"].includes(r.booking_status)) {
+      booking.append(h("div", null, pill("Awaiting ops", "warn")));
+      if (r.booking_status === "REQUESTED" && !isStaff) {
+        booking.append(h("div", { class: "bk-l2" }, h("a", { href: "/app/ops/approvals.html", "data-testid": "row-approvals" }, "Open in Approvals")));
+      } else if (r.booking_status === "HELD") booking.append(h("div", { class: "bk-l2 muted" }, "held by driver, not sent"));
+      else booking.append(h("div", { class: "bk-l2 muted" }, "sent to ops"));
+    } else if (bk) booking.append(h("div", { class: "bk-l1 mono" }, `${bk.dock_code} · ${dateTime(bk.window_start, tz).split(",")[0]}`),
+      h("div", { class: "bk-l2 muted" }, runText(bk, tz)));
     const alerts = h("td", null);
     for (const a of r.alerts || []) alerts.append(pill(label(a),
       ["BOOKING_UNFIT", "NOT_AT_GATE", "PICKUP_OVERDUE", "UNLOAD_OVERRUN", "GATE_OUT_MISSING"].includes(a) ? "err" : "warn"));
     if (!(r.alerts || []).length) alerts.append(h("span", { class: "muted" }, "none"));
     const tr = h("tr", { "data-shipment": r.shipment_id, "data-testid": "board-row" }, first, checkCell,
-      h("td", null, r.driver_name || "—", h("br"), h("span", { class: "muted" }, r.truck_registration || "—")),
-      pickup, eta, booking, alerts, h("td", null, r.stage || "—"));
+      h("td", { class: "c-driver" }, h("div", null, r.driver_name || "—"), h("div", { class: "muted mono" }, r.truck_registration || "—")),
+      pickup, eta, booking, alerts, h("td", { class: "c-stage" }, r.stage ? pill(r.stage) : "—"));
     if (isLead) {
       let ctl = null;
       if (id) {
@@ -102,7 +125,7 @@ function run() {
         ctl.setAtFacility(["AT_GATE", "WAITING", "IN_DOCK"].includes(r.stage));
       }
       const delivery = id ? h("a", { href: "/app/ops/shipment.html?id=" + enc(id) + "#delivery", class: "secondary", "data-testid": "row-delivery", title: "Record delivery done or truck left" }, "Delivery…") : null;
-      tr.append(h("td", { "data-testid": "row-actions", class: "actions-cell" }, delivery, ctl));
+      tr.append(h("td", { "data-testid": "row-actions", class: "actions-cell" }, h("div", { class: "row-actions" }, delivery, ctl)));
     }
     return tr;
   }

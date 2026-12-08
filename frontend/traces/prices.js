@@ -2,7 +2,7 @@
 // new version (applies only from its effective date). Prices can also be loaded with the price-book CLI.
 import { apiGet, apiPost } from "/app/shared/api.js";
 import { clear, h } from "/app/shared/dom.js";
-import { boot, cell, ldt, problemText, table } from "/app/traces/lib.js";
+import { boot, cell, ncell, ldt, problemText, table } from "/app/traces/lib.js";
 
 const UNITS = ["LLM_INPUT_TOKENS", "LLM_OUTPUT_TOKENS", "NOTIFICATION_MESSAGE", "OPS_MINUTES", "API_CALL", "INFRA_MONTH"];
 
@@ -14,11 +14,11 @@ boot("prices", async (main) => {
     const { prices = [] } = await apiGet("/api/v1/ops/costs/prices");
     clear(list, table(["Unit", "Provider", "Model", "Channel", "Price", "Per", "Currency", "From", "To", "", "Note"],
       prices.map((p) => h("tr", { "data-testid": "price-row" }, cell(p.unit), cell(p.provider || ""), cell(p.model || ""), cell(p.channel || ""),
-        cell(String(p.unit_price)), cell(String(p.per_quantity)), cell(p.currency), cell(ldt(p.effective_from)),
+        ncell(String(p.unit_price)), ncell(String(p.per_quantity)), cell(p.currency), cell(ldt(p.effective_from)),
         cell(p.effective_to ? ldt(p.effective_to) : "open"),
         cell(p.current ? h("span", { class: "pill ok" }, "current") : "", p.is_estimate ? [" ", h("span", { class: "pill warn", "data-testid": "estimated-pill" }, "estimated")] : null),
         cell(p.note || ""))),
-      "No prices loaded. Usage is shown as unpriced until a price book is loaded.", { id: "prices" }));
+      "No prices loaded. Usage is shown as unpriced until a price book is loaded.", { id: "prices" }, [4, 5]));
   }
 
   const f = {
@@ -33,7 +33,7 @@ boot("prices", async (main) => {
     estimate: h("input", { type: "checkbox", name: "is_estimate", id: "p-estimate" }),
     note: h("input", { type: "text", name: "note", id: "p-note", maxlength: "500" }),
   };
-  const form = h("form", { class: "filters", id: "price-form", on: { submit: async (ev) => {
+  const form = h("form", { class: "filters price-form", id: "price-form", on: { submit: async (ev) => {
     ev.preventDefault();
     const body = { unit: f.unit.value, unit_price: f.price.value.trim(), per_quantity: f.per.value.trim(), currency: f.currency.value.trim(),
       effective_from: new Date(f.from.value).toISOString(), provider: f.provider.value.trim() || null, model: f.model.value.trim() || null,
@@ -57,6 +57,6 @@ boot("prices", async (main) => {
     h("p", null, h("a", { href: "/app/traces/costs.html" }, "Cost and effectiveness")),
     h("h1", null, "Price book"),
     h("p", { class: "muted" }, "Versioned prices; a new version applies only from its effective date. Estimated = an assumed rate, not a published price or an actual bill."),
-    h("h2", null, "Add a price version"), form, msg, list);
+    h("div", { class: "card price-card" }, h("div", { class: "eyebrow" }, "Price book"), h("h2", null, "Add a price version"), form), msg, list);
   await load();
 });

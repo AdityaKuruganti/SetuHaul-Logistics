@@ -7,6 +7,7 @@ Every handler tells the tracing middleware the shipment id, so the request's roo
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import asdict
 from datetime import date
 from typing import Any
@@ -24,6 +25,8 @@ from setuhaul.api.localtime import parse_local
 from setuhaul.api.errors import http_status
 from setuhaul.api.middleware import note_shipment
 from sqlalchemy import text
+from sqlalchemy.exc import DBAPIError
+from setuhaul.db import sqlstate
 
 from setuhaul.auth import User
 from setuhaul.errors import InputError
@@ -491,9 +494,50 @@ def _add_tracking_ids(conn, rows: list[dict], settings) -> None:
 
 @router.get("/approval-queue", response_model=m.ApprovalQueue)
 def approval_queue(request: Request, facility_id: str | None = None, user: User = Depends(ops_only)) -> dict:
-    with engine_of(request).connect() as conn:
+    """The queue WITHOUT slot options (those cost a slot search each): the screen fetches them per item, lazily."""
+    with _read_conn(request) as conn:
         return to_plain(ops_views.approval_queue(conn, clock_of(request).now(), settings_of(request),
-                                                 facility_id=facility_id))
+                                                 facility_id=facility_id, with_options=False))
+
+
+@contextmanager
+def _read_conn(request: Request):
+    """Short read-only connection with a server-side statement timeout (config `ops_read_statement_timeout_ms`)."""
+    ms = int(settings_of(request).ops_read_statement_timeout_ms)
+    with engine_of(request).connect() as conn:
+        if ms > 0:
+            conn.execute(text(f"SET LOCAL statement_timeout = {ms}"))
+        try:
+            yield conn
+        except DBAPIError as e:
+            if sqlstate(e) == "57014":  # query_canceled (statement_timeout)
+                raise HTTPException(503, {"outcome": "READ_TIMEOUT"})
+            raise
+
+
+@router.get("/approval-queue/orders/{shipment_id}/options", response_model=m.SlotOptionList)
+def approval_book_first_options(shipment_id: str, request: Request, response: Response,
+                                user: User = Depends(ops_only)) -> dict:
+    """Ranked free feasible runs for ONE unbooked order (the old embedded `options`). Read-only; reserves nothing."""
+    response.headers["Cache-Control"] = "no-store"
+    note_shipment(request.scope, shipment_id)
+    with _read_conn(request) as conn:
+        if conn.execute(text("SELECT 1 FROM shipments WHERE shipment_id = :s"), {"s": shipment_id}).first() is None:
+            raise HTTPException(404, {"outcome": "SHIPMENT_NOT_FOUND"})
+        return {"options": to_plain(ops_views.slot_options(conn, shipment_id, clock_of(request).now(),
+                                                          settings_of(request)))}
+
+
+@router.get("/approval-queue/requests/{claim_id}/alternatives", response_model=m.SlotOptionList)
+def approval_request_alternatives(claim_id: str, request: Request, response: Response,
+                                  user: User = Depends(ops_only)) -> dict:
+    """Other free feasible runs for ONE requested booking (the old embedded `alternatives`). Read-only."""
+    response.headers["Cache-Control"] = "no-store"
+    with _read_conn(request) as conn:
+        found = ops_views.request_alternatives(conn, claim_id, clock_of(request).now(), settings_of(request))
+    if found is None:
+        raise HTTPException(404, {"outcome": "REQUEST_NOT_FOUND"})
+    return {"options": to_plain(found)}
 
 
 @router.get("/timeline", response_model=m.Timeline)

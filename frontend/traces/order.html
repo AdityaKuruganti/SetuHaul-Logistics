@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="module" src="/app/shared/theme.js"></script>
 <meta name="robots" content="noindex">
 <title>Order trace | SetuHaul</title>
 <link rel="stylesheet" href="/app/shared/base.css">
+<link rel="stylesheet" href="/app/traces/traces.css">
 </head>
-<body>
-<header class="top" id="nav"></header>
+<body class="app">
+<aside id="nav" class="sidebar" aria-label="Sidebar"></aside>
+<div class="content">
 <main id="app"><p class="muted">Loading.</p></main>
 <footer>Traces and costs hold names, outcomes, counts and timings only. No message text.</footer>
+</div>
 <script type="module" src="/app/traces/order.js"></script>
 </body>
 </html>

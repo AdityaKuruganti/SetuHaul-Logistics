@@ -16,6 +16,18 @@ VALID_NOT_BOOKED = "VALID_NOT_BOOKED"  # computed alert (not in ops_alerts)
 NOT_BOOKED = "NOT_BOOKED"
 
 
+SHOWN_STATUSES = ("CONFIRMED", "IN_PROGRESS")
+
+
+def _booking_cell(b: dict[str, Any]) -> dict[str, Any]:
+    """Dock and window only once ops has confirmed; a HELD / REQUESTED claim shows its status and nothing else."""
+    cell: dict[str, Any] = {"claim_id": b["claim_id"], "status": b["status"], "facility_id": b["facility_id"]}
+    if b["status"] in SHOWN_STATUSES:
+        cell.update(dock_code=b["dock_code"], window_start=b["window_start"], window_end=b["window_end"],
+                    slot_count=b["slot_count"], slot_ids=list(b["slot_ids"]))
+    return cell
+
+
 def orders_board(conn: Connection, now: datetime, settings: Settings, *, facility_id: str | None = None,
                  status: str | None = None, alert: str | None = None, limit: int = 500) -> list[dict[str, Any]]:
     """`status` matches the shipment stage (current_status) or the booking status; `alert` matches an open
@@ -73,10 +85,7 @@ def orders_board(conn: Connection, now: datetime, settings: Settings, *, facilit
             "pickup": {"planned_ts": s["planned_departure_ts"], "actual_ts": s["actual_departure_ts"],
                        "source": s["pickup_source"]},
             "eta": etas.get(sid),
-            "booking": None if b is None else {
-                "claim_id": b["claim_id"], "status": b["status"], "facility_id": b["facility_id"],
-                "dock_code": b["dock_code"], "window_start": b["window_start"], "window_end": b["window_end"],
-                "slot_count": b["slot_count"], "slot_ids": list(b["slot_ids"])},
+            "booking": None if b is None else _booking_cell(b),
             "booking_status": booking_status,
             "alerts": types,
         })

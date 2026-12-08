@@ -54,6 +54,23 @@ def test_facilities_are_scoped_for_staff(make_api, world):
 
 # ------------------------------------------------------------------------------------------------ ops views
 
+def test_board_hides_dock_and_window_until_ops_confirms(make_api, world, clock, settings):
+    from setuhaul import capacity as cap
+    from tests.test_ops_flows import booked, driver_actor
+    ops = make_api("OPS")
+    held_sid, conf_sid = world.shipments(2)
+    h = cap.hold_window(world.engine, clock, settings, actor=driver_actor(world, held_sid), idempotency_key=key("h"),
+                        shipment_id=held_sid, **world.window_kwargs(9))
+    assert h.outcome == "HELD", h
+    booked(world, clock, settings, conf_sid, hour=11)
+    rows = {b["shipment_id"]: b for b in ok(ops.get(f"{V1}/ops/board", facility_id=world.facility_id))}
+    hb = rows[held_sid]
+    assert hb["booking_status"] == "HELD" and hb["booking"]["dock_code"] is None and hb["booking"]["window_start"] is None
+    cb = rows[conf_sid]
+    assert cb["booking_status"] == "CONFIRMED" and cb["booking"]["dock_code"] and cb["booking"]["window_start"]
+    assert cb["booking"]["slot_ids"]
+
+
 def test_ops_read_views_have_their_documented_shapes(make_api, world, clock, settings):
     ops = make_api("OPS")
     (sid,) = world.shipments(1)
@@ -61,6 +78,8 @@ def test_ops_read_views_have_their_documented_shapes(make_api, world, clock, set
     board = ok(ops.get(f"{V1}/ops/board", facility_id=world.facility_id))
     row = next(b for b in board if b["shipment_id"] == sid)
     assert row["booking"]["claim_id"] == claim and row["booking_status"] == "REQUESTED" and "check" in row
+    assert row["booking"]["dock_code"] is None and row["booking"]["window_start"] is None  # not confirmed: no dock, no time
+    assert row["booking"]["window_end"] is None and row["booking"]["slot_ids"] == []
     q = ok(ops.get(f"{V1}/ops/approval-queue", facility_id=world.facility_id))
     assert [r["claim_id"] for r in q["requests"]] == [claim] and "alternatives" in q["requests"][0]
     tl = ok(ops.get(f"{V1}/ops/timeline", facility_id=world.facility_id, day="2026-08-10"))

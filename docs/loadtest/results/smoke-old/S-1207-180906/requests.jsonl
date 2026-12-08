@@ -1,0 +1,239 @@
+{"t": "2026-12-07T12:40:12.328811+00:00", "kind": "ops.login", "ms": 511.5, "status": 200, "actor": "ops1"}
+{"t": "2026-12-07T12:40:12.342161+00:00", "kind": "ops.login", "ms": 328.4, "status": 200, "actor": "ops2"}
+{"t": "2026-12-07T12:40:13.400261+00:00", "kind": "ops.gate", "ms": 950.5, "status": 200, "actor": "ops2", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:40:13.880037+00:00", "kind": "driver.signin", "ms": 1787.4, "status": 200, "shipment_id": "LTS120718090008"}
+{"t": "2026-12-07T12:40:14.723584+00:00", "kind": "driver.signin", "ms": 2173.1, "status": 200, "shipment_id": "LTS120718090002"}
+{"t": "2026-12-07T12:40:16.322909+00:00", "kind": "driver.signin", "ms": 2464.5, "status": 200, "shipment_id": "LTS120718090006"}
+{"t": "2026-12-07T12:40:17.162779+00:00", "kind": "driver.signin", "ms": 2337.8, "status": 200, "shipment_id": "LTS120718090005"}
+{"t": "2026-12-07T12:40:18.064336+00:00", "kind": "driver.signin", "ms": 3008.3, "status": 200, "shipment_id": "LTS120718090009"}
+{"t": "2026-12-07T12:40:19.692998+00:00", "kind": "driver.signin", "ms": 3570.0, "status": 200, "shipment_id": "LTS120718090000"}
+{"t": "2026-12-07T12:40:20.074886+00:00", "kind": "portal.signin", "ms": 1557.2, "status": 200, "shipment_id": "LTS120718090000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:20.733577+00:00", "kind": "driver.signin", "ms": 4594.6, "status": 200, "shipment_id": "LTS120718090007"}
+{"t": "2026-12-07T12:40:20.893312+00:00", "kind": "portal.cross_probe", "ms": 817.7, "status": 404, "shipment_id": "LTS120718090000", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T12:40:21.704909+00:00", "kind": "portal.signin", "ms": 661.7, "status": 200, "shipment_id": "LTS120718090007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:21.726261+00:00", "kind": "driver.signin", "ms": 3955.2, "status": 200, "shipment_id": "LTS120718090004"}
+{"t": "2026-12-07T12:40:22.434718+00:00", "kind": "ops.list_approvals", "ms": 10004.9, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:40:22.634178+00:00", "kind": "portal.cross_probe", "ms": 928.6, "status": 404, "shipment_id": "LTS120718090007", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T12:40:22.930425+00:00", "kind": "driver.signin", "ms": 3243.7, "status": 200, "shipment_id": "LTS120718090001"}
+{"t": "2026-12-07T12:40:23.418711+00:00", "kind": "ops.list_approvals", "ms": 10018.1, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:40:23.527478+00:00", "kind": "ops.gate", "ms": 1092.6, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:40:23.864889+00:00", "kind": "portal.signin", "ms": 1551.3, "status": 200, "shipment_id": "LTS120718090004", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:24.432453+00:00", "kind": "driver.signin", "ms": 4299.0, "status": 200, "shipment_id": "LTS120718090003"}
+{"t": "2026-12-07T12:40:24.583148+00:00", "kind": "portal.cross_probe", "ms": 717.6, "status": 404, "shipment_id": "LTS120718090004", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T12:40:25.418053+00:00", "kind": "ops.gate", "ms": 429.9, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:40:30.034804+00:00", "kind": "portal.signin", "ms": 1791.2, "status": 200, "shipment_id": "LTS120718090009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:30.404894+00:00", "kind": "portal.signin", "ms": 1634.1, "status": 200, "shipment_id": "LTS120718090006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:30.930103+00:00", "kind": "portal.cross_probe", "ms": 894.6, "status": 404, "shipment_id": "LTS120718090009", "probe": "other_order_id", "verdict": "refused"}
+{"t": "2026-12-07T12:40:31.306272+00:00", "kind": "portal.cross_probe", "ms": 900.7, "status": 404, "shipment_id": "LTS120718090006", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T12:40:35.428242+00:00", "kind": "ops.list_approvals", "ms": 10009.9, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:40:36.245731+00:00", "kind": "ops.list_approvals", "ms": 10021.0, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:40:36.580795+00:00", "kind": "portal.signin", "ms": 1583.4, "status": 200, "shipment_id": "LTS120718090002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:37.066209+00:00", "kind": "ops.gate", "ms": 820.2, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:40:38.098261+00:00", "kind": "portal.cross_probe", "ms": 1516.8, "status": 404, "shipment_id": "LTS120718090002", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T12:40:38.363633+00:00", "kind": "portal.signin", "ms": 1932.7, "status": 200, "shipment_id": "LTS120718090005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:38.995323+00:00", "kind": "portal.signin", "ms": 1380.4, "status": 200, "shipment_id": "LTS120718090001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:39.129254+00:00", "kind": "portal.cross_probe", "ms": 765.0, "status": 404, "shipment_id": "LTS120718090005", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T12:40:39.705343+00:00", "kind": "portal.cross_probe", "ms": 709.5, "status": 404, "shipment_id": "LTS120718090001", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T12:40:40.315700+00:00", "kind": "ops.gate", "ms": 1330.5, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:40:40.327878+00:00", "kind": "portal.signin", "ms": 1921.8, "status": 200, "shipment_id": "LTS120718090003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:40.775871+00:00", "kind": "portal.poll", "ms": 1799.0, "status": 200, "shipment_id": "LTS120718090000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:41.162299+00:00", "kind": "portal.cross_probe", "ms": 833.7, "status": 404, "shipment_id": "LTS120718090003", "probe": "other_shipment_id", "verdict": "refused"}
+{"t": "2026-12-07T12:40:41.974560+00:00", "kind": "portal.signin", "ms": 2446.4, "status": 200, "shipment_id": "LTS120718090008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:42.773421+00:00", "kind": "portal.cross_probe", "ms": 798.1, "status": 404, "shipment_id": "LTS120718090008", "probe": "mutated_own_id", "verdict": "refused"}
+{"t": "2026-12-07T12:40:44.791254+00:00", "kind": "portal.poll", "ms": 2209.6, "status": 200, "shipment_id": "LTS120718090007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:45.524721+00:00", "kind": "portal.poll", "ms": 1989.1, "status": 200, "shipment_id": "LTS120718090004", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:45.734599+00:00", "kind": "portal.poll", "ms": 1121.9, "status": 200, "shipment_id": "LTS120718090009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:47.055250+00:00", "kind": "ops.list_approvals", "ms": 10010.6, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:40:47.645904+00:00", "kind": "portal.poll", "ms": 2157.3, "status": 200, "shipment_id": "LTS120718090006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:48.041866+00:00", "kind": "ops.gate", "ms": 986.4, "status": 200, "actor": "ops1", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:40:50.333085+00:00", "kind": "ops.list_approvals", "ms": 10017.2, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:40:50.803414+00:00", "kind": "ops.gate", "ms": 732.7, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:40:51.752875+00:00", "kind": "portal.poll", "ms": 2309.3, "status": 200, "shipment_id": "LTS120718090005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:53.887872+00:00", "kind": "portal.poll", "ms": 2460.6, "status": 200, "shipment_id": "LTS120718090002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:55.323801+00:00", "kind": "portal.poll", "ms": 1962.7, "status": 200, "shipment_id": "LTS120718090000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:56.804466+00:00", "kind": "portal.poll", "ms": 2373.2, "status": 200, "shipment_id": "LTS120718090008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:58.887822+00:00", "kind": "portal.poll", "ms": 2976.4, "status": 200, "shipment_id": "LTS120718090007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:40:59.096714+00:00", "kind": "portal.poll", "ms": 2225.5, "status": 200, "shipment_id": "LTS120718090009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:00.582384+00:00", "kind": "portal.poll", "ms": 1991.0, "status": 200, "shipment_id": "LTS120718090001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:00.817228+00:00", "kind": "ops.list_approvals", "ms": 10013.6, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:41:02.478281+00:00", "kind": "portal.poll", "ms": 2322.3, "status": 200, "shipment_id": "LTS120718090006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:02.868459+00:00", "kind": "portal.poll", "ms": 2120.2, "status": 200, "shipment_id": "LTS120718090003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:03.296234+00:00", "kind": "ops.list_approvals", "ms": 10020.7, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:41:05.001507+00:00", "kind": "ops.gate", "ms": 1704.7, "status": 200, "actor": "ops2", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:41:09.419763+00:00", "kind": "portal.poll", "ms": 3921.5, "status": 200, "shipment_id": "LTS120718090004", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:09.655165+00:00", "kind": "ops.gate", "ms": 1908.2, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:41:11.388103+00:00", "kind": "portal.poll", "ms": 3200.1, "status": 200, "shipment_id": "LTS120718090005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:12.092016+00:00", "kind": "ops.list_approvals", "ms": 10011.2, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:41:12.643400+00:00", "kind": "portal.poll", "ms": 2677.7, "status": 200, "shipment_id": "LTS120718090002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:14.108873+00:00", "kind": "ops.gate", "ms": 2016.7, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:41:15.116747+00:00", "kind": "portal.poll", "ms": 3040.4, "status": 200, "shipment_id": "LTS120718090009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:16.195065+00:00", "kind": "portal.poll", "ms": 1587.8, "status": 200, "shipment_id": "LTS120718090000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:16.588477+00:00", "kind": "portal.poll", "ms": 3088.1, "status": 200, "shipment_id": "LTS120718090007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:17.417957+00:00", "kind": "ops.gate", "ms": 1072.8, "status": 200, "actor": "ops1", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:41:17.428730+00:00", "kind": "portal.poll", "ms": 2540.6, "status": 200, "shipment_id": "LTS120718090008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:19.666927+00:00", "kind": "ops.list_approvals", "ms": 10011.4, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:41:21.295666+00:00", "kind": "portal.poll", "ms": 3297.3, "status": 200, "shipment_id": "LTS120718090001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:22.160583+00:00", "kind": "portal.poll", "ms": 2448.8, "status": 200, "shipment_id": "LTS120718090003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:23.637279+00:00", "kind": "portal.poll", "ms": 2434.6, "status": 200, "shipment_id": "LTS120718090006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:26.973245+00:00", "kind": "portal.poll", "ms": 2264.8, "status": 200, "shipment_id": "LTS120718090004", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:27.058720+00:00", "kind": "portal.poll", "ms": 3988.5, "status": 200, "shipment_id": "LTS120718090002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:27.346894+00:00", "kind": "portal.poll", "ms": 3028.6, "status": 200, "shipment_id": "LTS120718090005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:27.425500+00:00", "kind": "ops.list_approvals", "ms": 10007.3, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:41:31.168406+00:00", "kind": "ops.list_approvals", "ms": 10010.7, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:41:32.907240+00:00", "kind": "portal.poll", "ms": 1828.3, "status": 200, "shipment_id": "LTS120718090008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:33.472198+00:00", "kind": "ops.gate", "ms": 2303.6, "status": 200, "actor": "ops2", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:41:35.717903+00:00", "kind": "portal.poll", "ms": 3912.1, "status": 200, "shipment_id": "LTS120718090007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:36.746202+00:00", "kind": "portal.poll", "ms": 3756.5, "status": 200, "shipment_id": "LTS120718090001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:37.425466+00:00", "kind": "portal.poll", "ms": 3113.1, "status": 200, "shipment_id": "LTS120718090009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:38.066813+00:00", "kind": "ops.gate", "ms": 2133.8, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:41:39.090193+00:00", "kind": "portal.poll", "ms": 3494.4, "status": 200, "shipment_id": "LTS120718090003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:39.575144+00:00", "kind": "ops.list_approvals", "ms": 10023.2, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:41:39.624109+00:00", "kind": "portal.poll", "ms": 4309.0, "status": 200, "shipment_id": "LTS120718090006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:40.714345+00:00", "kind": "ops.gate", "ms": 1138.8, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:41:40.962508+00:00", "kind": "portal.poll", "ms": 4975.4, "status": 200, "shipment_id": "LTS120718090000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:42.438425+00:00", "kind": "portal.poll", "ms": 2836.0, "status": 200, "shipment_id": "LTS120718090002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:44.118222+00:00", "kind": "ops.gate", "ms": 1312.5, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:41:45.578039+00:00", "kind": "portal.poll", "ms": 3878.2, "status": 200, "shipment_id": "LTS120718090005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:46.266359+00:00", "kind": "portal.poll", "ms": 2984.4, "status": 200, "shipment_id": "LTS120718090004", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:47.525770+00:00", "kind": "portal.poll", "ms": 3827.3, "status": 200, "shipment_id": "LTS120718090008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:48.083980+00:00", "kind": "ops.list_approvals", "ms": 10016.9, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:41:50.947254+00:00", "kind": "portal.poll", "ms": 2805.3, "status": 200, "shipment_id": "LTS120718090007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:54.122394+00:00", "kind": "ops.list_approvals", "ms": 10003.9, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:41:55.389192+00:00", "kind": "portal.poll", "ms": 4558.0, "status": 200, "shipment_id": "LTS120718090009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:56.633286+00:00", "kind": "portal.poll", "ms": 3233.1, "status": 200, "shipment_id": "LTS120718090001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:58.079816+00:00", "kind": "portal.poll", "ms": 4600.6, "status": 200, "shipment_id": "LTS120718090003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:41:59.789567+00:00", "kind": "portal.poll", "ms": 2875.6, "status": 200, "shipment_id": "LTS120718090006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:00.070170+00:00", "kind": "ops.list_approvals", "ms": 10013.4, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:42:01.370742+00:00", "kind": "portal.poll", "ms": 3792.3, "status": 200, "shipment_id": "LTS120718090005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:01.952179+00:00", "kind": "ops.gate", "ms": 1881.8, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:42:02.166761+00:00", "kind": "portal.poll", "ms": 3576.5, "status": 200, "shipment_id": "LTS120718090000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:02.213104+00:00", "kind": "portal.poll", "ms": 3889.5, "status": 200, "shipment_id": "LTS120718090004", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:03.096938+00:00", "kind": "portal.poll", "ms": 4024.8, "status": 200, "shipment_id": "LTS120718090002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:04.842008+00:00", "kind": "ops.gate", "ms": 1714.8, "status": 200, "actor": "ops2", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:42:06.705656+00:00", "kind": "ops.list_approvals", "ms": 10008.3, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:42:08.097841+00:00", "kind": "portal.poll", "ms": 3093.2, "status": 200, "shipment_id": "LTS120718090007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:09.184284+00:00", "kind": "portal.poll", "ms": 4339.3, "status": 200, "shipment_id": "LTS120718090008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:09.500677+00:00", "kind": "ops.gate", "ms": 2794.8, "status": 200, "actor": "ops1", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:42:11.526352+00:00", "kind": "portal.poll", "ms": 4032.4, "status": 200, "shipment_id": "LTS120718090009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:12.907136+00:00", "kind": "portal.poll", "ms": 3969.7, "status": 200, "shipment_id": "LTS120718090001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:13.010216+00:00", "kind": "ops.gate", "ms": 2312.1, "status": 200, "actor": "ops1", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:42:14.852978+00:00", "kind": "ops.list_approvals", "ms": 10010.7, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:42:15.825979+00:00", "kind": "portal.poll", "ms": 3019.2, "status": 200, "shipment_id": "LTS120718090005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:17.186826+00:00", "kind": "portal.poll", "ms": 3391.0, "status": 200, "shipment_id": "LTS120718090003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:17.644370+00:00", "kind": "portal.poll", "ms": 2635.3, "status": 200, "shipment_id": "LTS120718090006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:19.221046+00:00", "kind": "portal.poll", "ms": 2983.5, "status": 200, "shipment_id": "LTS120718090000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:20.016134+00:00", "kind": "portal.poll", "ms": 3393.1, "status": 200, "shipment_id": "LTS120718090004", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:20.150937+00:00", "kind": "portal.poll", "ms": 4264.1, "status": 200, "shipment_id": "LTS120718090002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:23.013520+00:00", "kind": "ops.list_approvals", "ms": 10003.0, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:42:25.973218+00:00", "kind": "portal.poll", "ms": 3925.3, "status": 200, "shipment_id": "LTS120718090007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:26.932630+00:00", "kind": "ops.list_approvals", "ms": 10019.6, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:42:27.776736+00:00", "kind": "portal.poll", "ms": 3347.2, "status": 200, "shipment_id": "LTS120718090009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:29.401384+00:00", "kind": "ops.gate", "ms": 2468.6, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:42:31.748924+00:00", "kind": "portal.poll", "ms": 3840.3, "status": 200, "shipment_id": "LTS120718090003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:33.393172+00:00", "kind": "portal.poll", "ms": 5523.7, "status": 200, "shipment_id": "LTS120718090008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:33.908274+00:00", "kind": "ops.gate", "ms": 2916.9, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:42:34.625703+00:00", "kind": "portal.poll", "ms": 5144.4, "status": 200, "shipment_id": "LTS120718090001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:35.702436+00:00", "kind": "ops.list_approvals", "ms": 10015.3, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:42:36.790267+00:00", "kind": "portal.poll", "ms": 4185.6, "status": 200, "shipment_id": "LTS120718090002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:37.422580+00:00", "kind": "portal.poll", "ms": 5929.6, "status": 200, "shipment_id": "LTS120718090006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:38.162631+00:00", "kind": "portal.poll", "ms": 4229.5, "status": 200, "shipment_id": "LTS120718090005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:38.769362+00:00", "kind": "ops.gate", "ms": 3066.7, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:42:38.877750+00:00", "kind": "portal.poll", "ms": 4526.9, "status": 200, "shipment_id": "LTS120718090000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:39.553398+00:00", "kind": "portal.poll", "ms": 3095.3, "status": 200, "shipment_id": "LTS120718090004", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:42.401271+00:00", "kind": "ops.gate", "ms": 2007.3, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:42:43.914874+00:00", "kind": "ops.list_approvals", "ms": 10006.3, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:42:44.279637+00:00", "kind": "portal.poll", "ms": 3391.7, "status": 200, "shipment_id": "LTS120718090007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:49.015170+00:00", "kind": "portal.poll", "ms": 4578.5, "status": 200, "shipment_id": "LTS120718090009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:49.674786+00:00", "kind": "portal.poll", "ms": 4529.3, "status": 200, "shipment_id": "LTS120718090003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:52.419796+00:00", "kind": "ops.list_approvals", "ms": 10018.3, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:42:53.647870+00:00", "kind": "portal.poll", "ms": 4158.8, "status": 200, "shipment_id": "LTS120718090000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:54.273612+00:00", "kind": "portal.poll", "ms": 3948.9, "status": 200, "shipment_id": "LTS120718090008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:55.592248+00:00", "kind": "portal.poll", "ms": 2916.8, "status": 200, "shipment_id": "LTS120718090005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:56.214794+00:00", "kind": "ops.list_approvals", "ms": 10010.3, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:42:58.676437+00:00", "kind": "portal.poll", "ms": 4454.2, "status": 200, "shipment_id": "LTS120718090001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:59.745827+00:00", "kind": "portal.poll", "ms": 4705.0, "status": 200, "shipment_id": "LTS120718090002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:42:59.908794+00:00", "kind": "ops.gate", "ms": 3693.8, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:43:00.553608+00:00", "kind": "portal.poll", "ms": 5002.3, "status": 200, "shipment_id": "LTS120718090006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:01.181303+00:00", "kind": "portal.poll", "ms": 5062.3, "status": 200, "shipment_id": "LTS120718090004", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:01.482764+00:00", "kind": "portal.poll", "ms": 5208.6, "status": 200, "shipment_id": "LTS120718090007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:04.922979+00:00", "kind": "ops.list_approvals", "ms": 10008.3, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:43:05.425951+00:00", "kind": "ops.gate", "ms": 2719.4, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:43:06.022621+00:00", "kind": "portal.poll", "ms": 5542.5, "status": 200, "shipment_id": "LTS120718090003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:07.146540+00:00", "kind": "ops.gate", "ms": 2223.4, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:43:08.511099+00:00", "kind": "portal.poll", "ms": 4329.7, "status": 200, "shipment_id": "LTS120718090009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:11.073527+00:00", "kind": "ops.gate", "ms": 2434.7, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:43:13.204898+00:00", "kind": "portal.poll", "ms": 4270.0, "status": 200, "shipment_id": "LTS120718090000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:14.931679+00:00", "kind": "portal.poll", "ms": 3222.5, "status": 200, "shipment_id": "LTS120718090008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:15.431660+00:00", "kind": "ops.list_approvals", "ms": 10005.5, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:43:17.757597+00:00", "kind": "portal.poll", "ms": 3531.3, "status": 200, "shipment_id": "LTS120718090007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:18.207080+00:00", "kind": "portal.poll", "ms": 5346.6, "status": 200, "shipment_id": "LTS120718090001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:19.900598+00:00", "kind": "portal.poll", "ms": 5932.6, "status": 200, "shipment_id": "LTS120718090005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:20.634831+00:00", "kind": "portal.poll", "ms": 4014.3, "status": 200, "shipment_id": "LTS120718090006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:21.079423+00:00", "kind": "ops.list_approvals", "ms": 10005.4, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:43:22.629465+00:00", "kind": "portal.poll", "ms": 4564.7, "status": 200, "shipment_id": "LTS120718090002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:23.496637+00:00", "kind": "portal.poll", "ms": 4346.8, "status": 200, "shipment_id": "LTS120718090009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:27.127849+00:00", "kind": "portal.poll", "ms": 6443.2, "status": 200, "shipment_id": "LTS120718090004", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:27.347018+00:00", "kind": "ops.list_approvals", "ms": 10008.8, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:43:28.369876+00:00", "kind": "portal.poll", "ms": 5463.0, "status": 200, "shipment_id": "LTS120718090003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:30.728727+00:00", "kind": "ops.gate", "ms": 3381.5, "status": 200, "actor": "ops2", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:43:31.746450+00:00", "kind": "portal.poll", "ms": 5620.5, "status": 200, "shipment_id": "LTS120718090008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:32.892769+00:00", "kind": "ops.list_approvals", "ms": 10008.9, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:43:33.886296+00:00", "kind": "portal.poll", "ms": 5557.3, "status": 200, "shipment_id": "LTS120718090000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:34.574361+00:00", "kind": "ops.gate", "ms": 2746.4, "status": 200, "actor": "ops2", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:43:35.950020+00:00", "kind": "ops.gate", "ms": 3057.0, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:43:36.641683+00:00", "kind": "portal.poll", "ms": 4986.7, "status": 200, "shipment_id": "LTS120718090001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:39.311990+00:00", "kind": "portal.poll", "ms": 5543.7, "status": 200, "shipment_id": "LTS120718090009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:39.825821+00:00", "kind": "portal.poll", "ms": 6222.0, "status": 200, "shipment_id": "LTS120718090006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:40.585832+00:00", "kind": "portal.poll", "ms": 5737.7, "status": 200, "shipment_id": "LTS120718090005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:41.220679+00:00", "kind": "portal.poll", "ms": 6203.3, "status": 200, "shipment_id": "LTS120718090007", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:41.978385+00:00", "kind": "ops.gate", "ms": 3207.3, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:43:44.590964+00:00", "kind": "ops.list_approvals", "ms": 10016.3, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:43:48.317682+00:00", "kind": "portal.poll", "ms": 7062.9, "status": 200, "shipment_id": "LTS120718090003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:49.931560+00:00", "kind": "portal.poll", "ms": 8183.6, "status": 200, "shipment_id": "LTS120718090002", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:51.220050+00:00", "kind": "portal.poll", "ms": 9919.5, "status": 200, "shipment_id": "LTS120718090004", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:51.984921+00:00", "kind": "ops.list_approvals", "ms": 10006.3, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:43:53.315998+00:00", "kind": "portal.poll", "ms": 10010.6, "status": "timeout", "shipment_id": "LTS120718090008", "state": "error"}
+{"t": "2026-12-07T12:43:56.146961+00:00", "kind": "ops.list_approvals", "ms": 10016.7, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:43:57.790797+00:00", "kind": "portal.poll", "ms": 6264.2, "status": 200, "shipment_id": "LTS120718090000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:43:59.037775+00:00", "kind": "portal.poll", "ms": 6790.7, "status": 200, "shipment_id": "LTS120718090005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:44:02.003490+00:00", "kind": "portal.poll", "ms": 10012.1, "status": "timeout", "shipment_id": "LTS120718090001", "state": "error"}
+{"t": "2026-12-07T12:44:03.077181+00:00", "kind": "portal.poll", "ms": 10018.4, "status": "timeout", "shipment_id": "LTS120718090007", "state": "error"}
+{"t": "2026-12-07T12:44:03.590947+00:00", "kind": "ops.list_approvals", "ms": 10012.6, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:44:03.625225+00:00", "kind": "ops.gate", "ms": 7478.0, "status": 200, "actor": "ops2", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:44:06.232571+00:00", "kind": "portal.poll", "ms": 10017.9, "status": "timeout", "shipment_id": "LTS120718090009", "state": "error"}
+{"t": "2026-12-07T12:44:06.907677+00:00", "kind": "portal.poll", "ms": 9176.4, "status": 200, "shipment_id": "LTS120718090006", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:44:07.957803+00:00", "kind": "ops.gate", "ms": 4366.6, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:44:08.889819+00:00", "kind": "portal.poll", "ms": 9400.0, "status": 200, "shipment_id": "LTS120718090003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:44:11.710080+00:00", "kind": "ops.gate", "ms": 5426.3, "status": 200, "actor": "ops2", "facility_id": "FAC-GGN-01"}
+{"t": "2026-12-07T12:44:15.657258+00:00", "kind": "ops.gate", "ms": 4713.9, "status": 200, "actor": "ops1", "facility_id": "FAC-JAI-01"}
+{"t": "2026-12-07T12:44:16.882208+00:00", "kind": "portal.poll", "ms": 10020.7, "status": "timeout", "shipment_id": "LTS120718090002", "state": "error"}
+{"t": "2026-12-07T12:44:17.713552+00:00", "kind": "portal.poll", "ms": 8627.1, "status": 200, "shipment_id": "LTS120718090005", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:44:18.202892+00:00", "kind": "portal.poll", "ms": 10005.0, "status": "timeout", "shipment_id": "LTS120718090004", "state": "error"}
+{"t": "2026-12-07T12:44:19.764564+00:00", "kind": "driver.turn", "ms": 240016.0, "status": "timeout", "shipment_id": "LTS120718090008", "turn": "t1"}
+{"t": "2026-12-07T12:44:20.673762+00:00", "kind": "portal.poll", "ms": 9163.9, "status": 200, "shipment_id": "LTS120718090008", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:44:21.716132+00:00", "kind": "ops.list_approvals", "ms": 10005.7, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:44:22.104169+00:00", "kind": "portal.poll", "ms": 9802.2, "status": 200, "shipment_id": "LTS120718090000", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:44:22.377498+00:00", "kind": "portal.poll", "ms": 6486.5, "status": 200, "shipment_id": "LTS120718090001", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:44:23.256303+00:00", "kind": "driver.turn", "ms": 240023.3, "status": "timeout", "shipment_id": "LTS120718090006", "turn": "t1"}
+{"t": "2026-12-07T12:44:23.798711+00:00", "kind": "driver.turn", "ms": 240010.6, "status": "timeout", "shipment_id": "LTS120718090002", "turn": "t1"}
+{"t": "2026-12-07T12:44:24.820333+00:00", "kind": "driver.turn", "ms": 240017.3, "status": "timeout", "shipment_id": "LTS120718090007", "turn": "t1"}
+{"t": "2026-12-07T12:44:25.661004+00:00", "kind": "ops.list_approvals", "ms": 10003.5, "status": 0, "actor": "ops1", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:44:25.801253+00:00", "kind": "driver.turn", "ms": 240010.2, "status": "timeout", "shipment_id": "LTS120718090009", "turn": "t1"}
+{"t": "2026-12-07T12:44:25.981993+00:00", "kind": "driver.turn", "ms": 240019.2, "status": "timeout", "shipment_id": "LTS120718090001", "turn": "t1"}
+{"t": "2026-12-07T12:44:26.028905+00:00", "kind": "driver.chat", "ms": 6264.1, "status": 200, "shipment_id": "LTS120718090008"}
+{"t": "2026-12-07T12:44:26.075384+00:00", "kind": "driver.turn", "ms": 240020.0, "status": "timeout", "shipment_id": "LTS120718090005", "turn": "t1"}
+{"t": "2026-12-07T12:44:27.562708+00:00", "kind": "driver.turn", "ms": 240016.4, "status": "timeout", "shipment_id": "LTS120718090000", "turn": "t1"}
+{"t": "2026-12-07T12:44:28.362247+00:00", "kind": "portal.poll", "ms": 7274.2, "status": 200, "shipment_id": "LTS120718090009", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:44:28.799502+00:00", "kind": "driver.turn", "ms": 240019.2, "status": "timeout", "shipment_id": "LTS120718090004", "turn": "t1"}
+{"t": "2026-12-07T12:44:29.163626+00:00", "kind": "driver.chat", "ms": 3181.3, "status": 200, "shipment_id": "LTS120718090001"}
+{"t": "2026-12-07T12:44:29.658995+00:00", "kind": "driver.chat", "ms": 5859.7, "status": 200, "shipment_id": "LTS120718090002"}
+{"t": "2026-12-07T12:44:30.299668+00:00", "kind": "portal.poll", "ms": 10006.4, "status": "timeout", "shipment_id": "LTS120718090007", "state": "error"}
+{"t": "2026-12-07T12:44:30.834201+00:00", "kind": "driver.chat", "ms": 4757.2, "status": 200, "shipment_id": "LTS120718090005"}
+{"t": "2026-12-07T12:44:31.124306+00:00", "kind": "driver.turn", "ms": 240017.6, "status": "timeout", "shipment_id": "LTS120718090003", "turn": "t1"}
+{"t": "2026-12-07T12:44:31.311105+00:00", "kind": "driver.chat", "ms": 8054.2, "status": 200, "shipment_id": "LTS120718090006"}
+{"t": "2026-12-07T12:44:32.425869+00:00", "kind": "driver.chat", "ms": 7605.3, "status": 200, "shipment_id": "LTS120718090007"}
+{"t": "2026-12-07T12:44:32.503832+00:00", "kind": "driver.chat", "ms": 6702.3, "status": 200, "shipment_id": "LTS120718090009"}
+{"t": "2026-12-07T12:44:32.504951+00:00", "kind": "portal.poll", "ms": 9474.3, "status": 200, "shipment_id": "LTS120718090003", "state": "on_track/on_the_way/window_pending"}
+{"t": "2026-12-07T12:44:33.180178+00:00", "kind": "portal.poll", "ms": 10008.9, "status": "timeout", "shipment_id": "LTS120718090006", "state": "error"}
+{"t": "2026-12-07T12:44:33.648107+00:00", "kind": "ops.list_approvals", "ms": 10019.6, "status": 0, "actor": "ops2", "code": "ReadTimeout", "count": 0}
+{"t": "2026-12-07T12:44:34.441448+00:00", "kind": "driver.chat", "ms": 5641.7, "status": 200, "shipment_id": "LTS120718090004"}

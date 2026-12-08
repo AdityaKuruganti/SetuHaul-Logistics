@@ -104,13 +104,17 @@ def test_booking_card_says_held_not_confirmed_then_confirmed_only_when_the_db_do
                                                say(HELD_REPLY)))
     assert HELD_REPLY in r.text and "Held for you, not confirmed yet" in r.text and 'data-state="HELD"' in r.text
     assert ">YES<" in r.text  # quick reply from code
-    assert "Confirmed" not in p.c.get("/driver/panel").text.replace("not confirmed", "")
+    held = p.c.get("/driver/panel").text
+    assert "Confirmed" not in held.replace("not confirmed", "")
+    assert "Window" not in held and "Be at the gate by" not in held and "Dock" not in held and "Not sent to ops yet" in held
     p.say("yes", steps=scripted(call("request_booking"), say("Sent to ops, not confirmed yet.")))
     assert 'data-state="REQUESTED"' in p.c.get("/driver/panel").text
-    assert "Sent to ops, waiting for confirmation" in p.c.get("/driver/panel").text
+    req = p.c.get("/driver/panel").text
+    assert "Sent to ops, waiting for confirmation" in req
+    assert "Window" not in req and "Be at the gate by" not in req and "Dock" not in req and "Request sent to ops" in req
     rig.confirm_all(sid)
     panel = p.c.get("/driver/panel").text
-    assert 'data-state="CONFIRMED"' in panel and "Dock" in panel
+    assert 'data-state="CONFIRMED"' in panel and "Dock" in panel and "Window" in panel and "Be at the gate by" in panel
 
 
 def test_driver_cannot_read_another_drivers_thread(rig, phone):

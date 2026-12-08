@@ -1,7 +1,7 @@
 // Approval and booking queue (OPS, OPS_LEAD): confirm, reject, assign another dock / slot, reroute, book first slot.
 import { h, clear, field, pill, priorityPill, boot, state, tzOf, time, dateTime, runText, hm, act, flashError, startPolling,
   queryParam, setQuery, facilityFilter } from "./core.js";
-import { getApprovalQueue, confirmBooking, rejectBooking, assignDock, rerouteBooking, bookInitial } from "./api.js";
+import { getApprovalQueue, getBookFirstOptions, getRequestAlternatives, confirmBooking, rejectBooking, assignDock, rerouteBooking, bookInitial } from "./api.js";
 import { suggestPanel } from "./suggest.js";
 
 const main = await boot({ key: "approvals", roles: ["OPS", "OPS_LEAD"] });
@@ -19,12 +19,32 @@ function run() {
 
   const slotText = (o, tz) => `${o.dock_code} · ${runText(o, tz)}` + (o.warnings || []).map((w) => ` ⚠ ${w}`).join("");
 
+  // Fetch the slot options once, the first time `details` is opened; `into` shows a short loading note meanwhile.
+  function lazyOptions(details, into, fetchList, paint) {
+    let started = false;
+    details.addEventListener("toggle", async () => {
+      if (!details.open || started) return;
+      started = true;
+      const note = h("p", { class: "muted" }, "Finding free slots…");
+      into.append(note);
+      try {
+        const res = await fetchList();
+        note.remove();
+        paint((res && res.options) || []);
+      } catch (err) {
+        note.remove();
+        started = false;
+        flashError(err);
+      }
+    });
+  }
+
   function requestCard(r) {
     const tz = tzOf(r.facility_id);
-    const card = h("div", { class: "card" + (r.overdue ? " flag" : ""), "data-claim": r.claim_id, "data-testid": "request-card" },
-      h("div", null, h("b", null, r.shipment_id), " ", h("span", { class: "muted" }, `${r.order_reference || ""} · ${r.customer_name || ""}`), " ",
-        priorityPill(r.priority_code), r.overdue ? pill("overdue " + hm(r.waiting_min), "err") : pill("waiting " + hm(r.waiting_min))),
-      h("div", null, `Asked for ${r.dock_code} · ${dateTime(r.window_start, tz)} · ${runText(r, tz)}`));
+    const card = h("div", { class: "card item kind-requested" + (r.overdue ? " flag" : ""), "data-claim": r.claim_id, "data-testid": "request-card" },
+      h("div", { class: "item-head" }, h("b", { class: "sid" }, r.shipment_id), " ", h("span", { class: "muted" }, `${r.order_reference || ""} · ${r.customer_name || ""}`), " ",
+        priorityPill(r.priority_code), r.overdue ? pill("overdue " + hm(r.waiting_min), "err") : pill("waiting " + hm(r.waiting_min), "cyan")),
+      h("div", { class: "item-line" }, `Asked for ${r.dock_code} · ${dateTime(r.window_start, tz)} · ${runText(r, tz)}`));
 
     const confirm = confirmBooking(r.claim_id);
     const confirmBtn = h("button", { type: "button", "data-testid": "confirm" }, "Confirm");
@@ -33,16 +53,21 @@ function run() {
     const reason = field("input", { name: "reason", required: true }, { placeholder: "Reason (required)", maxlength: 200 });
     const rejectForm = h("form", { class: "inline" }, reason, h("button", { class: "danger", type: "submit", "data-testid": "reject" }, "Reject"));
     rejectForm.addEventListener("submit", (ev) => { ev.preventDefault(); act(reject, load, { reason: reason.value.trim() }); });
-    card.append(h("div", { class: "actions" }, confirmBtn, rejectForm));
+    card.append(h("div", { class: "actions item-actions" }, confirmBtn, rejectForm));
 
     const more = h("details", { "data-keep": "1" }, h("summary", null, "Assign another dock / slot"));
     const assign = assignDock(r.claim_id);
-    for (const a of r.alternatives || []) {
-      const b = h("button", { class: "secondary", type: "button", "data-testid": "assign-option" }, slotText(a, tz));
-      b.addEventListener("click", () => act(assign, load, { slot: a.start_slot_id, reason: "Chosen by ops from ranked options" }));
-      more.append(h("div", null, b));
-    }
-    if (!(r.alternatives || []).length) more.append(h("p", { class: "muted" }, "No other free feasible slot right now."));
+    const alts = h("div", { "data-testid": "assign-options" });
+    more.append(alts);
+    lazyOptions(more, alts, () => getRequestAlternatives(r.claim_id), (list) => {
+      for (const a of list) {
+        const b = h("button", { class: "secondary", type: "button", "data-testid": "assign-option" }, slotText(a, tz));
+        b.addEventListener("click", () => act(assign, load, { slot: a.start_slot_id, reason: "Chosen by ops from ranked options" }));
+        b.classList.add("opt-chip");
+        alts.append(h("div", null, b));
+      }
+      if (!list.length) alts.append(h("p", { class: "muted" }, "No other free feasible slot right now."));
+    });
     const reroute = rerouteBooking(r.claim_id);
     const slot = field("input", { name: "target_start_slot_id", required: true }, { placeholder: "Slot id at another facility" });
     const rReason = field("input", { name: "reason", required: true }, { placeholder: "Reason", maxlength: 200 });
@@ -56,18 +81,23 @@ function run() {
   function bookFirstCard(o) {
     const tz = tzOf(o.facility_id);
     const run = bookInitial(o.shipment_id);
-    const card = h("div", { class: "card" + (o.overdue ? " flag" : ""), "data-shipment": o.shipment_id, "data-testid": "book-first-card" },
-      h("div", null, h("b", null, o.shipment_id), " ",
+    const card = h("div", { class: "card item kind-needed" + (o.overdue ? " flag" : ""), "data-shipment": o.shipment_id, "data-testid": "book-first-card" },
+      h("div", { class: "item-head" }, h("b", { class: "sid" }, o.shipment_id), " ",
         h("span", { class: "muted" }, `${o.order_reference || ""} · ${o.customer_name || ""} · ${o.driver_name || "no driver"} · ${o.truck_registration || "no truck"}`), " ",
         priorityPill(o.priority_code), o.priority_defaulted ? pill("priority defaulted", "warn") : null,
         pill("waiting " + hm(o.waiting_min), o.overdue ? "err" : "")),
-      h("div", null, "Book the first slot:"));
-    for (const opt of o.options || []) {
-      const b = h("button", { type: "button", "data-testid": "book-option" }, slotText(opt, tz));
-      b.addEventListener("click", () => act(run, load, { slot: opt.start_slot_id }));
-      card.append(h("div", null, b));
-    }
-    if (!(o.options || []).length) card.append(h("span", { class: "muted" }, "No free feasible slot. See the dock timeline for priority moves."));
+      h("div", { class: "eyebrow" }, "Book the first slot:"));
+    const chips = h("div", { class: "opt-chips" });
+    const opts = h("details", { "data-keep": "1", "data-testid": "book-options" }, h("summary", null, "Show options"), chips);
+    lazyOptions(opts, chips, () => getBookFirstOptions(o.shipment_id), (list) => {
+      for (const opt of list) {
+        const b = h("button", { type: "button", class: "opt-chip", "data-testid": "book-option" }, slotText(opt, tz));
+        b.addEventListener("click", () => act(run, load, { slot: opt.start_slot_id }));
+        chips.append(b);
+      }
+      if (!list.length) chips.append(h("span", { class: "muted" }, "No free feasible slot. See the dock timeline for priority moves."));
+    });
+    card.append(opts);
     card.append(suggestPanel(o.shipment_id, { facilityId: o.facility_id, onBooked: load }));
     return card;
   }

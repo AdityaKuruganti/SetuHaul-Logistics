@@ -525,35 +525,30 @@ def test_the_same_client_message_id_on_another_shipment_is_a_different_message(r
 
 
 def test_an_error_while_taking_the_thread_lock_never_leaves_the_thread_busy(rig):
-    from sqlalchemy import create_engine
-
+    """The thread lock is a lease row: an error in the gate right after the lease was taken must release it."""
+    from setuhaul import leases
     from setuhaul.channel import intake
 
-    class Boom:
-        def __init__(self, conn):
-            self.conn, self.n = conn, 0
+    def boom(*a, **k):
+        raise RuntimeError("db hiccup")
 
-        def execute(self, *a, **k):
-            self.n += 1
-            if self.n == 2:  # after pg_try_advisory_lock succeeded
-                raise RuntimeError("db hiccup")
-            return self.conn.execute(*a, **k)
+    real = leases.acquire
 
-        def __getattr__(self, name):
-            return getattr(self.conn, name)
+    def acquire_then_fail(engine, key, **kw):
+        kw["ready"] = boom  # fails after try_acquire succeeded
+        return real(engine, key, **kw)
 
-    class FakeEngine:
-        def connect(self):
-            return Boom(rig.e.connect())
-
-    with pytest.raises(RuntimeError):
-        intake._acquire(FakeEngine(), rig.s, "THR-LEAK", 1, rig.c.now())
-    fresh = create_engine(rig.e.url)  # a new pool: only a lock still held by a live session would show here
+    import pytest as _pt
+    mp = _pt.MonkeyPatch()
+    mp.setattr(leases, "acquire", acquire_then_fail)
     try:
-        with fresh.connect() as c:
-            assert c.execute(text("SELECT pg_try_advisory_lock(hashtext('thread:THR-LEAK'))")).scalar_one()
+        with pytest.raises(RuntimeError):
+            intake._acquire(rig.e, rig.s, "THR-LEAK", 1, rig.c.now())
     finally:
-        fresh.dispose()
+        mp.undo()
+    assert rig.one("SELECT count(*) FROM chat_turn_leases WHERE lease_key = 'thread:THR-LEAK'") == 0
+    assert leases.try_acquire(rig.e, "thread:THR-LEAK", "next", 5)  # free again
+    leases.release(rig.e, "thread:THR-LEAK", "next")
 
 
 def test_a_new_thread_inherits_takeover_when_ops_closed_the_old_one(rig):

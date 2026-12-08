@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="module" src="/app/shared/theme.js"></script>
 <title>SetuHaul</title>
 <link rel="stylesheet" href="/app/shared/base.css">
+<script type="module" src="/app/shared/landing.js"></script>
 </head>
 <body>
+<div class="theme-float" id="theme-slot"></div>
 <main class="landing">
+  <div class="hero-mark" aria-hidden="true"><div class="orbit"><i></i><i></i><i></i></div><div class="logo-mark">S</div></div>
   <h1>SetuHaul</h1>
-  <p class="muted">Delay exceptions and dock capacity for freight. Choose where you are going.</p>
+  <p class="tagline">Every dock. Every truck. One live view.</p>
+  <p class="lede">Delay exceptions and dock capacity for freight. Choose where you are going.</p>
   <ul>
-    <li><a class="card" href="/app/login" data-testid="link-ops"><h2>Ops console</h2><span class="muted">Board, approvals, docks, gate and escalations. Staff sign-in.</span></a></li>
-    <li><a class="card" href="/driver/" data-testid="link-driver"><h2>Driver chat</h2><span class="muted">Report a delay or ask for a new dock window from your phone.</span></a></li>
-    <li><a class="card" href="/app/track/" data-testid="link-track"><h2>Track your order</h2><span class="muted">Customers: enter your tracking id to see your delivery window.</span></a></li>
-    <li><a class="card" href="/app/traces/" data-testid="link-traces"><h2>Traces and costs</h2><span class="muted">Operations lead only: request traces, cost and price book.</span></a></li>
+    <li><a class="card" href="/app/login" data-testid="link-ops"><span class="tile-ico"><span class="ico ico-dock ico-lg" aria-hidden="true"></span></span><h2>Ops console</h2><span class="muted">Board, approvals, docks, gate and escalations. Staff sign-in.</span><span class="go">Sign in <span class="ico ico-arrow ico-sm" aria-hidden="true"></span></span></a></li>
+    <li><a class="card" href="/driver/" data-testid="link-driver"><span class="tile-ico"><span class="ico ico-truck ico-lg" aria-hidden="true"></span></span><h2>Driver chat</h2><span class="muted">Report a delay or ask for a new dock window from your phone.</span><span class="go">Open chat <span class="ico ico-arrow ico-sm" aria-hidden="true"></span></span></a></li>
+    <li><a class="card" href="/app/track/" data-testid="link-track"><span class="tile-ico"><span class="ico ico-package ico-lg" aria-hidden="true"></span></span><h2>Track your order</h2><span class="muted">Customers: enter your tracking id to see your delivery window.</span><span class="go">Track <span class="ico ico-arrow ico-sm" aria-hidden="true"></span></span></a></li>
+    <li><a class="card" href="/app/traces/" data-testid="link-traces"><span class="tile-ico"><span class="ico ico-activity ico-lg" aria-hidden="true"></span></span><h2>Traces and costs</h2><span class="muted">Operations lead only: request traces, cost and price book.</span><span class="go">Open insights <span class="ico ico-arrow ico-sm" aria-hidden="true"></span></span></a></li>
   </ul>
+  <p class="foot">SetuHaul freight operations</p>
 </main>
 </body>
 </html>

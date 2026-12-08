@@ -7,6 +7,13 @@ import { getTimeline, reschedule } from "./api.js";
 const main = await boot({ key: "timeline", roles: ["OPS", "OPS_LEAD"] });
 if (main) run();
 
+/** "SHP1013" -> "1013"; "SHP-W5839626-001" -> "001" (the full id stays in the title and for screen readers). */
+const shortId = (id) => {
+  const s = String(id || "");
+  const last = s.split("-").pop();
+  return /^SHP/i.test(last) ? last.replace(/^SHP/i, "") || s : last || s;
+};
+
 function run() {
   if (!state.facilities.length) { main.append(h("p", { class: "muted" }, "No facilities.")); return; }
   const f = { facility_id: queryParam("facility_id") || state.facilities[0].facility_id, day: queryParam("day") };
@@ -29,8 +36,19 @@ function run() {
     const tz = tl.timezone || tzOf(tl.facility_id);
     const fac = state.facilities.find((x) => x.facility_id === tl.facility_id);
     clear(title, `Dock timeline · ${fac ? fac.facility_name : tl.facility_id}`);
-    const t0 = new Date(tl.day_start).getTime();
-    const span = new Date(tl.day_end).getTime() - t0;
+    // Zoom to the hours that have slots (the facility's operating day), whole hours; the full day when there are none.
+    const HOUR = 3600000;
+    let t0 = new Date(tl.day_start).getTime();
+    let tEnd = new Date(tl.day_end).getTime();
+    const edges = [];
+    for (const d of tl.docks || []) for (const x of [...(d.slots || []), ...(d.bars || [])]) edges.push(new Date(x.start).getTime(), new Date(x.end).getTime());
+    const okEdges = edges.filter(Number.isFinite);
+    if (okEdges.length) {
+      const lo = Math.max(t0, Math.floor((Math.min(...okEdges) - t0) / HOUR) * HOUR + t0);
+      const hi = Math.min(tEnd, Math.ceil((Math.max(...okEdges) - t0) / HOUR) * HOUR + t0);
+      if (hi - lo >= 2 * HOUR) { t0 = lo; tEnd = hi; }
+    }
+    const span = tEnd - t0;
     const pos = (start, end) => {
       const l = Math.max(0, (new Date(start).getTime() - t0) / span * 100);
       const r = Math.min(100, (new Date(end).getTime() - t0) / span * 100);
@@ -40,17 +58,17 @@ function run() {
 
     const legend = h("p", { class: "legend", "aria-label": "Legend" },
       ...[["free", "free"], ["held", "held"], ["requested", "requested"], ["confirmed", "booked"], ["progress", "in progress"], ["done", "completed (unloaded)"], ["blocked", "blocked"]]
-        .map(([c, t]) => h("span", { style: { background: `var(--${c})` } }, t)),
-      h("span", { style: { border: "2px solid var(--err)" } }, "booking no longer fits (BOOKING_UNFIT)"));
+        .map(([c, t]) => h("span", { style: { "--lg": `var(--${c})` } }, t)),
+      h("span", { style: { "--lg": "transparent", "border-color": "var(--rose)" } }, "booking no longer fits (BOOKING_UNFIT)"));
     const banner = (tl.unfit_alerts || []).length
       ? h("div", { class: "banner", role: "alert", "data-testid": "unfit-banner" },
         ...tl.unfit_alerts.map((a) => h("div", null, `⚠ ${a.shipment_id}: booking no longer fits the current rules (BOOKING_UNFIT)`)))
       : null;
 
-    const hours = Math.round(span / 3600000);
+    const hours = Math.round(span / HOUR);
     const ruler = h("div", { class: "ruler" });
     for (let i = 0; i <= hours; i += hours > 12 ? 2 : 1) {
-      const sp = h("span", null, time(new Date(t0 + i * 3600000).toISOString(), tz));
+      const sp = h("span", null, time(new Date(t0 + i * HOUR).toISOString(), tz));
       sp.style.left = (i / hours * 100) + "%";
       ruler.append(sp);
     }
@@ -68,7 +86,7 @@ function run() {
         const star = ["HIGH", "CRITICAL"].includes(b.priority_code) ? " ★" : "";
         const isUnfit = unfit.has(b.shipment_id);
         const el = h("div", { class: `bar ${cssName(b.state)}${isUnfit ? " unfit" : ""}`, "data-booking": b.claim_id,
-          title: `${b.shipment_id} · ${b.status} · ${runText({ window_start: b.start, window_end: b.end, slot_count: (b.slot_ids || []).length }, tz)}` }, (isUnfit ? "⚠ " : "") + (b.shipment_id || "") + star + ((b.slot_ids || []).length > 1 ? ` · ${b.slot_ids.length} slots` : ""));
+          title: `${b.shipment_id} · ${b.status} · ${runText({ window_start: b.start, window_end: b.end, slot_count: (b.slot_ids || []).length }, tz)}` }, (isUnfit ? "⚠ " : ""), h("span", { class: "sr-only" }, b.shipment_id || ""), h("span", { class: "bar-label", "aria-hidden": "true" }, shortId(b.shipment_id) + star + ((b.slot_ids || []).length > 1 ? ` · ${b.slot_ids.length} slots` : "")));
         el.style.left = p.left; el.style.width = p.width;
         trackEl.append(el);
       }
@@ -82,7 +100,14 @@ function run() {
     }
 
     const proposals = tl.priority_proposals || [];
-    clear(panel, legend, banner, h("div", { class: "scroll" }, h("div", { style: { "min-width": "720px" } }, ruler, ...docks)),
+    const grid = h("div", { class: "tl-grid", style: { "min-width": "720px" } }, ruler, ...docks);
+    const nowMs = Date.now();
+    if (nowMs >= t0 && nowMs <= t0 + span && f.day === todayIn(tz)) {  // the day shown is today in the facility timezone
+      const nl = h("div", { class: "now-line tl-now", "aria-hidden": "true", title: "Now " + time(new Date(nowMs).toISOString(), tz) });
+      nl.style.left = `calc(var(--tl-label) + (100% - var(--tl-label)) * ${(nowMs - t0) / span})`;
+      grid.append(nl);
+    }
+    clear(panel, legend, banner, h("div", { class: "scroll tl-scroll" }, grid),
       h("h2", null, "Priority proposals"),
       ...(proposals.length ? proposals.map((p) => proposalCard(p, tz)) : [h("p", { class: "muted" }, "No priority load is waiting without a slot.")]));
   }

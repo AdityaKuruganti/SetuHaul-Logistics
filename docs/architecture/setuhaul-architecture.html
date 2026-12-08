@@ -509,7 +509,7 @@ flowchart LR
     end
     subgraph BR["Booking rules"]
         D5["Driver holds a time window<br/>a run of consecutive slots on one dock<br/>ops assigns the dock"]:::code
-        D6["Showing reserves nothing<br/>pick = 10 min hold"]:::code
+        D6["Showing reserves nothing<br/>pick = 10 min hold<br/>counted from when driver is told, max 15 min"]:::code
         D7["First valid hold wins"]:::code
         D8["Cancel: swap by default<br/>cancel-only after YES"]:::code
     end
@@ -903,7 +903,7 @@ sequenceDiagram
     DB-->>CAP: COMMIT
     CAP->>DB: B finds no free slot
     DB-->>CAP: ROLLBACK
-    AG-->>A: "Held 10 min. Not confirmed yet. Send to ops?"
+    AG-->>A: "Held 10 min from this reply (max 15). Not confirmed yet. Send to ops?"
     AG-->>B: "Just taken. 19:00 is open, or join the waiting list."
     B->>AG: "Waiting list"
     alt A requests
@@ -1042,7 +1042,7 @@ stateDiagram-v2
     SHOWN: Shown, nothing reserved
     WAITLISTED: Waiting list
     OFFERED: Offered, time-boxed
-    HELD: Held, 10 min
+    HELD: Held, 10 min, max 15 min
     REQUESTED: Requested (PENDING_CONFIRMATION)
     CONFIRMED: Confirmed by ops
     IN_PROGRESS: Unloading
@@ -1090,7 +1090,7 @@ flowchart LR
 <script type="text/plain" id="m11">
 flowchart LR
     subgraph TM["Timers"]
-        T1["Hold<br/>10 min"]:::code
+        T1["Hold<br/>10 min after driver is told<br/>max 15 min"]:::code
         T2["Ops confirmation<br/>escalate after 30 min"]:::code
         T3["Waiting-list offer<br/>3 min"]:::code
         T4["Cancel prompt<br/>5 min"]:::code

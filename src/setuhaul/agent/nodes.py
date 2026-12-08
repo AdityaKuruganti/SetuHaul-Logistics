@@ -20,10 +20,11 @@ from opentelemetry import trace
 from pydantic import ValidationError
 from sqlalchemy import text
 
-from setuhaul import db
+from setuhaul import db, offers as OFF
 from setuhaul.agent import guards as G
 from setuhaul.agent.state import AgentState
 from setuhaul.agent_tools import TOOLS, ToolContext, call_tool, decode_option_id, is_explicit_yes, json_schemas, llm_view
+from setuhaul.agent_tools import common as C
 from setuhaul.agent_tools import schemas as S
 from setuhaul.clock import Clock
 from setuhaul.config import Settings
@@ -49,6 +50,20 @@ class Deps:
 
 def _iso(dt: datetime) -> str:
     return dt.isoformat()
+
+
+def swap_clock_time(reply: str, old_hm: str, new_hm: str) -> str:
+    """Replace the hold-expiry clock time only; a time that is part of a range ("10:30-11:30", "10:30 to 11:30") is a
+    window time and stays."""
+    import re
+    pat = re.compile(r"(?<![\d:])" + re.escape(old_hm) + r"(?![\d:])")
+    rng = re.compile(r"(?:[-–—]\s*|\bto\s+)$")
+    rng_after = re.compile(r"^\s*(?:[-–—]|to\s)\s*\d{1,2}:\d{2}")
+
+    def sub(m: "re.Match[str]") -> str:
+        before, after = reply[:m.start()], reply[m.end():]
+        return m.group(0) if (rng.search(before) or rng_after.match(after)) else new_hm
+    return pat.sub(sub, reply)
 
 
 def _parse(value: str | None) -> datetime | None:
@@ -106,8 +121,9 @@ class Nodes:
                 record_usage(conn, self.d.clock, component=component, unit=unit, quantity=quantity,
                              shipment_id=self._trace_shipment(state), thread_id=state.get("thread_id"),
                              provider=provider, model=model, attributes=attributes)
-        except Exception:  # noqa: BLE001
-            log.warning("graph metering failed for %s", unit, exc_info=True)
+        except Exception:  # noqa: BLE001 - never breaks a run, but never silent: error with the trace id (shipment id)
+            log.error("graph metering failed for %s (trace_id=%s request_id=%s thread_id=%s)", unit,
+                      self._trace_shipment(state), self._request_id(), state.get("thread_id"), exc_info=True)
 
     def _guard_span(self, name: str, state: AgentState, passed: bool, reason: str | None = None):
         with start_span(f"guard.{name}", shipment_id=state.get("shipment_id"), guard=name,
@@ -187,6 +203,11 @@ class Nodes:
         max_age = timedelta(minutes=s.agent_option_max_age_min)
         shown = {} if "shown_options" in update else dict(state.get("shown_options") or {})
         update["shown_options"] = {k: v for k, v in shown.items() if (_parse(v) or now) + max_age > now}
+        last = [] if effective != state.get("shipment_id") else [
+            o for o in (state.get("last_offered_options") or []) if o["option_id"] in update["shown_options"]]
+        update["last_offered_options"] = last
+        if last:
+            context["options_last_offered"] = [f"{o['n']} -> {o['option_id']} ({OFF.describe(o)})" for o in last]
         update["context"] = context
         update["snapshot_facts"] = _facts_to_lists(facts)
         _set_attr(takeover=bool(row["takeover"]), needs_shipment_choice=needs_choice)
@@ -398,6 +419,13 @@ class Nodes:
         count = state.get("tool_calls_turn", 0)
         out_messages: list[ToolMessage] = []
         now_iso = _iso(self.d.clock.now())
+        offered = list(state.get("offered_options") or [])
+        tz_cache: dict[str, str] = {}
+
+        def tz_of(facility_id: str) -> str:
+            if facility_id not in tz_cache:
+                tz_cache[facility_id] = C.facility_tz(self.d.engine, facility_id).key
+            return tz_cache[facility_id]
         for d in state["pending_calls"]:
             if not d["allowed"]:
                 body = {"outcome": "BLOCKED_BY_GUARD", "reasons": [d["reason"]], **({"fields": d["detail"]} if d.get("detail") else {})}
@@ -421,8 +449,10 @@ class Nodes:
             log_.append({"tool": d["name"], "outcome": out.outcome, "blocked": False})
             results.append({"tool": d["name"], "outcome": out.outcome, "reasons": list(out.reasons)[:5]})
             # state is updated from tool OUTPUTS only
-            for opt in list(getattr(out, "options", []) or []) + list(getattr(out, "alternatives", []) or []):
+            found = list(getattr(out, "options", []) or []) + list(getattr(out, "alternatives", []) or [])
+            for opt in found:
                 shown[opt.option_id] = now_iso
+            offered = OFF.add_offers(offered, found, tz_of)
             status = getattr(out, "status", None)
             if d["name"] in ("hold_window", "accept_offer"):
                 hold = ({"claim_id": out.claim_id, "expires_at": _iso(out.expires_at) if out.expires_at else ""}
@@ -441,7 +471,9 @@ class Nodes:
         update: dict[str, Any] = {
             "messages": out_messages, "tool_calls_turn": count, "tool_results_this_turn": results, "tool_log": log_,
             "turn_facts": _facts_to_lists(facts), "shown_options": shown, "active_hold": hold, "pending_cancel": pc,
-            "shipment_id": shipment_id, "pending_calls": [], "route": "agent", "escalation_id": escalation_id}
+            "offered_options": offered, "shipment_id": shipment_id, "pending_calls": [], "route": "agent", "escalation_id": escalation_id}
+        if offered:
+            update["last_offered_options"] = offered
         return update
 
     def _persist_binding(self, thread_id: str, shipment_id: str) -> None:
@@ -454,7 +486,7 @@ class Nodes:
 
     # ------------------------------------------------------------------------------------ output_guard
     def output_guard(self, state: AgentState) -> dict[str, Any]:
-        reply = G.strip_reasoning(str(state["messages"][-1].content or ""))
+        reply = G.strip_option_ids(G.strip_reasoning(str(state["messages"][-1].content or "")))
         facts = G.merge_facts(state.get("snapshot_facts"), state.get("turn_facts"))
         escalated = any(t.get("tool") == "escalate_to_ops" and t.get("outcome") == "ESCALATED"
                         for t in (state.get("tool_log") or []))
@@ -487,6 +519,7 @@ class Nodes:
     def respond(self, state: AgentState) -> dict[str, Any]:
         reply = state.get("reply") or ""
         marker = f"reply-to:{state['message_id']}"
+        reply = self._restart_hold_ttl(state, reply)
         with db.transaction(self.d.engine) as conn:
             existing = conn.execute(text("SELECT chat_message_id FROM chat_messages WHERE external_message_id = :e "
                                          "AND thread_id = :t AND sender_type = 'AGENT'"),
@@ -502,10 +535,35 @@ class Nodes:
                              payload={"thread_id": state["thread_id"], "chat_message_id": mid,
                                       "in_reply_to": state["message_id"]},
                              dedupe_key=f"reply:{state['message_id']}")
+                offers = state.get("offered_options") or []
+                held_now = any(t.get("tool") == "hold_window" and t.get("outcome") == "HELD" for t in (state.get("tool_log") or []))
+                if offers and not state.get("reply_is_template") and not held_now:
+                    OFF.persist(conn, mid, offers)
         update: dict[str, Any] = {"route": "end", "outcome": state.get("outcome") or "REPLIED"}
         if state.get("reply_is_template"):
             update["messages"] = [AIMessage(content=reply)]
         return update
+
+    def _restart_hold_ttl(self, state: AgentState, reply: str) -> str:
+        """Bug 5: a hold placed THIS turn gets its full TTL from now (when the driver is told). Code does it in the
+        locked capacity path; a failure leaves the hold as it was. Returns the reply with the old expiry clock time
+        (as the tool showed it) replaced by the new one, so the text matches the card."""
+        hold = state.get("active_hold")
+        placed = any(t.get("tool") in ("hold_window", "accept_offer") and t.get("outcome") == "HELD"
+                     for t in (state.get("tool_log") or []))
+        if not (hold and hold.get("claim_id") and placed) or state.get("reply_is_template"):
+            return reply
+        try:
+            from setuhaul.capacity import extend_hold_after_reply
+            new = extend_hold_after_reply(self.d.engine, self.d.clock, self.s, claim_id=hold["claim_id"])
+            old = _parse(hold.get("expires_at"))
+            if new is not None and old is not None:
+                old_hm, new_hm = old.strftime("%H:%M"), new.astimezone(old.tzinfo).strftime("%H:%M")
+                if old_hm != new_hm:
+                    reply = swap_clock_time(reply, old_hm, new_hm)
+        except Exception:  # noqa: BLE001
+            log.warning("could not restart the hold TTL", exc_info=True)
+        return reply
 
     # ------------------------------------------------------------------------------------ escalate
     def escalate(self, state: AgentState) -> dict[str, Any]:

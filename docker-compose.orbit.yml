@@ -1,0 +1,21 @@
+# Local stack "orbit" (the one in use): own subnet 172.29.0.0/16. Start:
+#   COMPOSE_PROJECT_NAME=orbit POSTGRES_CONTAINER_NAME=orbit-pg POSTGRES_PORT=5543 WEB_PORT=8100 API_PORT=8101 LLM_PROVIDER=openrouter \
+#   docker compose -f docker-compose.yml -f docker-compose.orbit.yml up -d --build
+# App: http://localhost:8100  DB: localhost:5543 (app db "setuhaul", tests use "setuhaul_test").
+services:
+  api:
+    environment:
+      FORWARDED_ALLOW_IPS: 172.29.0.10,172.29.0.11
+  web:
+    networks:
+      default:
+        ipv4_address: 172.29.0.10
+  driver-chat:
+    networks:
+      default:
+        ipv4_address: 172.29.0.11
+networks:
+  default:
+    ipam:
+      config: !override
+        - subnet: 172.29.0.0/16

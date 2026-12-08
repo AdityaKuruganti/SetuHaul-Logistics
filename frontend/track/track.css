@@ -1,0 +1,64 @@
+/* Customer tracking portal: "Orbit" (tokens come from /app/shared/base.css) */
+.track-top { justify-content:space-between; }
+.track-brand { display:inline-flex; align-items:center; gap:10px; }
+.track-logo { width:30px; height:30px; border-radius:9px; background:var(--grad-brand); color:#fff; font-weight:800; display:grid; place-items:center; box-shadow:var(--glow); }
+.track-main { padding:20px 16px 40px; }
+
+/* Hero */
+.track-hero { text-align:center; padding:32px 4px 8px; display:flex; flex-direction:column; align-items:center; animation:fadeUp .18s ease backwards; }
+.track-mark { width:64px; height:64px; border-radius:20px; display:grid; place-items:center; color:#fff; background:var(--grad-brand); box-shadow:var(--glow); margin-bottom:14px; }
+.track-mark .ico { width:30px; height:30px; }
+.track-hero h1 { font-size:2.1rem; margin:0 0 6px; letter-spacing:-.02em; }
+.track-hero p.muted { max-width:36ch; margin:0 0 12px; }
+.track-field { width:100%; text-align:left; }
+.track-hero input { width:100%; min-height:60px; font-family:var(--mono); font-size:1.25rem; letter-spacing:.08em; text-align:center; text-transform:uppercase;
+  border-radius:16px; border:1px solid var(--stroke-2); background:color-mix(in srgb, var(--bg-1) 70%, transparent); box-shadow:var(--glow); }
+.track-hero input:focus { border-color:var(--cyan); box-shadow:var(--glow), 0 0 36px rgba(34,211,238,.28); outline:none; }
+.track-hero button.big { margin-top:6px; display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:16px; }
+.track-hero .track-err { position:static; transform:none; width:100%; max-width:none; margin:6px 0; text-align:left; }
+
+/* Cards */
+.track-card { background:var(--surface); backdrop-filter:var(--blur); -webkit-backdrop-filter:var(--blur); border:1px solid var(--stroke);
+  border-radius:var(--radius-lg); box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.04); padding:20px; margin:16px 0; animation:fadeUp .18s ease backwards; }
+.track-card h2 { margin:0 0 14px; font-size:1.05rem; }
+.track-status { text-align:left; }
+.track-ids { margin:0 0 4px; font-size:.78rem; overflow-wrap:anywhere; }
+.track-order { margin:0 0 10px; font-size:1.6rem; letter-spacing:-.01em; overflow-wrap:anywhere; }
+.pill-line { margin:0 0 14px; }
+.pill-line .pill { font-size:.85rem; padding:4px 12px; white-space:normal; }
+.track-eta { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:12px 0 0; color:var(--text-2); }
+.track-note { position:static; transform:none; width:auto; max-width:none; margin:12px 0 0; }
+.track-updated { text-align:center; font-size:.8rem; }
+
+/* Boarding pass */
+.boarding-pass { position:relative; display:flex; flex-direction:column; gap:6px; padding:18px 20px; border-radius:var(--radius);
+  background:linear-gradient(135deg, rgba(34,211,238,.10), rgba(167,139,250,.12)); border:1px solid var(--stroke-2); }
+.boarding-pass::before, .boarding-pass::after { content:""; position:absolute; top:50%; width:16px; height:16px; margin-top:-8px; border-radius:50%; background:var(--bg-0); border:1px solid var(--stroke-2); }
+.boarding-pass::before { left:-9px; clip-path:inset(0 0 0 50%); }
+.boarding-pass::after { right:-9px; clip-path:inset(0 50% 0 0); }
+.bp-window { font-size:clamp(1.5rem, 7vw, 2.1rem); font-weight:700; letter-spacing:-.01em; background:var(--grad-brand); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; }
+.bp-where { color:var(--text-2); }
+
+/* Vertical timeline */
+.journey { list-style:none; margin:0; padding:0; }
+.journey li { position:relative; display:flex; gap:14px; padding:0 0 22px; }
+.journey li:last-child { padding-bottom:0; }
+.journey li::before { content:""; position:absolute; left:13px; top:28px; bottom:0; width:2px; background:var(--stroke-2); }
+.journey li:last-child::before { display:none; }
+.journey li.m-done::before { background:var(--mint); opacity:.6; }
+.journey .dot { flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; border:2px solid var(--stroke-2); background:var(--bg-1); color:#fff; }
+.journey li.m-done .dot { background:var(--mint); border-color:var(--mint); color:#04231A; }
+.journey li.m-current .dot { background:var(--cyan); border-color:var(--cyan); color:#04222A; animation:trackPulse 2s infinite; }
+.journey li.m-hold .dot { border-color:var(--amber); color:var(--amber); }
+.journey li.m-pending .dot { background:transparent; }
+.journey li > div { display:flex; flex-direction:column; gap:2px; padding-top:3px; min-width:0; }
+.journey li.m-pending strong { color:var(--text-2); font-weight:500; }
+.journey small { color:var(--text-2); }
+@keyframes trackPulse { 0% { box-shadow:0 0 0 0 rgba(34,211,238,.55); } 70% { box-shadow:0 0 0 10px rgba(34,211,238,0); } 100% { box-shadow:0 0 0 0 rgba(34,211,238,0); } }
+
+.changes { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+.changes li { display:flex; flex-direction:column; gap:2px; padding-left:12px; border-left:3px solid var(--amber); }
+.changes small { color:var(--text-2); }
+
+@media (prefers-reduced-motion: reduce) { .journey li.m-current .dot, .track-hero, .track-card { animation:none; } }
+@media (min-width:900px) { .track-main { padding-top:36px; } .track-hero h1 { font-size:2.6rem; } }

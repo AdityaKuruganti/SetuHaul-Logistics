@@ -1,8 +1,9 @@
 // Shared helpers for the traces and costs screens (OPS_LEAD / config.trace_cost_roles only).
 // No message text is ever requested or shown here: the api returns names, outcomes, counts and timings only.
-import { apiGet, ApiError } from "/app/shared/api.js";
+import { apiGet, apiPost, ApiError } from "/app/shared/api.js";
 import { clear, h } from "/app/shared/dom.js";
 import { getConfig } from "/app/shared/config.js";
+import { buildSidebar, mountTopbar } from "/app/shared/shell.js";
 
 // ---- formatting: money stays a string until shown (no float maths on stored values); null/"" is "unpriced", never 0.
 // 2 decimals with thousands separators; a value >0 and <0.01 keeps up to 4 decimals (0.0042) so tiny LLM costs are
@@ -59,6 +60,11 @@ export function ldt(iso) {
     return new Intl.DateTimeFormat("en-GB", { timeZone: zone, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(d);
   } catch { return d.toISOString().slice(0, 16).replace("T", " "); }
 }
+// category legend for the waterfall (colour square per category, same colours as the bars)
+export function catLegend(cats) {
+  return h("div", { class: "legend cat-legend", "aria-label": "Span categories" },
+    cats.map(([k, text]) => h("span", { class: `lg-${k}` }, text)));
+}
 export const label = (s) => String(s || "").toLowerCase().replaceAll("_", " ");
 
 // ---- links built only from validated ids
@@ -79,9 +85,12 @@ export function param(name) {
 }
 
 export function cell(...children) { return h("td", null, ...children); }
-export function table(head, rows, empty, attrs = {}) {
+// numeric cell: right-aligned mono (see .num in base.css)
+export function ncell(...children) { return h("td", { class: "num" }, ...children); }
+// table(head, rows, empty, attrs, numCols): numCols lists the column indexes whose header is right-aligned.
+export function table(head, rows, empty, attrs = {}, numCols = []) {
   const body = rows.length ? rows : [h("tr", null, h("td", { colspan: String(head.length), class: "muted" }, empty))];
-  return h("div", { class: "scroll" }, h("table", attrs, h("thead", null, h("tr", null, head.map((t) => h("th", null, t)))), h("tbody", null, body)));
+  return h("div", { class: "scroll" }, h("table", attrs, h("thead", null, h("tr", null, head.map((t, i) => h("th", { class: numCols.includes(i) ? "num" : null }, t)))), h("tbody", null, body)));
 }
 
 export function problemText(err) {
@@ -95,7 +104,7 @@ export function problemText(err) {
   return "Something went wrong.";
 }
 
-const NAV = [["traces", "Traces", "/app/traces/"], ["costs", "Costs", "/app/traces/costs.html"], ["prices", "Price book", "/app/traces/prices.html"]];
+const NAV = [["traces", "Traces", "/app/traces/", "activity"], ["costs", "Costs", "/app/traces/costs.html", "coins"], ["prices", "Price book", "/app/traces/prices.html", "tag"]];
 
 // boot(active, render): draws the header, checks the role, then calls render(main, config). Errors become a flash message.
 export async function boot(active, render) {
@@ -110,11 +119,15 @@ export async function boot(active, render) {
     clear(main, h("div", { class: "flash err", role: "alert", "data-testid": "access-denied" }, problemText(err)));
     return;
   }
-  clear(nav, h("strong", null, "SetuHaul"),
-    h("nav", { "aria-label": "Main" },
-      h("a", { href: "/app/ops/board.html", "data-testid": "nav-ops" }, "Ops console"),
-      NAV.map(([key, text, href]) => h("a", { href, class: key === active ? "active" : null, "data-testid": `nav-${key}` }, text))),
-    h("span", { class: "who" }, me.display_name || me.username || "", " ", h("span", { class: "pill" }, me.role)));
+  const onLogout = async () => {
+    try { await apiPost("/api/v1/auth/logout", {}); } catch { /* the session may already be gone */ }
+    location.assign("/app/login");
+  };
+  clear(nav, ...buildSidebar({ tag: "LEAD", navLabel: "Main", active, name: me.display_name || me.username || "", onLogout,
+    who: `${me.display_name || me.username || ""} · ${me.role}`,
+    groups: [{ items: [{ key: "ops", label: "Ops console", href: "/app/ops/board.html", icon: "home" }] },
+      { eyebrow: "Insights", items: NAV.map(([key, text, href, icon]) => ({ key, label: text, href, icon })) }] }));
+  mountTopbar(main, { eyebrow: "Insights", tz: zone });
   if (!(config.trace_cost_roles || []).includes(me.role)) {
     clear(main, h("div", { class: "flash err", role: "alert", "data-testid": "access-denied" },
       "Your role cannot open this screen. Traces and costs are for the operations lead."));

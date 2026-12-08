@@ -9,7 +9,9 @@ import gradio as gr
 import uvicorn
 from fastapi import FastAPI
 
-from driver_app.app import build_app
+from fastapi.responses import PlainTextResponse
+
+from driver_app.app import BUILD_ID, CSS_PATH, HEAD, THEME, build_app
 from driver_app.client import ApiClient
 
 
@@ -26,7 +28,11 @@ def make_app(api_base_url: str | None = None, root_path: str | None = None, clie
     # /healthz stays for container probes that do not know the prefix.
     for path in sorted({"/healthz", f"{root}/healthz"}):
         app.add_api_route(path, healthz, methods=["GET"])
-    return gr.mount_gradio_app(app, demo, path=root or "/")
+    def build() -> PlainTextResponse:
+        return PlainTextResponse(BUILD_ID, headers={"Cache-Control": "no-store"})
+    for path in sorted({"/build", f"{root}/build"}):
+        app.add_api_route(path, build, methods=["GET"])
+    return gr.mount_gradio_app(app, demo, path=root or "/", theme=THEME, css_paths=[CSS_PATH], head=HEAD)
 
 
 def main() -> None:

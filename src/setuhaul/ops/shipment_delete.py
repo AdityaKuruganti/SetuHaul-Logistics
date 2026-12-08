@@ -69,6 +69,8 @@ def delete_shipment_in_tx(conn: Connection, clock: Clock, *, shipment_id: str, a
     for t in ("checkpoint_writes", "checkpoint_blobs", "checkpoints"):  # LangGraph, keyed by thread id
         if _table_exists(conn, t):
             run(t, f"DELETE FROM {t} WHERE thread_id IN {threads} OR thread_id = :s")
+    run("chat_message_options", "DELETE FROM chat_message_options WHERE message_id IN "
+                                 f"(SELECT chat_message_id FROM chat_messages WHERE thread_id IN {threads})")
     run("chat_messages", f"DELETE FROM chat_messages WHERE thread_id IN {threads}")
     run("chat_threads", "DELETE FROM chat_threads WHERE shipment_id = :s")
     run("operational_messages", "DELETE FROM operational_messages WHERE shipment_id = :s")

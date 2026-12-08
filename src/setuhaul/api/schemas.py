@@ -140,6 +140,11 @@ class SlotOption(Model):
     score: Any = None
 
 
+class SlotOptionList(Model):
+    """Lazy per-item options (BOOK_FIRST_SLOT) or alternatives (REQUESTED_BOOKING) for the approvals screen."""
+    options: list[SlotOption] = []
+
+
 class BookFirstItem(Model):
     kind: str = "BOOK_FIRST_SLOT"
     shipment_id: str
@@ -537,13 +542,17 @@ class QuickActionOut(Model):
     text: str
 
 
+class OptionButtonOut(QuickActionOut):
+    n: int = 0  # the number shown in the reply (1..N, in the order the tools returned the windows)
+
+
 class DriverChat(Model):
     thread_id: str | None = None
     takeover: bool = False
     messages: list[ChatMessage] = []
     card: DriverCard | None = None
     actions: list[QuickActionOut] = []
-    option_buttons: list[QuickActionOut] = []
+    option_buttons: list[OptionButtonOut] = []
 
 
 class DriverMessageResult(Model):

@@ -32,6 +32,7 @@ def http_status(outcome: str) -> int:
 # Under /api/v1 every transport error is `application/problem+json`: {type, title, status, outcome, reasons,
 # request_id}. The legacy /api alias keeps its old shapes until M6. Service refusals (a typed result with a 4xx status,
 # e.g. WINDOW_TAKEN) are JSON bodies that also carry `outcome` and `reasons`.
+import logging  # noqa: E402
 import re  # noqa: E402
 from http import HTTPStatus  # noqa: E402
 
@@ -41,7 +42,11 @@ from fastapi.exceptions import RequestValidationError  # noqa: E402
 from fastapi.responses import JSONResponse  # noqa: E402
 from starlette.exceptions import HTTPException as StarletteHTTPException  # noqa: E402
 
+from sqlalchemy.exc import TimeoutError as SATimeoutError  # noqa: E402
+
 from setuhaul.errors import InputError  # noqa: E402
+
+log = logging.getLogger(__name__)
 
 PROBLEM_JSON = "application/problem+json"
 V1_PREFIX = "/api/v1/"
@@ -111,7 +116,20 @@ async def crash(request: Request, exc: Exception) -> JSONResponse:
     return JSONResponse({"outcome": "INTERNAL_ERROR", "request_id": rid}, status_code=500)
 
 
+async def pool_exhausted(request: Request, exc: Exception) -> JSONResponse:
+    """The DB connection pool timed out: a short, retryable 503 with a stable code instead of a 500."""
+    from setuhaul.config import get_settings
+    log.error("database pool exhausted on %s %s (request_id=%s)", request.method, request.url.path,
+              request_id_of(request))
+    headers = {"Retry-After": str(get_settings().api_overloaded_retry_after_s)}
+    if is_v1_path(request.url.path):
+        return problem(503, "SERVICE_OVERLOADED", [], request_id=request_id_of(request), headers=headers)
+    return JSONResponse({"outcome": "SERVICE_OVERLOADED", "request_id": request_id_of(request)}, status_code=503,
+                        headers=headers)
+
+
 def install_api_errors(app: FastAPI) -> None:
+    app.add_exception_handler(SATimeoutError, pool_exhausted)
     app.add_exception_handler(InputError, input_error)
     app.add_exception_handler(StarletteHTTPException, http_exception)
     app.add_exception_handler(RequestValidationError, validation_error)

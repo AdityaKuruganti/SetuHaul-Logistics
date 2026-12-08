@@ -1,7 +1,161 @@
-/* Ops console extras; the shared base.css carries tokens, tables, cards, timeline and gate styles. */
-details summary{cursor:pointer;min-height:32px}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+/* Ops console screens (Orbit). Tokens, tables, cards, pills, timeline primitives come from shared/base.css. */
+details summary{cursor:pointer}
 .actions form,.card form{margin:4px 0}
-.code-once{font-size:1.8rem;letter-spacing:.2em}
+.code-once{font-size:1.5rem;letter-spacing:.18em;font-family:var(--mono)}
 .chat-line{margin:2px 0}
-.dockrow .track{min-width:600px}
+.sid,.sid-sm,.plate{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ------------------------------------------------------------ board */
+.board-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.board-kpis .kpi .eyebrow{white-space:nowrap}
+table.board{table-layout:auto;min-width:1180px}
+table.board th,table.board td{padding:8px 10px;font-size:.84rem}
+table.board td.c-order{min-width:250px;max-width:320px}
+.c-order .id-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.c-order .sid{white-space:nowrap;font-size:.95rem}
+.c-order .sid a{color:var(--link);text-decoration:none}.c-order .sid a:hover{text-decoration:underline}
+.c-order .sub{font-size:.8rem;margin-top:2px;overflow-wrap:anywhere}
+.c-order .trk{margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.78rem}
+.c-order .trk .eyebrow{font-size:.62rem}
+.c-order .trk code{font-family:var(--mono);font-size:.78rem;color:var(--text)}
+.c-order .trk button{min-height:32px;padding:2px 10px;font-size:.74rem}
+.c-order details{margin-top:2px}
+.c-order details summary{min-height:32px;font-size:.78rem;font-weight:600;color:var(--text-2)}
+.c-driver{min-width:120px;white-space:nowrap}
+.c-stage{white-space:nowrap}
+table.board td small{display:block;color:var(--text-2)}
+table.board form.inline{display:flex}
+table.board form.inline input{min-width:0;width:100%;font-size:.8rem}
+table.board td.actions-cell{min-width:130px;width:130px}
+.row-actions{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.row-actions>a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:var(--radius-sm);
+  border:1px solid var(--stroke-2);color:var(--text);text-decoration:none;font-size:.82rem;font-weight:600;background:var(--surface-2)}
+.row-actions>a:hover{border-color:var(--cyan);box-shadow:var(--glow)}
+.row-actions [data-testid=delete-control]>button{width:100%;min-height:44px;font-size:.82rem}
+.row-actions .delete-form{min-width:260px;max-width:320px}
+
+/* ------------------------------------------------------------ approvals + escalations: item cards */
+.item{position:relative;padding-left:22px;overflow:hidden}
+.item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.item.kind-requested::before{background:var(--orange);box-shadow:0 0 14px var(--orange)}
+.item.kind-needed::before{background:var(--cyan)}
+.item.flag::before{background:var(--rose);box-shadow:0 0 14px var(--rose)}
+.item-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:6px}
+.item-head .sid{font-size:1.05rem}
+.item-line{color:var(--text-2);font-family:var(--mono);font-size:.88rem;margin-bottom:8px}
+.item-actions{justify-content:flex-end;align-items:center;margin-top:10px}
+.item-actions form{display:inline-flex}
+.opt-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button.opt-chip{font-family:var(--mono);font-size:.82rem;font-weight:500;min-height:44px;background:var(--surface-2);color:var(--text);
+  border:1px solid var(--stroke-2);box-shadow:none;border-radius:999px;padding:6px 14px}
+button.opt-chip:hover{border-color:var(--cyan);box-shadow:var(--glow);transform:none}
+#approvals>h2{font-size:1rem;margin:20px 0 8px}
+#approvals>h2::after{content:"";display:block;height:1px;margin-top:8px;background:linear-gradient(90deg,var(--stroke-2),transparent)}
+
+.esc.sev-safety::before{background:var(--rose);box-shadow:0 0 14px var(--rose)}
+.esc.sev-safety{border-color:rgba(251,113,133,.45)}
+.esc.sev-open::before{background:var(--amber)}
+.esc.sev-taken::before{background:var(--mint)}
+.dot-pulse{width:10px;height:10px;border-radius:50%;background:var(--rose);animation:pulse 2s infinite;flex:none}
+.age{color:var(--text-2);font-size:.85rem;margin-left:auto}
+.esc dl.kv{background:var(--surface-2);border-radius:var(--radius-sm);padding:10px 12px}
+.esc details.takeover{margin:8px 0}
+
+/* ------------------------------------------------------------ timeline */
+.tl-scroll{padding:6px 14px 14px;--tl-label:64px}
+.tl-grid{position:relative}
+.tl-grid .ruler{margin-left:var(--tl-label);border-bottom:1px solid var(--stroke);height:26px}
+.tl-grid .ruler span{font-family:var(--mono);font-size:.7rem;color:var(--text-2)}
+.dockrow>b{width:var(--tl-label);background:linear-gradient(90deg,var(--bg-1) 70%,transparent);padding-right:6px;color:var(--text)}
+.track{background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/12 - 1px),var(--stroke) calc(100%/12 - 1px),var(--stroke) calc(100%/12))}
+.bar{display:flex;align-items:center}
+.tl-now{top:0;bottom:0;pointer-events:none;border-radius:2px}
+.tl-now::before{content:"";position:absolute;top:-2px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.legend{margin:12px 0}
+
+/* ------------------------------------------------------------ gate: kanban */
+.cols{gap:14px}
+.lane{background:var(--surface);border:1px solid var(--stroke);border-top:3px solid var(--lane,var(--stroke-2));border-radius:var(--radius);padding:12px;min-width:0;
+  box-shadow:var(--shadow);min-height:120px}
+.lane-expected{--lane:var(--cyan)}.lane-in_yard{--lane:var(--amber)}.lane-at_dock{--lane:var(--mint)}.lane-leaving{--lane:var(--violet)}
+.lane>h2{display:flex;align-items:center;gap:8px;font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-2);margin:0 0 10px}
+.lane .card{margin-bottom:10px;padding:12px 14px}
+.gcard.flag{border-color:rgba(251,113,133,.55)}
+.gc-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.plate{display:inline-block;padding:2px 9px;border-radius:6px;background:#F5F1D0;color:#161616;border:2px solid #1c1c1c;font-weight:700;
+  letter-spacing:.08em;font-size:.88rem;line-height:1.35;box-shadow:0 1px 0 rgba(255,255,255,.2) inset}
+[data-theme=light] .plate{background:#FFF8C9}
+.sid-sm{font-size:.78rem;color:var(--text-2)}
+.gc-line{font-size:.82rem;color:var(--text-2);margin-top:4px}
+.gcard .muted{font-size:.8rem}
+.gcard button.big{min-height:48px;font-size:.92rem;margin-top:6px}
+.detail-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.detail-title button{margin-left:auto}
+
+/* ------------------------------------------------------------ shipment page */
+h1.hero-title{font-family:var(--mono);font-size:1.9rem;letter-spacing:.02em;margin:4px 0 12px}
+.hero{padding:18px 22px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.hero dl.kv{gap:8px 18px}
+.hero dl.kv dd{min-width:0}
+.panels{align-items:start;margin-top:4px}
+.panels>.card{margin-bottom:0}
+.panels>p.muted{grid-column:1/-1}
+#delivery table{font-size:.85rem}
+tr.step-todo td{color:var(--text-3)}
+tr.step-done td:first-child{font-weight:600}
+
+/* ------------------------------------------------------------ suggest / picker */
+.suggest-list{margin-top:12px}
+.opt-card{margin-bottom:10px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;cursor:default;transition:box-shadow .15s,border-color .15s}
+.opt-card>div:first-child{flex:1 1 320px}
+.opt-card>.muted{flex:1 1 100%;order:3;font-size:.8rem}
+.opt-card>button{order:2}
+.opt-card:hover,.opt-card:focus-within{border-color:rgba(34,211,238,.6);box-shadow:var(--shadow),var(--glow)}
+.opt-card.best{border-color:rgba(34,211,238,.45);box-shadow:var(--shadow),var(--glow)}
+
+@media (max-width:1100px){.board-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.hero dl.kv{grid-template-columns:auto 1fr}}
+@media (max-width:600px){
+  .board-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .board-kpis .kpi{padding:10px 12px}.board-kpis .kpi b{font-size:1.5rem}
+  .tl-scroll{--tl-label:56px;padding:6px 8px 12px}
+  .item{padding-left:18px}.age{margin-left:0}
+  h1.hero-title{font-size:1.4rem}
+  .item-actions{justify-content:flex-start}
+  .hero{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){.dot-pulse{animation:none}.opt-card{transition:none}}
+
+/* ------------------------------------------------------------ fixes after first screenshots */
+table.board{min-width:1080px}
+table.board th,table.board td{padding:8px 8px}
+table.board td.c-order{min-width:230px;max-width:270px}
+.c-driver{white-space:normal;min-width:110px}
+table.board td:nth-child(4){white-space:nowrap}
+table.board td.actions-cell{min-width:118px;width:118px}
+.hero dl.kv{grid-template-columns:auto 1fr;max-width:760px}
+.panels>#delivery{grid-column:1/-1}
+@media (max-width:600px){.board-kpis .kpi:last-child{grid-column:1/-1}}
+table.board td small{overflow-wrap:anywhere;max-width:96px;font-size:.7rem}
+table.board td:nth-child(5){max-width:130px}
+table.board td:nth-child(3){max-width:130px;overflow-wrap:anywhere}
+table.board{min-width:0}
+.c-order .trk .eyebrow{display:none}
+
+/* wave2-ops-b */
+.bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.bk-l1{font-size:.8rem;margin-top:4px;white-space:nowrap}.bk-l2{font-size:.74rem;white-space:nowrap}
+table.board td:nth-child(4),table.board td:nth-child(5){width:1%}
+.row-actions [data-testid=delete-control]>button{background:transparent;color:var(--ink-err);border:1px solid rgba(251,113,133,.5);box-shadow:none;min-height:44px}
+.row-actions [data-testid=delete-control]>button:hover{background:rgba(251,113,133,.12);box-shadow:0 0 12px rgba(251,113,133,.3)}
+table.board td.actions-cell{min-width:100px;width:100px}
+.row-actions>a{padding:0 8px}
+.tl-scroll{padding-right:32px}
+table.board th,table.board td{padding:7px 6px;font-size:.8rem}
+table.board td.c-order{min-width:210px;max-width:230px}
+table.board td:nth-child(2){max-width:90px}
+table.board th:last-child,table.board td.actions-cell{position:sticky;right:0;z-index:2;background:var(--surface-solid);box-shadow:-8px 0 12px -8px rgba(0,0,0,.35)}
+table.board th:last-child{z-index:3;background:var(--surface-2)}
+@media (min-width:1500px){table.board td.c-order{max-width:290px}}
+/* shipment page: back button above the title */
+.back-btn{min-height:40px;padding:6px 14px;margin:0 0 10px;font-size:.9rem}

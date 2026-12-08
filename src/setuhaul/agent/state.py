@@ -20,6 +20,7 @@ class AgentState(TypedDict, total=False):
     # ---- conversation state that survives between turns
     shipment_id: str | None  # the load the thread is bound to (or the driver's only open load); None until chosen
     shown_options: dict[str, str]  # option_id -> ISO time it was read. Nothing is reserved by showing it
+    last_offered_options: list[dict[str, Any]]  # the last numbered offer list (code-built); mapped to option_ids next turn
     active_hold: dict[str, str] | None  # {claim_id, expires_at}, re-derived from the DB every turn
     pending_cancel: dict[str, str] | None  # {token, expires_at, message_id of the turn that asked}
     # ---- read from the DB by load_context every turn
@@ -38,6 +39,7 @@ class AgentState(TypedDict, total=False):
     tool_calls_turn: int
     agent_iterations: int
     guard_fails: int
+    offered_options: list[dict[str, Any]]  # THIS turn's numbered offer list (n, option_id, dock_code, window_*, slot_count, timezone)
     tool_results_this_turn: list[dict[str, Any]]
     turn_facts: dict[str, list[str]]
     pending_calls: list[dict[str, Any]]
@@ -50,6 +52,6 @@ def turn_input(*, driver_id: str, thread_id: str, message_id: str, text: str) ->
         "driver_id": driver_id, "thread_id": thread_id, "message_id": message_id, "driver_text": text,
         "route": "", "reply": None, "reply_is_template": False, "outcome": None, "escalation": None,
         "escalation_id": None, "tool_calls_turn": 0, "agent_iterations": 0, "guard_fails": 0,
-        "tool_results_this_turn": [], "turn_facts": {"times": [], "docks": [], "statuses": []},
+        "tool_results_this_turn": [], "offered_options": [], "turn_facts": {"times": [], "docks": [], "statuses": []},
         "pending_calls": [], "tool_log": [],
     }
